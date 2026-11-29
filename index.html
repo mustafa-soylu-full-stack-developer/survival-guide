@@ -1,689 +1,458 @@
 <!DOCTYPE html>
-<html lang="en" data-lang-key="survival-guide-lang">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Offline survival guide for forest, desert, sea, cave, cold and urban environments. 10 languages. No ads. PWA.">
-<meta name="keywords" content="survival guide, wilderness, desert, sea, cave, urban, emergency, offline, multilingual, humanitarian">
+<meta name="description" content="Offline survival guide for forest, desert, sea, mountain, cave and urban environments. 10 languages. No ads. No tracking.">
+<meta name="keywords" content="survival guide, wilderness survival, desert survival, sea survival, mountain survival, cave survival, urban survival, first aid, emergency kit, offline, multilingual, open source">
 <meta name="author" content="Mustafa SOYLU">
-<meta property="og:title" content="Survival Guide">
-<meta property="og:description" content="Offline survival guide for forest, desert, sea, cave, cold and urban environments. 10 languages. No ads. PWA.">
-<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Survival Guide — Mustafa SOYLU">
+<meta property="og:description" content="Encyclopedic offline survival reference. 10 languages. No ads.">
+<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
+<meta name="theme-color" content="#0c1a0e">
 <link rel="manifest" href="manifest.json">
 <title>Survival Guide</title>
 <style>
-
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0a;
-  --surface:#111;
-  --surface2:#161616;
-  --border:#222;
-  --border2:#2a2a2a;
-  --text:#e2e2e2;
-  --muted:#777;
-  --muted2:#555;
-  --radius:8px;
-  --max:900px;
+  --bg:#0c1a0e;
+  --bg2:#111f13;
+  --bg3:#162119;
+  --border:#1e3022;
+  --border2:#243827;
+  --text:#d4e8d6;
+  --text2:#8aab8d;
+  --accent:#4a9c5a;
+  --accent2:#6bbf7a;
+  --accent3:#c8f0ce;
+  --warn:#f0b429;
+  --radius:6px;
+  --max:1100px;
+  --sidebar:260px;
 }
 html{scroll-behavior:smooth}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.75;
-  font-size:15px;
-}
-a{color:inherit;text-decoration:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
+a{color:var(--accent2);text-decoration:none}
+a:hover{color:var(--accent3);text-decoration:underline}
 
-/* ── HEADER ── */
-.site-header{
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:200;
-}
-.header-inner{
-  max-width:var(--max);margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 24px;
-  gap:12px;
-}
-.site-logo{
-  font-size:1rem;font-weight:700;
-  letter-spacing:.02em;
-  white-space:nowrap;
-}
-.offline-pill{
-  font-size:.72rem;font-weight:600;
-  border:1px solid;
-  padding:3px 11px;border-radius:20px;
-  white-space:nowrap;flex-shrink:0;
-}
+/* NAV */
+.site-nav{background:var(--bg2);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px;gap:16px}
+.nav-brand{font-size:.95rem;font-weight:700;color:var(--accent2);letter-spacing:.03em;white-space:nowrap}
+.nav-badge{font-size:.7rem;font-weight:600;border:1px solid var(--accent);color:var(--accent);padding:3px 10px;border-radius:20px;white-space:nowrap}
 
-/* ── LANG BAR ── */
-.lang-bar{
-  background:var(--surface2);
-  border-bottom:1px solid var(--border);
-  padding:10px 24px;
-}
-.lang-bar-inner{
-  max-width:var(--max);margin:0 auto;
-  display:flex;flex-wrap:wrap;gap:6px;
-}
-.lang-btn{
-  background:var(--surface);
-  border:1px solid var(--border2);
-  color:var(--muted);
-  padding:5px 14px;
-  border-radius:20px;
-  cursor:pointer;
-  font-size:.8rem;
-  font-weight:500;
-  transition:all .18s;
-  line-height:1.4;
-}
-.lang-btn:hover{color:var(--text);border-color:#444;background:#1a1a1a}
-.lang-btn.active{
-  color:#fff;
-  font-weight:600;
-  border-color:transparent;
-}
+/* LANG BAR */
+.lang-bar{background:var(--bg3);border-bottom:1px solid var(--border);padding:10px 24px;overflow-x:auto}
+.lang-bar-inner{max-width:var(--max);margin:0 auto;display:flex;gap:6px;flex-wrap:wrap}
+.lang-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;transition:all .15s;white-space:nowrap;line-height:1.4}
+.lang-btn:hover{border-color:var(--accent);color:var(--text)}
+.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 
-/* ── LANG CONTENT ── */
+/* LANG CONTENT */
 .lang-content{display:none}
 .lang-content.active{display:block}
 
-/* ── MAIN ── */
-main{max-width:var(--max);margin:0 auto;padding:40px 24px 80px}
+/* HERO */
+.page-hero{background:var(--bg2);border-bottom:1px solid var(--border2);padding:48px 24px 40px;text-align:center}
+.hero-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero-title{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;color:var(--accent3);letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.hero-tagline{font-size:1rem;color:var(--text2);max-width:560px;margin:0 auto}
 
-/* ── HERO ── */
-.hero{
-  text-align:center;
-  padding:52px 24px 44px;
-  border-bottom:1px solid var(--border);
-  margin-bottom:36px;
-}
-.hero-tag{
-  display:inline-block;
-  font-size:.72rem;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid;
-  padding:4px 14px;border-radius:20px;
-  margin-bottom:20px;
-}
-.hero h1{
-  font-size:clamp(1.8rem,5vw,2.8rem);
-  font-weight:800;
-  line-height:1.2;
-  margin-bottom:14px;
-  letter-spacing:-.02em;
-}
-.hero .subtitle{
-  font-size:1.05rem;
-  font-weight:500;
-  margin-bottom:14px;
-}
-.hero .intro{
-  font-size:.93rem;
-  color:var(--muted);
-  max-width:620px;
-  margin:0 auto;
-  line-height:1.8;
-}
-.hero-actions{
-  display:flex;gap:12px;justify-content:center;
-  flex-wrap:wrap;margin-top:28px;
-}
-.btn-gh{
-  display:inline-flex;align-items:center;gap:8px;
-  background:#1a1a1a;border:1px solid #333;
-  color:#e2e2e2;
-  padding:10px 22px;border-radius:var(--radius);
-  font-size:.88rem;font-weight:600;
-  transition:all .18s;
-  text-decoration:none;
-}
-.btn-gh:hover{background:#222;border-color:#555}
+/* LAYOUT */
+.layout{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:var(--sidebar) 1fr;gap:0;min-height:60vh}
+.short-layout{max-width:800px;margin:0 auto;padding:32px 24px}
 
-/* ── SECTION CARDS ── */
-.section-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-}
-.card-head{
-  padding:14px 20px;
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:10px;
-}
-.card-title{
-  font-size:.88rem;font-weight:700;
-  letter-spacing:.03em;text-transform:uppercase;
-}
-.card-body{padding:18px 20px}
-.item-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.item-list li{
-  padding:9px 14px 9px 36px;
-  background:var(--bg);
-  border-radius:6px;
-  border-left:3px solid;
-  font-size:.88rem;
-  line-height:1.65;
-  position:relative;
-}
-.item-list li::before{
-  content:'';
-  position:absolute;left:12px;top:50%;
-  transform:translateY(-50%);
-  width:6px;height:6px;
-  border-radius:50%;
-  background:currentColor;
-  opacity:.6;
-}
+/* SIDEBAR */
+.sidebar{border-right:1px solid var(--border);background:var(--bg2)}
+.sidebar-inner{position:sticky;top:52px;padding:28px 20px;max-height:calc(100vh - 52px);overflow-y:auto}
+.sidebar-desc{font-size:.82rem;color:var(--text2);line-height:1.7;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.toc-nav h3{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.toc-nav ul{list-style:none}
+.toc-link{display:block;padding:7px 10px;border-radius:var(--radius);font-size:.82rem;color:var(--text2);transition:all .15s;border-left:2px solid transparent}
+.toc-link:hover{background:var(--bg3);color:var(--text);text-decoration:none;border-left-color:var(--accent)}
 
-/* ── FOOTER ── */
-.site-footer{
-  border-top:1px solid var(--border);
-  margin-top:40px;padding:28px 0;
-  text-align:center;
-  color:var(--muted);
-  font-size:.82rem;
-}
-.credit{margin-top:10px;font-size:.8rem}
-.credit a{color:#888;text-decoration:none;border-bottom:1px solid #333;padding-bottom:1px}
-.credit a:hover{color:#ccc;border-color:#666}
+/* CONTENT AREA */
+.content-area{padding:0}
+.content-section{padding:36px 32px;border-bottom:1px solid var(--border)}
+.content-section:last-child{border-bottom:none}
+.sec-title{font-size:1.25rem;font-weight:700;color:var(--accent3);margin-bottom:10px;letter-spacing:-.01em}
+.sec-lead{font-size:.9rem;color:var(--text2);line-height:1.8;margin-bottom:24px;padding-left:12px;border-left:3px solid var(--accent);font-style:italic}
 
-/* ── FEATURE PILL ROW ── */
-.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.pill{
-  font-size:.75rem;font-weight:600;
-  padding:4px 12px;border-radius:20px;
-  border:1px solid;
-  letter-spacing:.03em;
-}
+/* ENTRY LIST */
+.entry-list{display:flex;flex-direction:column;gap:0}
+.entry{display:grid;grid-template-columns:200px 1fr;gap:0;border-bottom:1px solid var(--border)}
+.entry:last-child{border-bottom:none}
+.entry-term{padding:14px 16px 14px 0;font-size:.82rem;font-weight:700;color:var(--accent2);line-height:1.5;border-right:1px solid var(--border)}
+.entry-def{padding:14px 0 14px 20px;font-size:.88rem;color:var(--text);line-height:1.75}
 
-/* ── CODE BLOCK ── */
-.code-block{
-  background:#0d0d0d;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-  margin:16px 0;
-}
-.code-head{
-  background:var(--surface);
-  padding:8px 16px;
-  font-size:.75rem;font-weight:600;
-  color:var(--muted);
-  border-bottom:1px solid var(--border);
-  letter-spacing:.05em;text-transform:uppercase;
-}
-.code-body{
-  padding:16px;
-  overflow-x:auto;
-}
-.code-body code{
-  font-family:'Fira Code','Cascadia Code','JetBrains Mono',Consolas,monospace;
-  font-size:.8rem;line-height:1.7;
-  color:#c8b8f8;
-  white-space:pre;
-}
+/* SHORT LAYOUT entries */
+.short-layout .entry{grid-template-columns:180px 1fr;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px}
+.short-layout .entry-term{padding:12px 14px;border-right:1px solid var(--border)}
+.short-layout .entry-def{padding:12px 16px}
 
-/* ── SOS PANEL ── */
-.sos-panel{
-  border:2px solid;
-  border-radius:var(--radius);
-  padding:28px 24px;
-  text-align:center;
-  margin-bottom:20px;
-}
-.sos-status{
-  min-height:24px;font-size:.88rem;font-weight:600;
-  margin-bottom:20px;letter-spacing:.03em;
-}
-.btn-sos{
-  font-size:1rem;font-weight:700;
-  padding:14px 36px;border-radius:var(--radius);
-  border:none;cursor:pointer;
-  margin:0 6px 8px;
-  transition:all .18s;
-  letter-spacing:.03em;
-}
-.btn-stop{
-  font-size:.9rem;font-weight:600;
-  padding:14px 28px;border-radius:var(--radius);
-  border:1px solid #333;
-  background:transparent;color:#888;
-  cursor:pointer;margin:0 6px 8px;
-  transition:all .18s;
-}
-.btn-stop:hover{color:#ccc;border-color:#555}
-.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.ctrl-box{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px 16px;
-}
-.ctrl-box label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
-input[type=range]{width:100%;accent-color:currentColor}
-.action-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.btn-action{
-  background:var(--surface);border:1px solid var(--border2);
-  color:var(--muted);
-  padding:11px 8px;border-radius:var(--radius);
-  cursor:pointer;font-size:.8rem;font-weight:600;
-  transition:all .18s;text-align:center;
-  letter-spacing:.02em;
-}
-.btn-action:hover{color:var(--text);border-color:#444;background:#1a1a1a}
-.speak-wrap{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;
-}
-.speak-wrap label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
-textarea{
-  width:100%;background:#0a0a0a;border:1px solid var(--border);
-  color:var(--text);border-radius:6px;padding:10px 12px;
-  font-size:.85rem;resize:vertical;font-family:inherit;line-height:1.6;
-}
-.morse-display{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px;
-  text-align:center;margin-bottom:14px;
-}
-.morse-code{
-  font-size:1.6rem;letter-spacing:6px;
-  font-weight:700;margin-bottom:8px;
-}
-.morse-desc{font-size:.82rem;color:var(--muted)}
+/* FOOTER */
+.page-footer{background:var(--bg2);border-top:1px solid var(--border2);padding:28px 24px;text-align:center;font-size:.8rem;color:var(--text2);margin-top:0}
+.footer-credit{margin-top:8px}
+.footer-credit a{color:var(--accent2)}
 
-/* ── DHASH / FLOW ── */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
-.info-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);overflow:hidden;
-}
-.info-card-head{
-  background:var(--surface2);border-bottom:1px solid var(--border);
-  padding:10px 16px;font-size:.78rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
-}
-.info-card-body{padding:16px}
-.step-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.step-item{display:flex;align-items:center;gap:10px;font-size:.83rem}
-.step-num{
-  width:24px;height:24px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.7rem;font-weight:700;flex-shrink:0;
-  border:1px solid;
-}
-.dist-row{display:flex;align-items:center;gap:10px;font-size:.83rem;margin-bottom:6px}
-.dist-badge{
-  min-width:40px;text-align:center;
-  padding:3px 8px;border-radius:6px;
-  font-weight:700;font-size:.75rem;
-}
-
-/* ── FLOW STEPS ── */
-.flow-wrap{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px;margin-bottom:20px;
-}
-.flow-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px;text-align:center}
-.flow-steps{
-  display:flex;flex-wrap:wrap;align-items:center;
-  justify-content:center;gap:6px;
-}
-.flow-step{
-  background:var(--surface2);border:1px solid var(--border2);
-  border-radius:6px;padding:8px 14px;
-  font-size:.78rem;font-weight:600;
-  text-align:center;
-}
-.flow-arrow{color:var(--muted2);font-weight:700;padding:0 2px}
-
-/* ── CRUD GRID ── */
-.crud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
-.crud-card{
-  background:var(--surface);border:1px solid;
-  border-radius:var(--radius);padding:16px;
-}
-.crud-op{
-  font-size:.7rem;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;margin-bottom:10px;
-}
-.crud-card code{
-  font-family:'Fira Code',Consolas,monospace;
-  font-size:.75rem;background:#0a0a0a;
-  padding:7px 10px;border-radius:4px;
-  display:block;line-height:1.5;
-}
-
-@media(max-width:620px){
-  .header-inner{padding:12px 16px}
+@media(max-width:768px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{border-right:none;border-bottom:1px solid var(--border)}
+  .sidebar-inner{position:static;max-height:none}
+  .content-section{padding:24px 20px}
+  .entry{grid-template-columns:1fr}
+  .entry-term{border-right:none;border-bottom:1px solid var(--border);padding:10px 0}
+  .entry-def{padding:10px 0}
+  .nav-inner{padding:0 16px}
   .lang-bar{padding:10px 16px}
-  main{padding:28px 16px 60px}
-  .ctrl-row,.action-row,.two-col,.crud-grid{grid-template-columns:1fr}
-  .hero{padding:36px 16px 32px}
 }
-
-/* Accent overrides */
-:root{--accent:#16a34a;--accent-text:#fff;}
-.hero h1{color:var(--accent)}
-.hero .subtitle{color:var(--accent)}
-.hero-tag{border-color:var(--accent);color:var(--accent)}
-.hero-tag{opacity:.9}
-.site-logo{color:var(--accent)}
-.offline-pill{border-color:var(--accent);color:var(--accent)}
-.lang-btn.active{background:var(--accent);color:var(--accent-text)}
-.card-head{border-left:3px solid var(--accent)}
-.card-title{color:var(--accent)}
-.item-list li{border-left-color:var(--accent);color:var(--text)}
-.item-list li::before{background:var(--accent)}
-.pill{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <span class="site-logo">Survival Guide</span>
-    <span class="offline-pill">Works Offline</span>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Survival Guide</span>
+    <span class="nav-badge">Offline · 10 Languages</span>
   </div>
-</header>
+</nav>
 
 <div class="lang-bar">
   <div class="lang-bar-inner">
-    <button class="lang-btn" data-lang="en">🇬🇧 English</button>
-    <button class="lang-btn" data-lang="tr">🇹🇷 Türkçe</button>
-    <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
-    <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
-    <button class="lang-btn" data-lang="pt">🇧🇷 Português</button>
-    <button class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
-    <button class="lang-btn" data-lang="zh">🇨🇳 中文</button>
-    <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
-    <button class="lang-btn" data-lang="fr">🇫🇷 Français</button>
-    <button class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
+    <button class="lang-btn" data-lang="en">&#127468;&#127463; English</button>
+      <button class="lang-btn" data-lang="tr">&#127481;&#127479; Türkçe</button>
+      <button class="lang-btn" data-lang="ar">&#127462;&#127479; العربية</button>
+      <button class="lang-btn" data-lang="es">&#127466;&#127480; Español</button>
+      <button class="lang-btn" data-lang="pt">&#127463;&#127479; Português</button>
+      <button class="lang-btn" data-lang="ru">&#127479;&#127482; Русский</button>
+      <button class="lang-btn" data-lang="zh">&#127464;&#127475; 中文</button>
+      <button class="lang-btn" data-lang="de">&#127465;&#127466; Deutsch</button>
+      <button class="lang-btn" data-lang="fr">&#127467;&#127479; Français</button>
+      <button class="lang-btn" data-lang="ja">&#127471;&#127477; 日本語</button>
   </div>
 </div>
 
-<main>
-  
-        <div class="lang-content" id="lang-en">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads · PWA</div>
-            <h1>Survival Guide</h1>
-            <p class="subtitle">Stay alive in any environment.</p>
-            <p class="intro">Practical survival techniques for forest, desert, sea, cave, cold, and urban environments. Works fully offline.</p>
-            <div class="pill-row"><span class="pill">Forest</span><span class="pill">Desert</span><span class="pill">Sea</span><span class="pill">Mountain</span><span class="pill">Cave</span><span class="pill">Urban</span></div>
-            
+
+        <div class="lang-content" id="lang-en" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · English</div>
+            <h1 class="hero-title">Survival Guide</h1>
+            <p class="hero-tagline">Practical survival knowledge for any environment</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Forest and Jungle</span></div><div class="card-body"><ul class="item-list"><li>STOP: Stop, Think, Observe, Plan — panic kills, calmness saves.</li><li>Shelter first: body loses heat 25x faster when wet. Build before dark.</li><li>Water: collect rain, dew, or follow animals/insects downhill. Boil all water.</li><li>Fire: use dry bark and leaves as tinder. Use flint or friction (bow drill).</li><li>Signal: smoke (green leaves = white smoke visible for miles). Three of anything = distress.</li><li>Navigation: moss grows on the north side of trees (Northern Hemisphere). Sun rises east.</li><li>Food: test edible plants on skin/lip first, wait 15 min. Avoid bright red berries.</li><li>Dangerous animals: make noise while moving. Never run from bears — back away slowly.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Desert</span></div><div class="card-body"><ul class="item-list"><li>Move only at dawn or dusk — midday heat is lethal. Rest in shade during the day.</li><li>Water is everything: dig 1m down in dry riverbeds. Collect morning dew.</li><li>Cover all skin from the sun. Heat stroke symptoms — stop, cool down, seek shade immediately.</li><li>Signal: mirror reflections are visible for 10+ miles. Rock patterns visible from aircraft.</li><li>Never sleep on hot ground. Rocks provide shade. Underground is 10-20°C cooler.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Sea and Water</span></div><div class="card-body"><ul class="item-list"><li>If your vessel sinks: stay with it if possible — easier to spot than a person.</li><li>Hypothermia prevention: get out of water. HELP position — knees to chest.</li><li>Never drink seawater — it accelerates dehydration. Collect rainwater.</li><li>Signaling: mirror flash, bright orange clothing, whistle.</li><li>Rip currents: swim parallel to shore, not against the current.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Mountain and Cold</span></div><div class="card-body"><ul class="item-list"><li>Hypothermia is the number one killer. Wet + cold + wind = lethal. Stay dry at all costs.</li><li>Snow shelter: a snow trench can be warmer than -30°C outside.</li><li>Frostbite: white or gray skin, numbness. Warm with body heat — never rub frozen tissue.</li><li>Avalanche: if caught, swim upward. Create air pocket in front of face before snow sets.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Cave</span></div><div class="card-body"><ul class="item-list"><li>Light is life: mark your entry point. Never go deeper without 3 independent light sources.</li><li>If lost: stay where you are. Blow whistle every 10 minutes — sound carries in caves.</li><li>Flooding: caves flood rapidly and silently. Never rest in a dry passage below the waterline.</li><li>Temperature: caves stay 10-15°C year-round — hypothermia risk even in summer.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Urban Survival</span></div><div class="card-body"><ul class="item-list"><li>After disaster: avoid downed power lines — treat as live. Turn off gas if you smell it.</li><li>Water: toilet tank water is drinkable. Water heater holds 50-80 liters.</li><li>Food: eat refrigerated food first, then frozen, then canned goods.</li><li>Security: move in groups. Avoid displaying valuables. Know your neighbors.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Survival Psychology</span></div><div class="card-body"><ul class="item-list"><li>The will to survive is the most important survival tool — more than any gear.</li><li>Rule of Threes: 3 minutes without air, 3 hours without shelter in cold, 3 days without water, 3 weeks without food.</li><li>Avoid tunnel vision: stop periodically to reassess your situation.</li><li>Manage fear: identify what you can control. Take small, deliberate actions.</li><li>Studies show survivors share one trait — they kept believing rescue was coming.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">10 Essential Survival Items</span></div><div class="card-body"><ul class="item-list"><li>1. Water purification — tablets or portable filter</li><li>2. Fire starter — lighter, waterproof matches, ferro rod</li><li>3. Emergency whistle</li><li>4. Space blanket — emergency thermal blanket</li><li>5. First aid kit</li><li>6. Multi-tool or knife</li><li>7. Flashlight with extra batteries</li><li>8. Compass and map of area</li><li>9. Paracord — 10+ meters</li><li>10. High-calorie emergency food bars</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>No ads · No tracking · Works offline</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="layout" dir="ltr">
+                <aside class="sidebar">
+                  <div class="sidebar-inner">
+                    <p class="sidebar-desc">A comprehensive reference covering survival techniques for forest, desert, sea, mountain, cave, and urban environments. Each section is organized as a field-ready reference — clear, actionable, and offline.</p>
+                    <nav class="toc-nav"><h3>Contents</h3><ul><li><a href="#en-forest" class="toc-link">Forest &amp; Jungle</a></li><li><a href="#en-desert" class="toc-link">Desert</a></li><li><a href="#en-sea" class="toc-link">Sea &amp; Water</a></li><li><a href="#en-mountain" class="toc-link">Mountain &amp; Cold</a></li><li><a href="#en-cave" class="toc-link">Cave</a></li><li><a href="#en-urban" class="toc-link">Urban Survival</a></li><li><a href="#en-psychology" class="toc-link">Survival Psychology</a></li><li><a href="#en-kit" class="toc-link">Essential Kit</a></li></ul></nav>
+                  </div>
+                </aside>
+                <div class="content-area">
+                  
+                <section class="content-section" id="en-forest">
+                  <h2 class="sec-title">Forest &amp; Jungle Survival</h2>
+                  <p class="sec-lead">Forests and jungles offer resources but also serious hazards. The first priority is always mental composure — decisions made in panic are rarely correct.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">STOP Procedure</div><div class="entry-def">Before moving: Stop, Think, Observe, Plan. Most survival deaths occur within the first 24 hours due to panic-driven decisions.</div></div><div class="entry"><div class="entry-term">Shelter Priority</div><div class="entry-def">The body loses heat 25 times faster when wet. Build shelter before dark, before water, before food. A simple lean-to of branches takes 30 minutes.</div></div><div class="entry"><div class="entry-term">Water Sources</div><div class="entry-def">Collect rain or morning dew. Follow insects and animal trails downhill — they lead to water. Boil or chemically treat all found water before drinking.</div></div><div class="entry"><div class="entry-term">Fire Starting</div><div class="entry-def">Use dry inner bark and dead leaves as tinder. The bow drill or flint-and-steel methods work without lighters. Keep fire small and controlled under a canopy.</div></div><div class="entry"><div class="entry-term">Distress Signals</div><div class="entry-def">Smoke is visible for miles: burn green vegetation for white smoke (daytime). Three of anything — 3 fires, 3 whistle blasts, 3 flashes — is the universal distress pattern.</div></div><div class="entry"><div class="entry-term">Navigation</div><div class="entry-def">In the Northern Hemisphere, moss grows thicker on the north side of trees. The sun rises in the east and sets in the west. Use a stick shadow compass if needed.</div></div><div class="entry"><div class="entry-term">Edible Plants</div><div class="entry-def">Test unknown plants: rub on wrist skin, wait 15 minutes; then touch to lip, wait 15 minutes; then place on tongue, wait 15 minutes. Never eat bright red berries without identification.</div></div><div class="entry"><div class="entry-term">Wildlife</div><div class="entry-def">Make noise while moving to avoid surprising animals. Never run from a bear — back away slowly while speaking calmly. For large cats, stand tall and appear larger.</div></div></div>
+                </section>
+                <section class="content-section" id="en-desert">
+                  <h2 class="sec-title">Desert Survival</h2>
+                  <p class="sec-lead">Heat, dehydration, and disorientation are the primary killers in desert environments. Water conservation and shade management are non-negotiable.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Movement Timing</div><div class="entry-def">Move only at dawn and dusk. Midday temperatures can exceed 50°C and cause heat stroke within hours. Rest in shade during peak hours.</div></div><div class="entry"><div class="entry-term">Water Finding</div><div class="entry-def">Dig 1 meter down in dry riverbeds at the outer bend — moisture collects there. Morning dew can be collected from rocks with a cloth. Some cacti species hold water but confirm identification first.</div></div><div class="entry"><div class="entry-term">Sun Protection</div><div class="entry-def">Cover all skin. Direct sun exposure causes dehydration through sweat even when you feel no thirst. Improvise a head covering from any fabric.</div></div><div class="entry"><div class="entry-term">Heat Stroke</div><div class="entry-def">Symptoms: hot dry skin, confusion, rapid pulse. Immediate action: move to shade, cool the neck, armpits, and groin with any available moisture. Heat stroke is fatal if untreated.</div></div><div class="entry"><div class="entry-term">Signaling</div><div class="entry-def">Mirror reflections are visible over 15 km. Create a large ground pattern with rocks or debris — geometric shapes are unnatural and attract aerial attention.</div></div><div class="entry"><div class="entry-term">Shelter</div><div class="entry-def">Underground temperatures are 10–20°C cooler. Dig a shallow trench and cover with material for shade. Never sleep directly on hot ground.</div></div></div>
+                </section>
+                <section class="content-section" id="en-sea">
+                  <h2 class="sec-title">Sea &amp; Water Survival</h2>
+                  <p class="sec-lead">Open water survival depends on three factors: staying afloat, maintaining core temperature, and signaling rescuers. Each minute in cold water reduces survival probability significantly.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Stay With Vessel</div><div class="entry-def">If your boat sinks, stay with the vessel wreckage if possible. A floating debris field is far easier to spot from the air than a single person.</div></div><div class="entry"><div class="entry-term">Hypothermia — HELP Position</div><div class="entry-def">Curl into the Heat Escape Lessening Posture: knees to chest, arms wrapped around knees. This slows heat loss from the groin and armpits by up to 50%.</div></div><div class="entry"><div class="entry-term">Never Drink Seawater</div><div class="entry-def">Seawater has 3.5% salt concentration. Drinking it accelerates dehydration by forcing kidneys to excrete more water than consumed. Collect rainwater instead.</div></div><div class="entry"><div class="entry-term">Rip Currents</div><div class="entry-def">Swim parallel to shore, not against the current. Rip currents are narrow — most are under 10 meters wide. Exhaust yourself fighting them and you will drown.</div></div><div class="entry"><div class="entry-term">Shark Encounter</div><div class="entry-def">Stay calm and still. Erratic movement triggers predatory response. If attack is imminent, strike firmly at the nose, eyes, or gill slits.</div></div><div class="entry"><div class="entry-term">Signaling at Sea</div><div class="entry-def">Brightly colored clothing, mirror flashes, dye markers, and whistle blasts. At night, use any light source — flash in SOS pattern (3 short, 3 long, 3 short).</div></div></div>
+                </section>
+                <section class="content-section" id="en-mountain">
+                  <h2 class="sec-title">Mountain &amp; Cold Survival</h2>
+                  <p class="sec-lead">Cold environments punish any lapse in judgment. The triad of wet clothing, wind, and exhaustion can be lethal within hours even in mild temperatures.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Hypothermia Stages</div><div class="entry-def">Mild (32–35°C core): shivering, impaired coordination. Severe (below 32°C): shivering stops, confusion, loss of consciousness. Severe hypothermia requires hospital treatment.</div></div><div class="entry"><div class="entry-term">Snow Shelter</div><div class="entry-def">A snow trench covered with branches and snow can maintain an interior temperature near 0°C even when outside is −30°C. The body's heat is sufficient to warm a small enclosure.</div></div><div class="entry"><div class="entry-term">Frostbite</div><div class="entry-def">Affected skin turns white or gray and loses sensation. Rewarm gently with body heat — place affected fingers under armpits. Never rub frozen tissue; ice crystals tear cell walls.</div></div><div class="entry"><div class="entry-term">Avalanche Survival</div><div class="entry-def">If caught: discard equipment, swim upward with breast-stroke motion, cover your face. As motion slows, punch outward to create an air pocket before snow compacts.</div></div><div class="entry"><div class="entry-term">Altitude Sickness</div><div class="entry-def">Above 2500 m: ascend no faster than 300–500 m/day. Symptoms — headache, nausea, fatigue — mean stop ascending. Descent is the only reliable cure.</div></div><div class="entry"><div class="entry-term">Navigation in Whiteout</div><div class="entry-def">Follow ridgelines downhill. In a whiteout, use a rope or stay put. Valleys almost always lead to lower elevation and civilization.</div></div></div>
+                </section>
+                <section class="content-section" id="en-cave">
+                  <h2 class="sec-title">Cave Survival</h2>
+                  <p class="sec-lead">Caves are disorienting environments where a single equipment failure can become life-threatening. Light management and conservative movement are essential.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Three Light Sources</div><div class="entry-def">Never enter a cave beyond daylight reach without three independent light sources. If one fails, you have two backups. If two fail, you have one to exit.</div></div><div class="entry"><div class="entry-term">Mark Your Route</div><div class="entry-def">Leave visible markers at every junction — reflective tape, chalk, or stacked stones. Disorientation in a cave system is rapid and near-total.</div></div><div class="entry"><div class="entry-term">Flooding Risk</div><div class="entry-def">Cave floods can rise meters in minutes during surface rain — even distant rain. Never camp in a dry passage below the visible high-water line.</div></div><div class="entry"><div class="entry-term">Temperature</div><div class="entry-def">Most caves maintain 10–15°C year-round regardless of season. Without movement, the body loses heat to cave air steadily — hypothermia risk is real even in summer.</div></div><div class="entry"><div class="entry-term">If Lost</div><div class="entry-def">Stop moving. Stay in one place. Blow a whistle every 10 minutes — sound travels far in cave systems. Movement when lost consumes resources and may lead deeper into the cave.</div></div></div>
+                </section>
+                <section class="content-section" id="en-urban">
+                  <h2 class="sec-title">Urban Survival</h2>
+                  <p class="sec-lead">Urban disasters — earthquakes, power grid failures, civil unrest — require different skills than wilderness survival. Infrastructure dependency becomes a vulnerability.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Utilities</div><div class="entry-def">After a major event: treat all downed power lines as live. Turn off gas at the meter if you smell gas or see a broken line. Do not re-enter a structurally damaged building.</div></div><div class="entry"><div class="entry-term">Water Sources</div><div class="entry-def">Toilet tanks (not bowls) contain clean water — typically 6–8 liters. Water heaters hold 150–200 liters. Swimming pools can be used for sanitation after boiling or chemical treatment.</div></div><div class="entry"><div class="entry-term">Food Prioritization</div><div class="entry-def">Without power: eat refrigerated food within 4 hours, frozen food within 24–48 hours if the door stays closed. Canned goods last 1–5 years from manufacture date.</div></div><div class="entry"><div class="entry-term">Medical Priorities</div><div class="entry-def">Infection from untreated wounds kills slowly but surely. Clean wounds with clean water and cover. Know your blood type. Prioritize prescription medication resupply.</div></div><div class="entry"><div class="entry-term">Security</div><div class="entry-def">Move in groups after major events. Avoid displaying electronics, cash, or food openly. Establish a check-in schedule with family members at a predetermined location.</div></div><div class="entry"><div class="entry-term">Information</div><div class="entry-def">A battery-powered or hand-crank AM/FM radio provides official emergency broadcasts without requiring internet or mobile network.</div></div></div>
+                </section>
+                <section class="content-section" id="en-psychology">
+                  <h2 class="sec-title">Survival Psychology</h2>
+                  <p class="sec-lead">Psychological research on survival incidents consistently identifies mental attitude as the dominant factor — more significant than training, equipment, or physical condition.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">The Will to Survive</div><div class="entry-def">Survivors from documented incidents share one consistent trait: they refused to accept death as inevitable. This is not wishful thinking — it drives every decision toward action.</div></div><div class="entry"><div class="entry-term">Rule of Threes</div><div class="entry-def">3 minutes without air. 3 hours without shelter in cold conditions. 3 days without water. 3 weeks without food. This hierarchy determines your priority order.</div></div><div class="entry"><div class="entry-term">Managing Fear</div><div class="entry-def">Fear is physiologically useful — it sharpens focus and increases strength. Uncontrolled fear causes tunnel vision and irrational decisions. Channel it: identify what you can act on right now.</div></div><div class="entry"><div class="entry-term">Avoid Tunnel Vision</div><div class="entry-def">Every 30–60 minutes, stop completely. Reassess your situation from scratch as if you just arrived. Fresh assessment reveals options that urgency blinds you to.</div></div><div class="entry"><div class="entry-term">Group Dynamics</div><div class="entry-def">In a group: assign one clear decision-maker. Disagreements consume energy and time. Assign specific tasks to every person — idle minds spiral into despair.</div></div><div class="entry"><div class="entry-term">Hope as a Tool</div><div class="entry-def">Studies of POW survivors, shipwreck survivors, and disaster victims show that those who set micro-goals — survive today, find water this hour — outlasted those who thought only of final rescue.</div></div></div>
+                </section>
+                <section class="content-section" id="en-kit">
+                  <h2 class="sec-title">10 Essential Survival Items</h2>
+                  <p class="sec-lead">These ten categories cover the minimum equipment for a 72-hour wilderness emergency. Each item addresses a specific survival priority.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Water Purification</div><div class="entry-def">Iodine or chlorine tablets, or a 0.1-micron filter. Water is the most critical resource — purification enables use of any found water source.</div></div><div class="entry"><div class="entry-term">Fire Starting</div><div class="entry-def">Windproof lighter as primary, waterproof matches as secondary, ferro rod as tertiary. Fire provides warmth, water purification, signaling, and psychological comfort.</div></div><div class="entry"><div class="entry-term">Emergency Whistle</div><div class="entry-def">A loud whistle (100+ dB) carries further than a human voice and requires less energy. Three blasts = distress signal.</div></div><div class="entry"><div class="entry-term">Space Blanket</div><div class="entry-def">Reflects 90% of body heat. Weighs under 50 grams. Functions as shelter, ground insulation, signaling mirror, and rain collection surface.</div></div><div class="entry"><div class="entry-term">First Aid Kit</div><div class="entry-def">Minimum: sterile gauze, adhesive bandages, antiseptic wipes, pain relievers, and any personal prescription medications.</div></div><div class="entry"><div class="entry-term">Multi-tool or Fixed Blade Knife</div><div class="entry-def">For shelter construction, food preparation, first aid, fire preparation, and equipment repair. A fixed blade is more reliable than folding under stress.</div></div><div class="entry"><div class="entry-term">Flashlight and Batteries</div><div class="entry-def">Headlamp preferred — keeps hands free. Carry fresh batteries and test before every trip.</div></div><div class="entry"><div class="entry-term">Compass and Topographic Map</div><div class="entry-def">GPS fails when batteries die. A baseplate compass and printed topo map of your area never fail. Practice basic navigation before you need it.</div></div><div class="entry"><div class="entry-term">Paracord — 10+ Meters</div><div class="entry-def">550 paracord supports over 200 kg. Uses: shelter lashing, clothesline, snares, splint binding, emergency rope, boot laces.</div></div><div class="entry"><div class="entry-term">High-Calorie Emergency Food</div><div class="entry-def">Calorie-dense bars: 2000–2500 kcal per day minimum under exertion. Food is the lowest survival priority but essential for sustained decision-making quality.</div></div></div>
+                </section>
+                </div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking. No data collection.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-tr">
-          <div class="hero">
-            <div class="hero-tag">Çevrimdışı · 10 Dil · Reklam Yok</div>
-            <h1>Hayatta Kalma Rehberi</h1>
-            <p class="subtitle">Her ortamda hayatta kal.</p>
-            <p class="intro">Orman, çöl, deniz, mağara, soğuk ve kentsel ortamlar için pratik hayatta kalma teknikleri.</p>
-            <div class="pill-row"><span class="pill">Orman</span><span class="pill">Çöl</span><span class="pill">Deniz</span><span class="pill">Dağ</span><span class="pill">Mağara</span><span class="pill">Kentsel</span></div>
-            
+        <div class="lang-content" id="lang-tr" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · Türkçe</div>
+            <h1 class="hero-title">Hayatta Kalma Rehberi</h1>
+            <p class="hero-tagline">Her ortam için pratik hayatta kalma bilgisi</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Orman ve Tropikal Ortam</span></div><div class="card-body"><ul class="item-list"><li>DUR: Dur, Düşün, Gözlemle, Planla — panik öldürür, sakinlik kurtarır.</li><li>Önce barınak: Vücut ıslak ortamda 25 kat daha hızlı ısı kaybeder.</li><li>Su: Yağmur ve çiğ topla, aşağıya doğru hayvan izlerini takip et. Tüm suyu kaynat.</li><li>Ateş: Kuru kabuk ve yaprakları tutuşturucu olarak kullan.</li><li>Sinyal: Duman oluştur. Her şeyin üçü = tehlike sinyali.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Çöl Ortamı</span></div><div class="card-body"><ul class="item-list"><li>Şafak/alacakaranlıkta hareket et — öğlen sıcağı öldürücüdür.</li><li>Su her şeydir: Kuru nehir yataklarında 1 m kaz. Sabah çiği topla.</li><li>Tüm cildi güneşten koru. Isı çarpması görünce dur ve gölge ara.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Deniz ve Su Ortamı</span></div><div class="card-body"><ul class="item-list"><li>Araç batıyorsa: Mümkünse yanında kal.</li><li>Asla deniz suyu içme — dehidratasyonu hızlandırır.</li><li>Hipotermi: Mümkünse sudan çık, dizleri göğse çek.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Dağ ve Soğuk Ortam</span></div><div class="card-body"><ul class="item-list"><li>Hipotermi 1 numaralı katildir. Islak + soğuk + rüzgar = ölümcül.</li><li>Kar barınağı -30°C dışarıdan daha sıcak olabilir.</li><li>Donma: Beyaz deri, uyuşma. Vücut ısısıyla ısıt, ovma.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Hayatta Kalma Psikolojisi</span></div><div class="card-body"><ul class="item-list"><li>Hayatta kalma iradesi en önemli araçtır.</li><li>Üçler Kuralı: 3 dakika havasız, 3 saat barınaksız (soğukta), 3 gün susuz, 3 hafta yiyeceksiz.</li><li>Umut: Hayatta kalanların ortak özelliği — kurtarılacaklarına inanmaya devam etmeleri.</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Reklam yok · Takip yok · Çevrimdışı çalışır</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="layout" dir="ltr">
+                <aside class="sidebar">
+                  <div class="sidebar-inner">
+                    <p class="sidebar-desc">Orman, çöl, deniz, dağ, mağara ve kentsel ortamlar için kapsamlı bir referans. Her bölüm saha kullanımına uygun şekilde düzenlenmiştir — net, uygulanabilir ve çevrimdışı.</p>
+                    <nav class="toc-nav"><h3>İçindekiler</h3><ul><li><a href="#tr-forest" class="toc-link">Orman ve Tropikal</a></li><li><a href="#tr-desert" class="toc-link">Çöl</a></li><li><a href="#tr-sea" class="toc-link">Deniz ve Su</a></li><li><a href="#tr-mountain" class="toc-link">Dağ ve Soğuk</a></li><li><a href="#tr-cave" class="toc-link">Mağara</a></li><li><a href="#tr-urban" class="toc-link">Kentsel Hayatta Kalma</a></li><li><a href="#tr-psychology" class="toc-link">Psikoloji</a></li><li><a href="#tr-kit" class="toc-link">Temel Ekipman</a></li></ul></nav>
+                  </div>
+                </aside>
+                <div class="content-area">
+                  
+                <section class="content-section" id="tr-forest">
+                  <h2 class="sec-title">Orman ve Tropikal Ortam</h2>
+                  <p class="sec-lead">Ormanlar kaynak sunar ama ciddi tehlikeler de barındırır. İlk öncelik her zaman zihinsel denge — panik altında alınan kararlar nadiren doğrudur.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">DUR Prosedürü</div><div class="entry-def">Hareket etmeden önce: Dur, Düşün, Gözlemle, Planla. Hayatta kalma ölümlerinin çoğu ilk 24 saat içinde panik kaynaklı kararlar nedeniyle gerçekleşir.</div></div><div class="entry"><div class="entry-term">Önce Barınak</div><div class="entry-def">Vücut ıslak ortamda 25 kat daha hızlı ısı kaybeder. Barınağı karanlık basmadan, su ve yiyecekten önce kur. Basit bir çatı 30 dakika alır.</div></div><div class="entry"><div class="entry-term">Su Kaynakları</div><div class="entry-def">Yağmur ve sabah çiyini topla. Böcekleri ve hayvan izlerini aşağıya doğru takip et — su kaynağına ulaşırlar. Bulduğun tüm suyu içmeden önce kaynat veya arıt.</div></div><div class="entry"><div class="entry-term">Ateş Yakma</div><div class="entry-def">Kuru iç kabuk ve ölü yaprakları ateşlendirici olarak kullan. Yay matkabı veya çakmaktaşı yöntemleri çakmak olmadan çalışır. Örtü altında ateşi küçük tut.</div></div><div class="entry"><div class="entry-term">Distres Sinyalleri</div><div class="entry-def">Duman kilometre öteden görünür: beyaz duman için yeşil bitki yak (gündüz). Her şeyin üçü — 3 ateş, 3 düdük, 3 flaş — evrensel tehlike sinyalidir.</div></div><div class="entry"><div class="entry-term">Yön Bulma</div><div class="entry-def">Kuzey yarımkürede yosun ağaçların kuzey yüzünde daha kalın büyür. Güneş doğudan doğar, batıdan batar. Gerekirse çubuk gölge pusulası kullan.</div></div><div class="entry"><div class="entry-term">Yenilebilir Bitkiler</div><div class="entry-def">Bilinmeyen bitkiyi test et: bileğin derisine sür, 15 dk bekle; dudağa değdir, 15 dk; dile koy, 15 dk. Kimliği belirlenmemiş parlak kırmızı meyveler yeme.</div></div><div class="entry"><div class="entry-term">Vahşi Hayvanlar</div><div class="entry-def">Hayvanları şaşırtmamak için yürürken ses çıkar. Ayıdan asla koşarak kaçma — sakin konuşarak yavaşça geri çekil. İri kedilere karşı büyük görün.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-desert">
+                  <h2 class="sec-title">Çöl Ortamı</h2>
+                  <p class="sec-lead">Sıcak, susuzluk ve yönelim kaybı çölün başlıca katilleridir. Su tasarrufu ve gölge yönetimi zorunludur.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Hareket Zamanlaması</div><div class="entry-def">Yalnızca şafak ve alacakaranlıkta hareket et. Öğlen sıcaklığı 50°C'yi aşabilir ve saatler içinde ısı çarpmasına neden olabilir.</div></div><div class="entry"><div class="entry-term">Su Bulma</div><div class="entry-def">Kuru nehir yataklarının dış büküntüsünde 1 metre kaz — nem orada birikir. Sabah çiyini taşlardan bezle topla. Bazı kaktüs türleri su içerir ancak önce teşhis et.</div></div><div class="entry"><div class="entry-term">Güneşten Korunma</div><div class="entry-def">Tüm cildi kapat. Doğrudan güneş maruziyeti susuzluğu hissetmesen bile terleme yoluyla dehidratasyona neden olur.</div></div><div class="entry"><div class="entry-term">Isı Çarpması</div><div class="entry-def">Belirtiler: sıcak kuru deri, kafa karışıklığı, hızlı nabız. Hemen gölgeye geç, boyun ve kasıklara mevcut nemli her şeyi uy. Tedavisiz ölümcüldür.</div></div><div class="entry"><div class="entry-term">Sinyal</div><div class="entry-def">Ayna yansıması 15 km'den görünür. Kayalarla veya molozlarla büyük geometrik şekiller oluştur — hava araçlarından dikkat çeker.</div></div><div class="entry"><div class="entry-term">Barınak</div><div class="entry-def">Yer altı 10-20°C daha serindir. Sığ bir hendek kaz ve gölgelik için örtü yap. Sıcak toprağa asla doğrudan yatma.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-sea">
+                  <h2 class="sec-title">Deniz ve Su Ortamı</h2>
+                  <p class="sec-lead">Açık su hayatta kalması üç faktöre bağlıdır: yüzmek, vücut sıcaklığını korumak ve kurtarıcılara sinyal vermek.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Araçla Kal</div><div class="entry-def">Teknen batıyorsa mümkünse enkaz yakınında kal. Yüzen bir enkaz alanı havadan tek bir kişiden çok daha kolay görünür.</div></div><div class="entry"><div class="entry-term">Hipotermi — YARDIM Pozisyonu</div><div class="entry-def">Dizleri göğse çek, kolları dizlerin etrafına sar. Bu YARDIM pozisyonu kasık ve koltuk altından ısı kaçışını yüzde 50'ye kadar yavaşlatır.</div></div><div class="entry"><div class="entry-term">Asla Deniz Suyu İçme</div><div class="entry-def">Deniz suyu yüzde 3,5 tuz içerir. İçmek böbrekleri tükettiğinden içilen miktardan fazla su kaybettirerek dehidratasyonu hızlandırır.</div></div><div class="entry"><div class="entry-term">Dip Akıntıları</div><div class="entry-def">Akıntıya karşı değil, kıyıya paralel yüz. Dip akıntıları dar olur — çoğu 10 metreden dardır. Karşı yüzersen tükenirsin.</div></div><div class="entry"><div class="entry-term">Köpekbalığı Karşılaşması</div><div class="entry-def">Sakin ve hareketsiz kal. Saldırı kaçınılmazsa burun, göz veya solungaç yarıklarına sert vur.</div></div><div class="entry"><div class="entry-term">Denizde Sinyal</div><div class="entry-def">Parlak renkli giysi, ayna flaşı, boya işaretleyiciler ve ıslık. Gece SOS deseniyle herhangi bir ışık kaynağı kullan.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-mountain">
+                  <h2 class="sec-title">Dağ ve Soğuk Ortam</h2>
+                  <p class="sec-lead">Soğuk ortamlar her hatayı cezalandırır. Islak giysi, rüzgar ve yorgunluk üçlüsü ılıman sıcaklıklarda bile saatler içinde ölümcül olabilir.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Hipotermi Aşamaları</div><div class="entry-def">Hafif (32-35°C çekirdek): titreme, koordinasyon bozukluğu. Ağır (32°C altı): titreme durur, kafa karışıklığı, bilinç kaybı. Ağır hipotermi hastane tedavisi gerektirir.</div></div><div class="entry"><div class="entry-term">Kar Barınağı</div><div class="entry-def">Dal ve karla kaplı bir kar hendeği, dışarısı -30°C iken iç sıcaklığı 0°C'ye yakın tutabilir. Küçük bir mekânı ısıtmak için vücudun ısısı yeterlidir.</div></div><div class="entry"><div class="entry-term">Donma</div><div class="entry-def">Etkilenen deri beyazlaşır veya grilenir ve his kaybeder. Koltuk altı ile vücut ısısıyla yavaşça ısıt. Donmuş dokuyu asla ovat — buz kristalleri hücre duvarlarını yırtar.</div></div><div class="entry"><div class="entry-term">Çığ Hayatta Kalma</div><div class="entry-def">Yakalanırsan ekipmanı at, kurbağalama hareketiyle yukarı yüz ve yüz önünde bir hava cebi oluştur. Kar katılaşmadan bunu yap.</div></div><div class="entry"><div class="entry-term">İrtifa Hastalığı</div><div class="entry-def">2500 m üzerinde: günde 300-500 m'den fazla çıkma. Belirtiler — baş ağrısı, bulantı, yorgunluk — iniş gerektiğini gösterir.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-cave">
+                  <h2 class="sec-title">Mağara Ortamı</h2>
+                  <p class="sec-lead">Mağaralar, tek bir ekipman arızasının hayati tehlikeye dönüşebildiği yönlendirici olmayan ortamlardır.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Üç Işık Kaynağı</div><div class="entry-def">Gün ışığı erişimi dışına asla üç bağımsız ışık kaynağı olmadan girme. Biri arızalanırsa iki yedeğin var.</div></div><div class="entry"><div class="entry-term">Rotayı İşaretle</div><div class="entry-def">Her kavşakta görünür işaretler bırak — yansıtıcı bant, tebeşir veya istiflenmiş taşlar. Mağara sisteminde yönelim kaybı hızlı ve neredeyse tam olarak gerçekleşir.</div></div><div class="entry"><div class="entry-term">Taşkın Riski</div><div class="entry-def">Yüzeyde uzak yağış sırasında bile mağara taşkınları dakikalar içinde metreler yükselebilir. Görünür yüksek su çizgisinin altındaki kuru geçitte asla kamp kurma.</div></div><div class="entry"><div class="entry-term">Sıcaklık</div><div class="entry-def">Çoğu mağara yılın her döneminde 10-15°C tutar. Hareket olmadan vücut ısısı sürekli kaybolur — yaz aylarında bile hipotermi riski gerçektir.</div></div><div class="entry"><div class="entry-term">Kaybolursan</div><div class="entry-def">Hareketi durdur. Bir yerde kal. Her 10 dakikada bir ıslık çal — ses mağara sistemlerinde uzağa taşınır.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-urban">
+                  <h2 class="sec-title">Kentsel Hayatta Kalma</h2>
+                  <p class="sec-lead">Kentsel afetler farklı beceriler gerektirir. Altyapı bağımlılığı bir kırılganlık haline gelir.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Hizmetler</div><div class="entry-def">Büyük bir olaydan sonra: tüm düşmüş elektrik tellerini canlı kabul et. Gaz kokusunda sayaçtan kapat. Hasar görmüş binaya tekrar girme.</div></div><div class="entry"><div class="entry-term">Su Kaynakları</div><div class="entry-def">Rezervuarlar (klozet kabı değil) temiz su içerir — genellikle 6-8 litre. Şofbenler 150-200 litre tutar. Havuz suyu kaynatma veya kimyasal işlem sonrası kullanılabilir.</div></div><div class="entry"><div class="entry-term">Yiyecek Önceliklendirme</div><div class="entry-def">Elektriksiz: buzdolabı yiyeceklerini 4 saat içinde, dondurucuyu 24-48 saatte tüket. Konserve mallar üretim tarihinden 1-5 yıl dayanır.</div></div><div class="entry"><div class="entry-term">Güvenlik</div><div class="entry-def">Büyük olaylardan sonra grup halinde hareket et. Elektronik, nakit veya yiyeceği açıkta gösterme. Önceden belirlenmiş bir yerde aile üyeleriyle toplantı planı yap.</div></div><div class="entry"><div class="entry-term">Bilgi</div><div class="entry-def">Pilli veya el çevirmeli AM/FM radyo, internet veya mobil ağ gerektirmeden resmi acil yayınları sağlar.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-psychology">
+                  <h2 class="sec-title">Hayatta Kalma Psikolojisi</h2>
+                  <p class="sec-lead">Hayatta kalma olayları üzerine yapılan psikoloji araştırmaları, zihinsel tutumu baskın faktör olarak tutarlı biçimde tanımlar — eğitim, ekipman veya fiziksel durumdan daha belirleyici.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Hayatta Kalma İradesi</div><div class="entry-def">Belgelenmiş olaylardan sağ kurtulanlar tek bir tutarlı özellik paylaşır: ölümü kaçınılmaz olarak kabul etmeyi reddettiler.</div></div><div class="entry"><div class="entry-term">Üçler Kuralı</div><div class="entry-def">3 dakika havasız. Soğuk ortamda 3 saat barınaksız. 3 gün susuz. 3 hafta yiyeceksiz. Bu hiyerarşi öncelik sıranı belirler.</div></div><div class="entry"><div class="entry-term">Korkuyu Yönetmek</div><div class="entry-def">Korku fizyolojik olarak yararlıdır — odağı keskinleştirir ve gücü artırır. Kontrolsüz korku tünel görüşüne neden olur. Şu an üzerinde harekete geçebileceğin şeyleri belirle.</div></div><div class="entry"><div class="entry-term">Tünel Görüşünden Kaçın</div><div class="entry-def">Her 30-60 dakikada bir tamamen dur. Durumunu sıfırdan değerlendir. Taze değerlendirme, aciliyetin gözden kaçırdığı seçenekleri ortaya çıkarır.</div></div><div class="entry"><div class="entry-term">Umut Bir Araçtır</div><div class="entry-def">Küçük hedefler belirle: bugün hayatta kal, bu saat su bul. POW ve gemi kazası hayatta kalanlar üzerine yapılan çalışmalar, mikro hedefler belirleyenlerin son kurtarılmayı düşünenlerden daha uzun süre dayanabildiğini gösteriyor.</div></div></div>
+                </section>
+                <section class="content-section" id="tr-kit">
+                  <h2 class="sec-title">10 Temel Hayatta Kalma Malzemesi</h2>
+                  <p class="sec-lead">Bu on kategori, 72 saatlik bir doğa acil durumu için minimum ekipmanı kapsar.</p>
+                  <div class="entry-list"><div class="entry"><div class="entry-term">Su Arıtma</div><div class="entry-def">İyot veya klor tabletleri ya da 0,1 mikron filtre. Su en kritik kaynaktır — arıtma bulunan herhangi bir su kaynağının kullanılmasını sağlar.</div></div><div class="entry"><div class="entry-term">Ateş Yakıcı</div><div class="entry-def">Ana olarak rüzgara dayanıklı çakmak, yedek olarak su geçirmez kibrit, üçüncül olarak çakmak çeliği.</div></div><div class="entry"><div class="entry-term">Acil Düdük</div><div class="entry-def">Yüksek sesli düdük (100+ dB) insan sesinden daha uzağa taşınır ve daha az enerji gerektirir. Üç ses = tehlike sinyali.</div></div><div class="entry"><div class="entry-term">Uzay Battaniyesi</div><div class="entry-def">Vücut ısısının yüzde 90'ını yansıtır. 50 gramın altında ağırlık. Barınak, zemin yalıtımı, sinyal aynası ve yağmur toplama yüzeyi olarak kullanılır.</div></div><div class="entry"><div class="entry-term">İlk Yardım Çantası</div><div class="entry-def">Minimum: steril gazlı bez, yapışkanlı bandaj, antiseptik mendil, ağrı kesici ve kişisel reçeteli ilaçlar.</div></div><div class="entry"><div class="entry-term">Çok Amaçlı Alet veya Bıçak</div><div class="entry-def">Barınak inşaatı, yiyecek hazırlama, ilk yardım ve ekipman onarımı için.</div></div><div class="entry"><div class="entry-term">El Feneri ve Piller</div><div class="entry-def">Baş lambası tercih edilir — elleri serbest bırakır. Her seferinde taze pil takılı olarak başlat.</div></div><div class="entry"><div class="entry-term">Pusula ve Topografik Harita</div><div class="entry-def">GPS pil bitiminde çalışmaz. Baseplate pusula ve bölgenin baskı topoğrafik haritası asla bozulmaz.</div></div><div class="entry"><div class="entry-term">Paraşüt İpi — 10+ Metre</div><div class="entry-def">550 paraşüt ipi 200 kg'den fazlayı taşır. Kullanım alanları: barınak bağlama, çamaşır ipi, tuzak, atella bağlama, ip.</div></div><div class="entry"><div class="entry-term">Yüksek Kalorili Acil Yiyeceği</div><div class="entry-def">Egzersiz altında günlük minimum 2000-2500 kcal yoğun bar. Yiyecek hayatta kalma önceliğinin en altında olsa da sürekli karar alma kalitesi için önemlidir.</div></div></div>
+                </section>
+                </div>
+              </div>
+          <footer class="page-footer">
+            <p>Ücretsiz kullanım. Reklam yok. Takip yok. Veri toplanmaz.</p>
+            <p class="footer-credit">Geliştirici <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-ar">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>دليل البقاء على قيد الحياة</h1>
-            <p class="subtitle">ابق على قيد الحياة في أي بيئة.</p>
-            <p class="intro">تقنيات بقاء عملية للغابات والصحراء والبحر والكهوف والبيئات الحضرية.</p>
-            
-            
+        <div class="lang-content" id="lang-ar" data-dir="rtl">
+          <div class="page-hero" dir="rtl">
+            <div class="hero-eyebrow">Open Source · Offline · العربية</div>
+            <h1 class="hero-title">دليل البقاء</h1>
+            <p class="hero-tagline">معرفة البقاء لأي بيئة</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>بلا إعلانات · بلا تتبع · يعمل دون إنترنت</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="rtl">
+                <div class="entry-list"><div class="entry"><div class="entry-term">قاعدة الثلاثة</div><div class="entry-def">3 دقائق بدون هواء · 3 ساعات بدون مأوى (البرد) · 3 أيام بدون ماء · 3 أسابيع بدون طعام</div></div><div class="entry"><div class="entry-term">الغابة</div><div class="entry-def">توقف، فكر، الاحظ، خطط. الملجأ أولاً. اغلِ المياه. أشعل النار بالاحتكاك. أرسل إشارة بالدخان.</div></div><div class="entry"><div class="entry-term">الصحراء</div><div class="entry-def">تحرك فقط عند الفجر/الغروب. احفر في الأنهار الجافة للماء. غطِ جميع الجلد.</div></div><div class="entry"><div class="entry-term">البحر</div><div class="entry-def">ابق مع البقايا. لا تشرب ماء البحر. موقف HELP: ركبتا إلى الصدر.</div></div><div class="entry"><div class="entry-term">الجبل</div><div class="entry-def">الرطوبة + البرد + الريح = قاتل. ملجأ ثلجي. لا تفرك الأنسجة المتجمدة.</div></div><div class="entry"><div class="entry-term">المدينة</div><div class="entry-def">تجنب أسلاك الكهرباء. خزان المرحاض = ماء نظيف. الراديو بالبطارية للأخبار.</div></div><div class="entry"><div class="entry-term">علم النفس</div><div class="entry-def">إرادة البقاء هي الأداة الأهم. حدد أهدافاً صغيرة. تجنب النفق البصري.</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-es">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>Guía de Supervivencia</h1>
-            <p class="subtitle">Sobrevive en cualquier entorno.</p>
-            <p class="intro">Técnicas prácticas de supervivencia para bosques, desiertos, mar, cuevas y entornos urbanos.</p>
-            
-            
+        <div class="lang-content" id="lang-es" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · Español</div>
+            <h1 class="hero-title">Guía de Supervivencia</h1>
+            <p class="hero-tagline">Conocimiento de supervivencia para cualquier entorno</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Sin anuncios · Sin rastreo · Funciona sin internet</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">Regla de los Tres</div><div class="entry-def">3 min sin aire · 3 h sin refugio (frío) · 3 días sin agua · 3 semanas sin comida</div></div><div class="entry"><div class="entry-term">Bosque</div><div class="entry-def">Para, Piensa, Observa, Planifica. Refugio primero. Hierve el agua. Enciende fuego con fricción. Señaliza con humo.</div></div><div class="entry"><div class="entry-term">Desierto</div><div class="entry-def">Muévete solo al amanecer/anochecer. Cava en cauces secos. Cubre toda la piel.</div></div><div class="entry"><div class="entry-term">Mar</div><div class="entry-def">Quédate con los restos. No bebas agua de mar. Posición HELP: rodillas al pecho.</div></div><div class="entry"><div class="entry-term">Montaña</div><div class="entry-def">Húmedo + frío + viento = letal. Refugio de nieve. Nunca frotes tejido congelado.</div></div><div class="entry"><div class="entry-term">Ciudad</div><div class="entry-def">Evita cables caídos. Tanque del inodoro = agua limpia. Radio a pilas para noticias.</div></div><div class="entry"><div class="entry-term">Psicología</div><div class="entry-def">La voluntad de sobrevivir es la herramienta más importante. Fija micrometas. Evita la visión de túnel.</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-pt">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>Guia de Sobrevivência</h1>
-            <p class="subtitle">Sobreviva em qualquer ambiente.</p>
-            <p class="intro">Técnicas práticas de sobrevivência para florestas, desertos, mar, cavernas e ambientes urbanos.</p>
-            
-            
+        <div class="lang-content" id="lang-pt" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · Português</div>
+            <h1 class="hero-title">Guia de Sobrevivência</h1>
+            <p class="hero-tagline">Conhecimento de sobrevivência para qualquer ambiente</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Sem anúncios · Sem rastreamento · Funciona offline</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">Regra dos Três</div><div class="entry-def">3 min sem ar · 3 h sem abrigo (frio) · 3 dias sem água · 3 semanas sem comida</div></div><div class="entry"><div class="entry-term">Floresta</div><div class="entry-def">Pare, Pense, Observe, Planeje. Abrigo primeiro. Ferva a água. Acenda fogo por fricção.</div></div><div class="entry"><div class="entry-term">Deserto</div><div class="entry-def">Mova-se apenas ao amanhecer/anoitecer. Cave em leitos secos. Cubra toda a pele.</div></div><div class="entry"><div class="entry-term">Mar</div><div class="entry-def">Fique com os destroços. Não beba água do mar. Posição HELP: joelhos ao peito.</div></div><div class="entry"><div class="entry-term">Montanha</div><div class="entry-def">Molhado + frio + vento = letal. Abrigo de neve. Nunca esfregue tecido congelado.</div></div><div class="entry"><div class="entry-term">Cidade</div><div class="entry-def">Evite fios caídos. Caixa do vaso = água limpa. Rádio a pilhas para notícias.</div></div><div class="entry"><div class="entry-term">Psicologia</div><div class="entry-def">A vontade de sobreviver é a ferramenta mais importante. Defina micro-objetivos.</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-ru">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>Руководство по выживанию</h1>
-            <p class="subtitle">Выживайте в любой среде.</p>
-            <p class="intro">Практические техники выживания в лесу, пустыне, море, пещерах и городских условиях.</p>
-            
-            
+        <div class="lang-content" id="lang-ru" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · Русский</div>
+            <h1 class="hero-title">Руководство по выживанию</h1>
+            <p class="hero-tagline">Практические знания о выживании</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Без рекламы · Без отслеживания · Работает офлайн</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">Правило трёх</div><div class="entry-def">3 мин без воздуха · 3 ч без укрытия (холод) · 3 дня без воды · 3 недели без еды</div></div><div class="entry"><div class="entry-term">Лес</div><div class="entry-def">Остановись, Подумай, Осмотрись, Планируй. Сначала укрытие. Кипяти воду.</div></div><div class="entry"><div class="entry-term">Пустыня</div><div class="entry-def">Движение только на рассвете/закате. Рой в сухих руслах рек. Прикрой всю кожу.</div></div><div class="entry"><div class="entry-term">Море</div><div class="entry-def">Оставайся с обломками. Не пей морскую воду. Позиция HELP: колени к груди.</div></div><div class="entry"><div class="entry-term">Горы</div><div class="entry-def">Мокро + холодно + ветер = смертельно. Снежное убежище. Не три замёрзшие ткани.</div></div><div class="entry"><div class="entry-term">Город</div><div class="entry-def">Избегай упавших проводов. Бачок унитаза = чистая вода. Радио на батарейках.</div></div><div class="entry"><div class="entry-term">Психология</div><div class="entry-def">Воля к жизни — самый важный инструмент. Ставь микроцели.</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-zh">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>生存指南</h1>
-            <p class="subtitle">在任何环境中生存。</p>
-            <p class="intro">适用于森林、沙漠、海洋、洞穴和城市环境的实用生存技巧。</p>
-            
-            
+        <div class="lang-content" id="lang-zh" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · 中文</div>
+            <h1 class="hero-title">生存指南</h1>
+            <p class="hero-tagline">任何环境的实用生存知识</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>无广告 · 无追踪 · 离线可用</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">三三法则</div><div class="entry-def">3分钟无空气 · 寒冷中3小时无庇护所 · 3天无水 · 3周无食物</div></div><div class="entry"><div class="entry-term">森林</div><div class="entry-def">停止、思考、观察、计划。先找庇护所。煮沸所有水。用摩擦生火。</div></div><div class="entry"><div class="entry-term">沙漠</div><div class="entry-def">只在黎明/黄昏移动。在干涸河床挖掘找水。遮盖所有皮肤。</div></div><div class="entry"><div class="entry-term">海洋</div><div class="entry-def">待在残骸旁。不要喝海水。HELP姿势：双膝贴胸。</div></div><div class="entry"><div class="entry-term">山地</div><div class="entry-def">潮湿+寒冷+风=致命。雪地庇护所。不要摩擦冻伤组织。</div></div><div class="entry"><div class="entry-term">城市</div><div class="entry-def">避开倒下的电线。马桶水箱=干净水。电池收音机获取新闻。</div></div><div class="entry"><div class="entry-term">心理学</div><div class="entry-def">求生意志是最重要的工具。设定微目标。</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-de">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>Überlebenshandbuch</h1>
-            <p class="subtitle">In jeder Umgebung überleben.</p>
-            <p class="intro">Praktische Überlebenstechniken für Wald, Wüste, Meer, Höhlen und städtische Umgebungen.</p>
-            
-            
+        <div class="lang-content" id="lang-de" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · Deutsch</div>
+            <h1 class="hero-title">Überlebenshandbuch</h1>
+            <p class="hero-tagline">Praktisches Überlebenswissen für jede Umgebung</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Keine Werbung · Kein Tracking · Funktioniert offline</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">Dreier-Regel</div><div class="entry-def">3 Min ohne Luft · 3 Std ohne Schutz (Kälte) · 3 Tage ohne Wasser · 3 Wochen ohne Nahrung</div></div><div class="entry"><div class="entry-term">Wald</div><div class="entry-def">Stopp, Denk, Beobachte, Plan. Schutz zuerst. Wasser abkochen. Feuer durch Reibung.</div></div><div class="entry"><div class="entry-term">Wüste</div><div class="entry-def">Nur in der Dämmerung bewegen. In trockenen Flussbetten graben. Alle Haut bedecken.</div></div><div class="entry"><div class="entry-term">Meer</div><div class="entry-def">Bei den Trümmern bleiben. Kein Meerwasser trinken. HELP-Position: Knie an Brust.</div></div><div class="entry"><div class="entry-term">Gebirge</div><div class="entry-def">Nass + kalt + Wind = tödlich. Schneeschutz. Gefrorenes Gewebe nie einreiben.</div></div><div class="entry"><div class="entry-term">Stadt</div><div class="entry-def">Gefallene Leitungen meiden. Spülkasten = sauberes Wasser. Batteriebetriebenes Radio.</div></div><div class="entry"><div class="entry-term">Psychologie</div><div class="entry-def">Der Überlebenswille ist das wichtigste Werkzeug. Mikroziele setzen.</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-fr">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>Guide de Survie</h1>
-            <p class="subtitle">Survivez dans n'importe quel environnement.</p>
-            <p class="intro">Techniques de survie pratiques pour forêts, déserts, mer, grottes et environnements urbains.</p>
-            
-            
+        <div class="lang-content" id="lang-fr" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · Français</div>
+            <h1 class="hero-title">Guide de Survie</h1>
+            <p class="hero-tagline">Connaissances pratiques de survie</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Sans publicité · Sans tracking · Fonctionne hors ligne</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">Règle des Trois</div><div class="entry-def">3 min sans air · 3 h sans abri (froid) · 3 jours sans eau · 3 semaines sans nourriture</div></div><div class="entry"><div class="entry-term">Forêt</div><div class="entry-def">Arrêtez, Réfléchissez, Observez, Planifiez. Abri d'abord. Faites bouillir l'eau.</div></div><div class="entry"><div class="entry-term">Désert</div><div class="entry-def">Bougez uniquement à l'aube/crépuscule. Creusez dans les lits secs. Couvrez toute la peau.</div></div><div class="entry"><div class="entry-term">Mer</div><div class="entry-def">Restez avec les débris. Ne buvez pas d'eau de mer. Position HELP: genoux à la poitrine.</div></div><div class="entry"><div class="entry-term">Montagne</div><div class="entry-def">Humide + froid + vent = mortel. Abri de neige. Ne frottez jamais les tissus gelés.</div></div><div class="entry"><div class="entry-term">Ville</div><div class="entry-def">Évitez les fils tombés. Réservoir des toilettes = eau propre. Radio à piles pour les nouvelles.</div></div><div class="entry"><div class="entry-term">Psychologie</div><div class="entry-def">La volonté de survivre est l'outil le plus important. Fixez des micro-objectifs.</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
 
-        <div class="lang-content" id="lang-ja">
-          <div class="hero">
-            <div class="hero-tag">Offline · 10 Languages · No Ads</div>
-            <h1>サバイバルガイド</h1>
-            <p class="subtitle">どんな環境でも生き延びる。</p>
-            <p class="intro">森林、砂漠、海、洞窟、都市環境向けの実践的なサバイバル技術。</p>
-            
-            
+        <div class="lang-content" id="lang-ja" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Open Source · Offline · 日本語</div>
+            <h1 class="hero-title">サバイバルガイド</h1>
+            <p class="hero-tagline">あらゆる環境での実践的なサバイバル知識</p>
           </div>
           
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Rule of Threes</span></div><div class="card-body"><ul class="item-list"><li>3 minutes without air · 3 hours without shelter (cold) · 3 days without water · 3 weeks without food</li><li>Stay calm. Assess. Act deliberately.</li><li>International emergency: 112</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>広告なし · 追跡なし · オフライン動作</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+              <div class="short-layout" dir="ltr">
+                <div class="entry-list"><div class="entry"><div class="entry-term">3の法則</div><div class="entry-def">3分間空気なし · 寒冷地で3時間避難所なし · 3日間水なし · 3週間食料なし</div></div><div class="entry"><div class="entry-term">森林</div><div class="entry-def">止まる・考える・観察する・計画する。まず避難所。水を煮沸。摩擦で火を起こす。</div></div><div class="entry"><div class="entry-term">砂漠</div><div class="entry-def">夜明け・夕暮れ時のみ移動。乾燥した川床を掘る。すべての肌を覆う。</div></div><div class="entry"><div class="entry-term">海</div><div class="entry-def">残骸の近くにいる。海水を飲まない。HELP姿勢：膝を胸に引き寄せる。</div></div><div class="entry"><div class="entry-term">山</div><div class="entry-def">濡れ＋寒さ＋風＝致命的。雪の避難所。凍傷組織を絶対にこすらない。</div></div><div class="entry"><div class="entry-term">都市</div><div class="entry-def">倒れた電線を避ける。トイレタンク＝きれいな水。電池式ラジオでニュース。</div></div><div class="entry"><div class="entry-term">心理学</div><div class="entry-def">生存への意志が最も重要なツール。マイクロゴールを設定する。</div></div></div>
+              </div>
+          <footer class="page-footer">
+            <p>Free to use. No ads. No tracking.</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-</main>
 
 <script>
 (function(){
+  var KEY = 'survival-guide-lang';
   var btns = document.querySelectorAll('.lang-btn');
   var contents = document.querySelectorAll('.lang-content');
-  var KEY = document.documentElement.dataset.langKey || 'site-lang';
-  var supported = Array.from(btns).map(function(b){return b.dataset.lang});
+  var supported = Array.from(btns).map(function(b){return b.dataset.lang;});
 
   function activate(code){
-    contents.forEach(function(el){el.classList.remove('active')});
-    btns.forEach(function(b){b.classList.remove('active')});
-    var c = document.getElementById('lang-'+code);
-    var b = document.querySelector('.lang-btn[data-lang="'+code+'"]');
+    contents.forEach(function(el){el.classList.remove('active');});
+    btns.forEach(function(b){b.classList.remove('active');});
+    var c = document.getElementById('lang-' + code);
+    var b = document.querySelector('.lang-btn[data-lang="' + code + '"]');
     if(c) c.classList.add('active');
     if(b) b.classList.add('active');
     document.documentElement.lang = code;
+    var dir = c ? (c.dataset.dir || 'ltr') : 'ltr';
+    document.documentElement.dir = dir;
     try{localStorage.setItem(KEY, code);}catch(e){}
   }
 
   var saved = null;
   try{saved = localStorage.getItem(KEY);}catch(e){}
-  var browser = (navigator.language||'en').split('-')[0];
-  var lang = supported.indexOf(saved)>-1 ? saved :
-             (supported.indexOf(browser)>-1 ? browser : 'en');
+  var br = (navigator.language || 'en').split('-')[0];
+  var lang = supported.indexOf(saved) > -1 ? saved : (supported.indexOf(br) > -1 ? br : 'en');
   activate(lang);
 
   btns.forEach(function(b){
