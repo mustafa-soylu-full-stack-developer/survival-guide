@@ -1,27 +1,38 @@
 # Survival Guide
 
-> Offline · 10 Languages · Forest · Desert · Sea · Cave · Urban · PWA
+> Offline · Encyclopedic · 10 Languages · No Ads · No Tracking · PWA
 
-Practical survival techniques for any environment.
+Comprehensive field-ready survival reference covering forest, desert, sea, mountain, cave, and urban environments.
 
 ## Live Site
 
-[mustafa-soylu-full-stack-developer.github.io/survival-guide](https://mustafa-soylu-full-stack-developer.github.io/survival-guide/)
+**[mustafa-soylu-full-stack-developer.github.io/survival-guide](https://mustafa-soylu-full-stack-developer.github.io/survival-guide/)**
 
-## Environments Covered
-- Forest and Jungle
-- Desert
-- Sea and Water
-- Mountain and Cold
-- Cave
-- Urban Survival
-- Psychology of Survival
-- 10 Essential Items
+## Languages
+
+English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
+
+## Content Sections
+
+| Section | Coverage |
+|---------|----------|
+| Forest & Jungle | STOP procedure, shelter, water, fire, signals, navigation, food, wildlife |
+| Desert | Movement timing, water finding, sun protection, heat stroke, signaling |
+| Sea & Water | Vessel survival, hypothermia, hydration, rip currents, sharks, signaling |
+| Mountain & Cold | Hypothermia stages, snow shelter, frostbite, avalanche, altitude sickness |
+| Cave | Light management, route marking, flooding, temperature, lost procedure |
+| Urban Survival | Utilities, water sources, food prioritization, medical, security |
+| Psychology | Will to survive, Rule of Threes, fear management, micro-goals |
+| Essential Kit | 10 essential items with detailed rationale for each |
 
 ## Features
-- 100% Offline PWA
-- 10 languages
-- No ads, no tracking, no data collection
+
+- Encyclopedic reference format — term + definition structure
+- Sidebar navigation with section anchors
+- Responsive layout (desktop sidebar + mobile stacked)
+- 100% offline PWA with Service Worker
+- No ads · No tracking · No data collection
+- MIT License
 
 ## Developer
 
