@@ -10,7 +10,7 @@ Comprehensive offline survival reference for forest, desert, sea, mountain, cave
 
 ## Languages
 
-English · Türkçe · العربية · Español · Português · Русский · 中文 · Deutsch · Français · 日本語
+English · Türkçe · العربية · Español · Português · Русский ·  · Deutsch · Français ·
 
 ## Content
 
@@ -36,7 +36,7 @@ English · Türkçe · العربية · Español · Português · Русски�
 - PWA install prompt (Add to Home Screen)
 - iOS apple-mobile-web-app support
 - GitHub Actions CI/CD
-- ⭐ Star & 💬 Suggest links in footer
+-  Star &  Suggest links in footer
 
 ## Privacy
 
@@ -51,3 +51,19 @@ Only notes and language preference stored in localStorage on your device.
 [![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
 
 > Technology should serve people, not exploit them. Built for humanity. Free forever.
+
+## Contribute
+
+This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
+
+**How it works:**
+
+1. Open a contribution proposal via GitHub Issues:
+   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
+2. Describe your idea clearly — what, why, and how
+3. We review and respond
+4. If approved, you can open a pull request
+
+All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
+
+> This project is built for humanity. Quality and accuracy matter more than speed.
