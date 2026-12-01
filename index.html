@@ -1,21 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Free offline survival guide — forest, desert, sea, mountain, cave, urban. 10 languages. No ads. No tracking.">
-  <meta name="keywords" content="survival guide, wilderness survival, desert survival, sea survival, mountain survival, offline, multilingual, humanitarian, open source, PWA">
-  <meta name="author" content="Mustafa SOYLU">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Survival Guide">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000'/%3E%3Cpath d='M256 60l80 120H280v60l60 90H300v80H212v-80H172l60-90v-60H180z' fill='%2373e6a1'/%3E%3C/svg%3E">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
-  <meta property="og:title" content="Survival Guide — offline survival reference">
-  <meta property="og:description" content="Free offline survival guide. 10 languages. No ads.">
-  <link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<meta name="description" content="Free offline survival guide — forest, desert, sea, mountain, cave, urban. 10 languages. No ads.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Survival Guide">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000'/%3E%3Cpath d='M256 60l80 120H280v60l60 90H300v80H212v-80H172l60-90v-60H180z' fill='%2373e6a1'/%3E%3C/svg%3E">
   <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
   <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
   <link rel="alternate" hreflang="ar" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
@@ -25,478 +15,647 @@
   <link rel="alternate" hreflang="zh" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
   <link rel="alternate" hreflang="de" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
   <link rel="alternate" hreflang="fr" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
-  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
-  <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
-  <link rel="manifest" href="./manifest.json">
-  <title>Survival Guide — offline survival reference</title>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Survival Guide", "url": "https://mustafa-soylu-full-stack-developer.github.io/survival-guide/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU", "url": "https://github.com/mustafa-soylu-full-stack-developer"}, "description": "Free offline survival guide for forest, desert, sea, mountain, cave, urban. 10 languages. No ads.", "license": "https://opensource.org/licenses/MIT"}</script>
-  <style>
-    :root{color-scheme:dark;--bg:#000;--panel:#0d1a0e;--line:#1e3022;--text:#e2f0e4;--muted:#7aaa7e;--accent:#73e6a1;--danger:#ff5b5b;--warn:#ffd400;--blue:#60a5fa;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-    *{box-sizing:border-box}
-    html{background:var(--bg);scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6}
-    button,input,select,textarea{font:inherit}
-    button,a,select{touch-action:manipulation}
-    a{color:var(--accent)}
-    button{min-height:48px;padding:.6rem 1rem;border:2px solid var(--accent);border-radius:.6rem;background:var(--panel);color:var(--text);font-weight:700;cursor:pointer;transition:all .15s}
-    button:hover{background:#162518;border-color:#9af5b4}
-    button[aria-pressed=true]{background:var(--accent);color:#000}
-    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-    .skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:#000;padding:1rem;border:2px solid var(--accent)}
-    .top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;padding:.7rem max(1rem,env(safe-area-inset-left));background:#000;border-bottom:1px solid var(--line)}
-    .brand{font-size:1.1rem;font-weight:900;letter-spacing:-.02em;color:var(--accent)}
-    .lang-wrap{display:flex;align-items:center;gap:.5rem;font-size:.88rem}
-    .lang-wrap select{min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:.5rem;padding:.35rem .6rem}
-    .wrap{width:min(100% - 1.5rem,920px);margin:auto;padding:0 .75rem}
-    /* Install banner */
-    .install-banner{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:.8rem;padding:1rem 1.2rem;margin:1rem 0;align-items:center;gap:1rem;flex-wrap:wrap}
-    .install-banner.show{display:flex}
-    .install-banner-text{flex:1}
-    .install-banner-text strong{display:block;color:var(--accent);margin-bottom:.2rem}
-    .install-banner-text p{color:var(--muted);font-size:.88rem;margin:0}
-    .install-banner-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-    .btn-install{background:var(--accent);color:#000;border-color:var(--accent);font-weight:800}
-    .btn-install:hover{background:#9af5b4}
-    .btn-dismiss{background:transparent;border-color:var(--line);color:var(--muted);min-height:40px;font-size:.85rem}
-    /* Hero */
-    .hero{padding:1.75rem 0 1rem}
-    .hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;margin:.25rem 0 .75rem;letter-spacing:-.03em}
-    .hero p{color:var(--muted);max-width:66ch;margin:.4rem 0}
-    .manifesto{border-left:5px solid var(--accent);padding:.75rem 1rem;background:#061408;font-weight:600;color:var(--text);margin:.75rem 0;border-radius:0 .4rem .4rem 0}
-    .btn-download{width:100%;margin:.5rem 0;background:var(--accent);color:#000;font-weight:900;border-color:var(--accent);font-size:1rem}
-    .btn-download:hover{background:#9af5b4}
-    .notice{border-left:5px solid var(--danger);padding:.75rem 1rem;background:#160808;color:var(--muted);font-size:.9rem;margin:.5rem 0;border-radius:0 .4rem .4rem 0}
-    .section-title{font-size:1.5rem;font-weight:800;margin:1.75rem 0 .6rem;letter-spacing:-.02em}
-    .search-row{display:flex;gap:.5rem;margin-bottom:.75rem}
-    .searchbox{flex:1;min-height:52px;border:2px solid var(--line);border-radius:.65rem;background:var(--panel);color:var(--text);padding:.6rem 1rem;font-size:1rem}
-    .searchbox:focus{border-color:var(--accent);outline:none}
-    .filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
-    .filters button{min-height:38px;padding:.35rem .7rem;font-size:.85rem;border-width:1px;border-color:var(--line);background:var(--panel)}
-    .filters button.on{background:var(--accent);color:#000;border-color:var(--accent)}
-    .result-count{min-height:1.4em;color:var(--accent);font-size:.88rem;margin:.3rem 0}
-    .grid{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:.5rem}
-    .card{border:1px solid var(--line);border-radius:.8rem;background:var(--panel)}
-    .card-head{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem .5rem;cursor:pointer;user-select:none;gap:.5rem}
-    .card-head:hover{background:#0f1f10;border-radius:.8rem .8rem 0 0}
-    .card-title{font-size:1.05rem;font-weight:700;margin:0;color:var(--text)}
-    .card-tag{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
-    .card[data-group=psychology] .card-tag{color:var(--blue)}
-    .card[data-group=kit] .card-tag{color:var(--warn)}
-    .card[data-group=sea] .card-tag{color:#38bdf8}
-    .card[data-group=mountain] .card-tag{color:#a78bfa}
-    .card-chevron{font-size:.8rem;color:var(--muted);transition:transform .2s}
-    .card-body{padding:.1rem 1rem 1rem;color:var(--muted);font-size:.93rem;line-height:1.75;display:none}
-    .card.open .card-body{display:block}
-    .card.open .card-chevron{transform:rotate(180deg)}
-    .card.hidden{display:none}
-    .card-body strong{color:var(--text)}
-    /* Tools */
-    .tools{display:grid;gap:.75rem}
-    .tool{border:1px solid var(--line);border-radius:.8rem;background:var(--panel);padding:1rem 1.1rem}
-    .tool h3{margin:0 0 .3rem;font-size:1.05rem;color:var(--accent)}
-    .tool p{color:var(--muted);font-size:.88rem;margin:.2rem 0 .6rem}
-    .tool-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}
-    .tool-row button{flex:1;min-width:120px}
-    .status{min-height:1.4em;color:var(--accent);font-size:.88rem;margin:.3rem 0}
-    .notes-area{width:100%;min-height:120px;background:#060f07;color:var(--text);border:1px solid var(--line);border-radius:.5rem;padding:.7rem;resize:vertical;font-size:.93rem}
-    /* Footer */
-    .site-footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1.5rem 0 2.5rem;color:var(--muted)}
-    .footer-inner{display:flex;flex-direction:column;gap:.5rem}
-    .footer-dev{font-size:.85rem}.footer-dev strong{color:var(--text)}
-    .footer-dev a{color:var(--muted)}
-    .footer-actions{display:flex;flex-wrap:wrap;gap:.5rem}
-    .footer-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;border:1px solid;text-decoration:none;transition:all .15s;min-height:auto}
-    .footer-star{border-color:#f0b429;color:#f0b429;background:transparent}
-    .footer-star:hover{background:#f0b42920}
-    .footer-suggest{border-color:var(--blue);color:var(--blue);background:transparent}
-    .footer-suggest:hover{background:#60a5fa20}
-    .footer-note{font-size:.78rem;max-width:72ch;line-height:1.6}
-    .flash-overlay{position:fixed;inset:0;z-index:100;background:#fff;color:#000;display:none;place-items:center;text-align:center;padding:1rem}
-    .flash-overlay.on{display:grid}
-    html[dir=rtl] .manifesto,.html[dir=rtl] .notice{border-left:0;border-right:5px solid var(--accent)}
-    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  </style>
+  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/"><link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
+<link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/"><link rel="manifest" href="./manifest.json">
+<title>Survival Guide — offline survival reference</title>
+<style>
+:root{--accent:#73e6a1}
+
+:root{
+  --bg:#000;--surface:#0d0d0d;--surface2:#111;
+  --border:#1e1e1e;--border2:#2a2a2a;
+  --text:#e8e8e8;--muted:#888;--muted2:#555;
+  --radius:10px;--max:860px;
+  color-scheme:dark;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;min-height:100vh}
+a{color:var(--accent,#ffd400)}a:hover{opacity:.8}
+button,select,input{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent,#ffd400);outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:999;background:#000;padding:1rem;border:2px solid var(--accent,#ffd400);color:var(--text)}
+.topnav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.75rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;}
+.site-brand{font-size:1rem;font-weight:800;color:var(--accent,#ffd400);letter-spacing:-.01em}
+.offline-pill{font-size:.7rem;font-weight:700;border:1px solid var(--accent,#ffd400);color:var(--accent,#ffd400);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.lang-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:.6rem max(1rem,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none}
+.lang-bar::-webkit-scrollbar{display:none}
+.lang-buttons{display:flex;gap:.4rem;min-width:max-content}
+.lang-btn{display:flex;align-items:center;gap:.35rem;background:transparent;border:1px solid var(--border2);color:var(--muted);padding:.35rem .75rem;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.lang-btn:hover{border-color:var(--accent,#ffd400);color:var(--text)}
+.lang-btn.active{background:var(--accent,#ffd400);border-color:var(--accent,#ffd400);color:#000;font-weight:700}
+.flag{font-size:1rem;line-height:1}.lname{font-size:.78rem}
+.main-wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 4rem}
+.lang-section{display:none}
+.lang-section.visible{display:block}
+.page-hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.hero-title{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:800;line-height:1.15;color:var(--accent,#ffd400);margin-bottom:.6rem;letter-spacing:-.02em}
+.hero-tagline{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:1rem}
+.manifesto-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.mbadge{font-size:.78rem;font-weight:600;background:var(--surface2);border:1px solid var(--border2);padding:.3rem .75rem;border-radius:20px;color:var(--muted)}
+.hero-about{font-size:.93rem;color:var(--muted);max-width:60ch;line-height:1.8}
+.section-h{font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:1rem;letter-spacing:-.01em}
+.cards-section{margin-bottom:2.5rem}
+.cards-grid{display:flex;flex-direction:column;gap:.6rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;list-style:none;font-size:.95rem;font-weight:700;color:var(--text);transition:background .15s;gap:.5rem}
+.card-head:hover{background:var(--surface2)}
+.card-title{flex:1}.chevron{color:var(--muted);font-size:.8rem;transition:transform .2s;flex-shrink:0}
+details[open] .chevron{transform:rotate(180deg)}
+.card-body{padding:.75rem 1.1rem 1rem;font-size:.88rem;color:var(--muted);line-height:1.75;border-top:1px solid var(--border)}
+.card-head::-webkit-details-marker{display:none}.card-head::marker{display:none}
+.install-section{margin-bottom:2.5rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.install-note{font-size:.85rem;color:#22c55e;margin-bottom:1.25rem;font-weight:600}
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.install-card{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.1rem}
+.picon{width:48px;height:48px;margin-bottom:.75rem}
+.picon svg{width:100%;height:100%}
+.install-card h3{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.6rem}
+.install-card ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
+.install-card li{font-size:.82rem;color:var(--muted);line-height:1.6}
+.disclaimer-section{margin-bottom:2rem}
+.disclaimer{font-size:.82rem;color:var(--muted);border-left:3px solid #ef4444;padding:.75rem 1rem;background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65}
+.site-footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;max-width:var(--max);margin:0 auto;color:var(--muted);font-size:.82rem}
+.footer-dev{margin-bottom:.4rem}.footer-dev strong{color:var(--text)}.footer-dev a{color:var(--muted)}
+.footer-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.footer-link{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .7rem;border-radius:999px;border:1px solid;font-size:.75rem;font-weight:600;text-decoration:none;transition:all .15s}
+.fl-gh{border-color:var(--border2);color:var(--muted)}.fl-gh:hover{border-color:#aaa;color:var(--text)}
+.fl-li{border-color:#0077B5;color:#0077B5}.fl-li:hover{background:#0077B510}
+.fl-x{border-color:var(--border2);color:var(--muted)}.fl-x:hover{border-color:#aaa;color:var(--text)}
+.fl-star{border-color:#f0b429;color:#f0b429}.fl-star:hover{background:#f0b42910}
+.fl-sug{border-color:#3b82f6;color:#3b82f6}.fl-sug:hover{background:#3b82f610}
+.privacy-note{margin-top:.6rem;font-size:.75rem;color:var(--muted2)}
+@media(min-width:600px){.cards-grid{display:grid;grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+</style>
 </head>
 <body>
-  <a class="skip" id="skip-link" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="brand" id="brand-text">&#127807; Survival Guide</div>
-    <div class="lang-wrap">
-      <label for="lang-select" id="lang-label">Language</label>
-      <select id="lang-select" aria-label="Language">
-        <option value="en">Survival Guide</option>
-        <option value="tr">Hayatta Kalma Rehberi</option>
-        <option value="ar">دليل البقاء</option>
-        <option value="es">Guía de Supervivencia</option>
-        <option value="pt">Guia de Sobrevivência</option>
-        <option value="ru">Руководство по выживанию</option>
-        <option value="zh">生存指南</option>
-        <option value="de">Überlebenshandbuch</option>
-        <option value="fr">Guide de Survie</option>
-        <option value="ja">サバイバルガイド</option>
-      </select>
-    </div>
-  </header>
-
-  <main id="main" class="wrap">
-
-    <!-- PWA Install Banner -->
-    <div id="install-banner" class="install-banner" role="complementary" aria-label="Install app">
-      <div class="install-banner-text">
-        <strong id="install-title">Install App</strong>
-        <p id="install-desc">Add to your home screen for instant offline access.</p>
-      </div>
-      <div class="install-banner-actions">
-        <button class="btn-install" id="install-btn" type="button">Add to Home Screen</button>
-        <button class="btn-dismiss" id="dismiss-btn" type="button">Not now</button>
-      </div>
-    </div>
-
-    <section class="hero">
-      <h1 id="heading-text">Stay alive in any environment.</h1>
-      <p id="intro-text">Practical offline survival reference.</p>
-      <p class="manifesto" id="manifesto-text"></p>
-      <button class="btn-download" id="download-btn" type="button">&#11015; Download Offline Single File</button>
-      <p class="notice" id="disclaimer-text" role="note"></p>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav"><span class="site-brand" id="nav-title">Survival Guide</span><span class="offline-pill">✓ Works Offline</span></nav>
+<div class="lang-bar"><div class="lang-buttons"><button class="lang-btn" data-lang="en" type="button"><span class="flag">🇬🇧</span><span class="lname">English</span></button><button class="lang-btn" data-lang="tr" type="button"><span class="flag">🇹🇷</span><span class="lname">Türkçe</span></button><button class="lang-btn" data-lang="ar" type="button"><span class="flag">🇸🇦</span><span class="lname">العربية</span></button><button class="lang-btn" data-lang="es" type="button"><span class="flag">🇪🇸</span><span class="lname">Español</span></button><button class="lang-btn" data-lang="pt" type="button"><span class="flag">🇧🇷</span><span class="lname">Português</span></button><button class="lang-btn" data-lang="ru" type="button"><span class="flag">🇷🇺</span><span class="lname">Русский</span></button><button class="lang-btn" data-lang="zh" type="button"><span class="flag">🇨🇳</span><span class="lname">中文</span></button><button class="lang-btn" data-lang="de" type="button"><span class="flag">🇩🇪</span><span class="lname">Deutsch</span></button><button class="lang-btn" data-lang="fr" type="button"><span class="flag">🇫🇷</span><span class="lname">Français</span></button><button class="lang-btn" data-lang="ja" type="button"><span class="flag">🇯🇵</span><span class="lname">日本語</span></button></div></div>
+<main id="main" class="main-wrap">
+  <section class="lang-section" id="lang-en" lang="en" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Survival Guide</h1>
+      <p class="hero-tagline">Stay alive in any environment.</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">Practical offline survival reference for forest, desert, sea, mountain, cave, and urban emergencies. Works without internet on any device. Add it to your home screen.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Survival Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">STOP — Before Moving</span><span class="chevron">▾</span></summary><div class="card-body">Stop, Think, Observe, Plan. Panic is the fastest way to die. Assess your situation completely before taking action. Priority order: Shelter → Water → Signal → Food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest — Shelter</span><span class="chevron">▾</span></summary><div class="card-body">Body loses heat 25× faster when wet. Build shelter before dark. Lean-to of branches takes 30 minutes. Fill with dead leaves 60cm deep for insulation. Avoid valley bottoms (flooding) and ridgelines (wind).</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest — Water & Fire</span><span class="chevron">▾</span></summary><div class="card-body">Follow insects downhill to find water. Boil for 1 minute or use purification tablets. For fire: use dry inner bark as tinder. Bow drill or flint methods. Three fires in a triangle = distress signal visible for 50+ km.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert — Heat & Water</span><span class="chevron">▾</span></summary><div class="card-body">Move only at dawn and dusk. Heat stroke kills without shelter in 2 hours. Cover all skin. Dig 1-2m at outer river bend for water. Never drink seawater or urine.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea — Stay Afloat</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel — floating debris is 100× easier to spot than a person. HELP position (Heat Escape Lessening Posture): knees to chest. Never drink seawater. Collect rainwater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold — Hypothermia</span><span class="chevron">▾</span></summary><div class="card-body">Wet + Cold + Wind = lethal. Snow trench stays near 0°C even at -40°C outside. Frostbite: white skin, no sensation — warm with body heat, never rub. Never close snow shelter vents completely.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave — Light & Flooding</span><span class="chevron">▾</span></summary><div class="card-body">Three independent light sources minimum. Mark route at every junction. Caves can flood in minutes from distant rain. Temperature stays 8-14°C year-round — hypothermia risk even in summer.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban — Infrastructure Failure</span><span class="chevron">▾</span></summary><div class="card-body">Treat all downed power lines as live. Toilet tank (not bowl) holds 6-12L of clean water. Water heater holds 100-300L. Eat refrigerated food first, then frozen, then canned.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology — Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 minutes without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food. The will to survive is the primary variable. Set micro-goals: 'Find water today.'</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essential Items</span><span class="chevron">▾</span></summary><div class="card-body">1. Water purification · 2. Fire starter (lighter + matches + ferro rod) · 3. Whistle · 4. Space blanket · 5. First aid kit · 6. Fixed blade knife · 7. Headlamp + batteries · 8. Compass + map · 9. Paracord 10m+ · 10. High-calorie food bars</div></details></div>
     </section>
-
-    <section aria-labelledby="search-heading">
-      <h2 class="section-title" id="search-heading">Quick search</h2>
-      <div class="search-row">
-        <input class="searchbox" id="search-input" type="search" autocomplete="off" placeholder="Forest, water, fire, shelter...">
-      </div>
-      <div class="filters" id="cat-filters" role="group" aria-label="Filter by environment"></div>
-      <p class="result-count" id="result-count" aria-live="polite"></p>
-      <div class="grid" id="cards-grid"></div>
-    </section>
-
-    <section aria-labelledby="tools-heading">
-      <h2 class="section-title" id="tools-heading">Offline tools</h2>
-      <div class="tools">
-        <article class="tool">
-          <h3 id="whistle-title">Emergency whistle &mdash; SOS</h3>
-          <p id="whistle-desc">3500 Hz SOS signal. Press again to stop.</p>
-          <div class="tool-row">
-            <button id="whistle-btn" type="button">Start whistle</button>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Once installed, opens instantly — even without internet.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
           </div>
-          <p class="status" id="whistle-status" aria-live="polite"></p>
-        </article>
-        <article class="tool">
-          <h3 id="flash-title">Emergency flashlight &mdash; SOS</h3>
-          <p id="flash-desc">Flashes SOS pattern on screen.</p>
-          <div class="tool-row">
-            <button id="flash-btn" type="button">Start flashlight</button>
-          </div>
-          <p class="status" id="flash-status" aria-live="polite"></p>
-        </article>
-        <article class="tool">
-          <h3 id="notes-title">Survival notes</h3>
-          <p id="notes-desc">Notes stored only on this device.</p>
-          <textarea id="notes-area" class="notes-area" rows="5" maxlength="4000" aria-label="Survival notes"></textarea>
-          <div class="tool-row">
-            <button id="notes-save-btn" type="button">Save</button>
-            <button id="notes-clear-btn" type="button">Clear</button>
-          </div>
-          <p class="status" id="notes-status" aria-live="polite"></p>
-        </article>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p class="footer-dev" id="footer-dev-text">
-          Developed by <strong>Mustafa SOYLU</strong>
-          &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-          &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-          &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
-        </p>
-        <p class="footer-actions">
-          <a class="footer-btn footer-star" id="footer-star" href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-            <span id="footer-star-text">Star on GitHub</span>
-          </a>
-          <a class="footer-btn footer-suggest" id="footer-suggest" href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span id="footer-suggest-text">Suggest an improvement</span>
-          </a>
-        </p>
-        <p class="footer-note" id="footer-note-text"></p>
-        <p class="footer-note" id="offline-note-text"></p>
-        <p class="footer-note">MIT License &middot; <a href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" id="live-link">Live site</a></p>
-      </div>
-    </footer>
-  </main>
-
-  <div id="flash-overlay" class="flash-overlay" role="status" aria-live="assertive">
-    <div>
-      <h2 id="flash-signal-text">EMERGENCY &middot; SOS</h2>
-      <p id="flash-keep-text">Press button to stop</p>
-      <button id="flash-stop-btn" type="button">Stop</button>
-    </div>
-  </div>
-
-  <script>
-  (() => {
-    "use strict";
-    const LOCALES = {"en": {"lang": "en", "dir": "ltr", "skip": "Skip to content", "brand": "Survival Guide", "language": "Language", "heading": "Stay alive in any environment.", "intro": "Practical offline survival reference for forest, desert, sea, mountain, cave, and urban environments. No internet required.", "manifesto": "A public service for humanity: completely free, no ads, no personal data collection. This app works without internet — built for emergencies, extreme conditions, and anyone who needs it.", "download": "Download Offline Single File", "disclaimer": "For education only. This does not replace professional training or emergency services. Always call local emergency services when possible.", "searchTitle": "Quick search", "searchPlaceholder": "Forest, water, fire, shelter...", "toolsTitle": "Offline tools", "whistleTitle": "Emergency whistle — SOS", "whistleDesc": "3500 Hz SOS audio signal. Press again to stop.", "whistleStart": "Start whistle", "whistleStop": "Stop whistle", "whistleOn": "SOS whistle sounding.", "stopped": "Stopped.", "flashTitle": "Emergency flashlight — SOS", "flashDesc": "Flashes SOS pattern on screen. Press to stop.", "flashStart": "Start flashlight", "flashStop": "Stop flashlight", "flashSignal": "EMERGENCY · SOS", "flashKeep": "Press button to stop", "stop": "Stop", "notesTitle": "Survival notes", "notesDesc": "Save your location, contacts, or situation notes. Stored only on this device.", "saveNotes": "Save", "clearNotes": "Clear", "notesSaved": "Saved.", "notesCleared": "Cleared.", "author": "Developed by", "offlineNote": "Works fully offline. PWA caching requires one initial online visit.", "live": "Live site", "results": "Shown", "noResults": "No matching results.", "audioUnsupported": "Web Audio API not supported in this browser.", "privacyNote": "No ads · No tracking · No data collection · Mustafa SOYLU built this for humanity.", "installTitle": "Install App", "installDesc": "Add to your home screen for instant offline access.", "installBtn": "Add to Home Screen", "installDismiss": "Not now", "categories": {"all": "All", "forest": "Forest", "desert": "Desert", "sea": "Sea", "mountain": "Mountain", "cave": "Cave", "urban": "Urban", "psychology": "Psychology", "kit": "Kit"}}, "tr": {"lang": "tr", "dir": "ltr", "skip": "Ana içeriğe geç", "brand": "Hayatta Kalma Rehberi", "language": "Dil", "heading": "Her ortamda hayatta kal.", "intro": "Orman, çöl, deniz, dağ, mağara ve kentsel ortamlar için pratik çevrimdışı hayatta kalma rehberi.", "manifesto": "İnsanlık yararına bir kamu hizmetidir: tamamen ücretsiz, reklam yok, kişisel veri toplanmaz. Bu uygulama internetsiz çalışır — acil durumlar ve hayatta kalma senaryoları için geliştirilmiştir.", "download": "Çevrimdışı Tek Dosya İndir", "disclaimer": "Yalnızca eğitim amaçlıdır. Profesyonel eğitim veya acil servislerin yerini tutmaz.", "searchTitle": "Hızlı ara", "searchPlaceholder": "Orman, su, ateş, barınak...", "toolsTitle": "Çevrimdışı araçlar", "whistleTitle": "Acil düdük — SOS", "whistleDesc": "3500 Hz SOS sesi. Durdurmak için tekrar bas.", "whistleStart": "Düdüğü başlat", "whistleStop": "Düdüğü durdur", "whistleOn": "SOS düdüğü çalıyor.", "stopped": "Durduruldu.", "flashTitle": "Acil fener — SOS", "flashDesc": "Ekranda SOS ışık dizisi gösterir.", "flashStart": "Feneri başlat", "flashStop": "Feneri durdur", "flashSignal": "ACİL DURUM · SOS", "flashKeep": "Durdurmak için bas", "stop": "Durdur", "notesTitle": "Hayatta kalma notları", "notesDesc": "Konumunuzu, acil kişilerinizi veya durum notlarınızı kaydedin. Yalnızca bu cihazda saklanır.", "saveNotes": "Kaydet", "clearNotes": "Sil", "notesSaved": "Kaydedildi.", "notesCleared": "Silindi.", "author": "Hazırlayan", "offlineNote": "Tamamen çevrimdışı çalışır.", "live": "Canlı site", "results": "Gösterilen", "noResults": "Eşleşen sonuç bulunamadı.", "audioUnsupported": "Bu tarayıcı Web Audio API desteklemiyor.", "privacyNote": "Reklam yok · Takip yok · Veri toplanmaz · Mustafa SOYLU tarafından insanlık adına geliştirilmiştir.", "installTitle": "Uygulamayı Kur", "installDesc": "Çevrimdışı anlık erişim için ana ekranınıza ekleyin.", "installBtn": "Ana Ekrana Ekle", "installDismiss": "Şimdi değil", "categories": {"all": "Tümü", "forest": "Orman", "desert": "Çöl", "sea": "Deniz", "mountain": "Dağ", "cave": "Mağara", "urban": "Kentsel", "psychology": "Psikoloji", "kit": "Ekipman"}}, "ar": {"lang": "ar", "dir": "rtl", "skip": "انتقل إلى المحتوى", "brand": "دليل البقاء", "language": "اللغة", "heading": "ابق على قيد الحياة في أي بيئة.", "intro": "مرجع بقاء عملي يعمل دون اتصال للغابات والصحراء والبحر والجبال والكهوف والبيئات الحضرية.", "manifesto": "خدمة عامة للإنسانية: مجانية تماماً، بدون إعلانات، لا تجمع بيانات شخصية. يعمل دون إنترنت.", "download": "تنزيل الملف الواحد دون اتصال", "disclaimer": "للتوعية فقط. لا يحل محل التدريب المهني أو خدمات الطوارئ.", "searchTitle": "بحث سريع", "searchPlaceholder": "غابة، ماء، نار، مأوى...", "toolsTitle": "أدوات دون اتصال", "whistleTitle": "صافرة الطوارئ — SOS", "whistleDesc": "إشارة SOS بنغمة 3500 هرتز.", "whistleStart": "بدء الصافرة", "whistleStop": "إيقاف الصافرة", "whistleOn": "صافرة SOS تعمل.", "stopped": "تم الإيقاف.", "flashTitle": "مصباح الطوارئ — SOS", "flashDesc": "يومض إشارة SOS على الشاشة.", "flashStart": "تشغيل المصباح", "flashStop": "إيقاف المصباح", "flashSignal": "طوارئ · SOS", "flashKeep": "اضغط للإيقاف", "stop": "إيقاف", "notesTitle": "ملاحظات البقاء", "notesDesc": "احفظ موقعك وجهات الاتصال. لا تُرسل البيانات للخادم.", "saveNotes": "حفظ", "clearNotes": "مسح", "notesSaved": "تم الحفظ.", "notesCleared": "تم المسح.", "author": "إعداد", "offlineNote": "يعمل بالكامل دون اتصال.", "live": "الموقع المباشر", "results": "المعروض", "noResults": "لا توجد نتائج.", "audioUnsupported": "المتصفح لا يدعم Web Audio API.", "privacyNote": "بلا إعلانات · بلا تتبع · بلا جمع بيانات · طوّره مصطفى سويلو لخدمة الإنسانية.", "installTitle": "تثبيت التطبيق", "installDesc": "أضفه إلى شاشتك الرئيسية للوصول الفوري دون اتصال.", "installBtn": "إضافة إلى الشاشة الرئيسية", "installDismiss": "ليس الآن", "categories": {"all": "الكل", "forest": "غابة", "desert": "صحراء", "sea": "بحر", "mountain": "جبل", "cave": "كهف", "urban": "حضري", "psychology": "نفسية", "kit": "معدات"}}, "es": {"lang": "es", "dir": "ltr", "skip": "Saltar al contenido", "brand": "Guía de Supervivencia", "language": "Idioma", "heading": "Sobrevive en cualquier entorno.", "intro": "Referencia de supervivencia offline para bosques, desiertos, mar, montañas, cuevas y entornos urbanos.", "manifesto": "Un servicio público para la humanidad: completamente gratuito, sin anuncios, sin recopilación de datos. Funciona sin internet.", "download": "Descargar archivo único sin conexión", "disclaimer": "Solo con fines educativos. No sustituye formación profesional ni servicios de emergencia.", "searchTitle": "Búsqueda rápida", "searchPlaceholder": "Bosque, agua, fuego, refugio...", "toolsTitle": "Herramientas sin conexión", "whistleTitle": "Silbato de emergencia — SOS", "whistleDesc": "Señal SOS de 3500 Hz.", "whistleStart": "Iniciar silbato", "whistleStop": "Detener silbato", "whistleOn": "Silbato SOS sonando.", "stopped": "Detenido.", "flashTitle": "Linterna de emergencia — SOS", "flashDesc": "Emite SOS en pantalla.", "flashStart": "Iniciar linterna", "flashStop": "Detener linterna", "flashSignal": "EMERGENCIA · SOS", "flashKeep": "Pulsa para detener", "stop": "Detener", "notesTitle": "Notas de supervivencia", "notesDesc": "Guarda ubicación y contactos. Solo en este dispositivo.", "saveNotes": "Guardar", "clearNotes": "Borrar", "notesSaved": "Guardado.", "notesCleared": "Borrado.", "author": "Preparado por", "offlineNote": "Funciona completamente sin conexión.", "live": "Sitio web", "results": "Mostrados", "noResults": "Sin resultados.", "audioUnsupported": "Web Audio API no compatible.", "privacyNote": "Sin anuncios · Sin rastreo · Sin recopilación de datos · Desarrollado para la humanidad por Mustafa SOYLU.", "installTitle": "Instalar App", "installDesc": "Añade a tu pantalla de inicio para acceso offline.", "installBtn": "Añadir a pantalla de inicio", "installDismiss": "Ahora no", "categories": {"all": "Todo", "forest": "Bosque", "desert": "Desierto", "sea": "Mar", "mountain": "Montaña", "cave": "Cueva", "urban": "Urbano", "psychology": "Psicología", "kit": "Equipo"}}, "pt": {"lang": "pt", "dir": "ltr", "skip": "Ir para o conteúdo", "brand": "Guia de Sobrevivência", "language": "Idioma", "heading": "Sobreviva em qualquer ambiente.", "intro": "Referência de sobrevivência offline para florestas, desertos, mar, montanhas, cavernas e ambientes urbanos.", "manifesto": "Um serviço público para a humanidade: completamente gratuito, sem anúncios, sem coleta de dados. Funciona offline.", "download": "Baixar arquivo único offline", "disclaimer": "Apenas para fins educativos. Não substitui formação profissional.", "searchTitle": "Busca rápida", "searchPlaceholder": "Floresta, água, fogo, abrigo...", "toolsTitle": "Ferramentas offline", "whistleTitle": "Apito de emergência — SOS", "whistleDesc": "Sinal SOS de 3500 Hz.", "whistleStart": "Iniciar apito", "whistleStop": "Parar apito", "whistleOn": "Apito SOS ativo.", "stopped": "Parado.", "flashTitle": "Lanterna de emergência — SOS", "flashDesc": "Pisca SOS na tela.", "flashStart": "Iniciar lanterna", "flashStop": "Parar lanterna", "flashSignal": "EMERGÊNCIA · SOS", "flashKeep": "Pressione para parar", "stop": "Parar", "notesTitle": "Notas de sobrevivência", "notesDesc": "Salve localização e contatos. Apenas neste dispositivo.", "saveNotes": "Salvar", "clearNotes": "Limpar", "notesSaved": "Salvo.", "notesCleared": "Limpo.", "author": "Preparado por", "offlineNote": "Funciona completamente offline.", "live": "Site oficial", "results": "Exibidos", "noResults": "Sem resultados.", "audioUnsupported": "Web Audio API não suportada.", "privacyNote": "Sem anúncios · Sem rastreamento · Sem coleta de dados · Desenvolvido para a humanidade por Mustafa SOYLU.", "installTitle": "Instalar App", "installDesc": "Adicione à tela inicial para acesso offline.", "installBtn": "Adicionar à tela inicial", "installDismiss": "Agora não", "categories": {"all": "Tudo", "forest": "Floresta", "desert": "Deserto", "sea": "Mar", "mountain": "Montanha", "cave": "Caverna", "urban": "Urbano", "psychology": "Psicologia", "kit": "Equipamento"}}, "ru": {"lang": "ru", "dir": "ltr", "skip": "Перейти к содержимому", "brand": "Руководство по выживанию", "language": "Язык", "heading": "Выживайте в любой среде.", "intro": "Офлайн-справочник по выживанию для леса, пустыни, моря, гор, пещер и городской среды.", "manifesto": "Общественная служба для человечества: полностью бесплатно, без рекламы, без сбора данных. Работает офлайн.", "download": "Скачать один файл для офлайн-доступа", "disclaimer": "Только в образовательных целях.", "searchTitle": "Быстрый поиск", "searchPlaceholder": "Лес, вода, огонь, укрытие...", "toolsTitle": "Офлайн-инструменты", "whistleTitle": "Аварийный свисток — SOS", "whistleDesc": "Сигнал SOS 3500 Гц.", "whistleStart": "Включить", "whistleStop": "Остановить", "whistleOn": "Свисток SOS звучит.", "stopped": "Остановлено.", "flashTitle": "Аварийный фонарь — SOS", "flashDesc": "Сигнал SOS на экране.", "flashStart": "Включить", "flashStop": "Выключить", "flashSignal": "ТРЕВОГА · SOS", "flashKeep": "Нажмите для остановки", "stop": "Стоп", "notesTitle": "Заметки о выживании", "notesDesc": "Сохраните местоположение и контакты. Только на этом устройстве.", "saveNotes": "Сохранить", "clearNotes": "Очистить", "notesSaved": "Сохранено.", "notesCleared": "Очищено.", "author": "Автор", "offlineNote": "Работает полностью офлайн.", "live": "Сайт", "results": "Показано", "noResults": "Нет результатов.", "audioUnsupported": "Web Audio API не поддерживается.", "privacyNote": "Без рекламы · Без отслеживания · Без сбора данных · Разработано для человечества Мустафой СОЙЛУ.", "installTitle": "Установить приложение", "installDesc": "Добавьте на главный экран для офлайн-доступа.", "installBtn": "На главный экран", "installDismiss": "Не сейчас", "categories": {"all": "Все", "forest": "Лес", "desert": "Пустыня", "sea": "Море", "mountain": "Горы", "cave": "Пещера", "urban": "Город", "psychology": "Психология", "kit": "Снаряжение"}}, "zh": {"lang": "zh", "dir": "ltr", "skip": "跳到正文", "brand": "生存指南", "language": "语言", "heading": "在任何环境中生存。", "intro": "适用于森林、沙漠、海洋、山地、洞穴和城市环境的离线生存参考。", "manifesto": "为人类服务的公共服务：完全免费，无广告，不收集个人数据。离线工作。", "download": "下载离线单文件", "disclaimer": "仅供教育参考。不能替代专业培训。", "searchTitle": "快速搜索", "searchPlaceholder": "森林、水、火、避难所...", "toolsTitle": "离线工具", "whistleTitle": "应急哨 — SOS", "whistleDesc": "3500 Hz SOS信号。", "whistleStart": "启动", "whistleStop": "停止", "whistleOn": "SOS哨响中。", "stopped": "已停止。", "flashTitle": "应急手电 — SOS", "flashDesc": "在屏幕上闪烁SOS。", "flashStart": "启动", "flashStop": "停止", "flashSignal": "紧急情况 · SOS", "flashKeep": "按下停止", "stop": "停止", "notesTitle": "生存备注", "notesDesc": "保存位置和联系人。仅在此设备上存储。", "saveNotes": "保存", "clearNotes": "清除", "notesSaved": "已保存。", "notesCleared": "已清除。", "author": "制作者", "offlineNote": "完全离线工作。", "live": "在线网站", "results": "已显示", "noResults": "无匹配结果。", "audioUnsupported": "不支持Web Audio API。", "privacyNote": "无广告 · 无追踪 · 不收集数据 · 由Mustafa SOYLU为人类开发。", "installTitle": "安装应用", "installDesc": "添加到主屏幕以获得离线即时访问。", "installBtn": "添加到主屏幕", "installDismiss": "暂不", "categories": {"all": "全部", "forest": "森林", "desert": "沙漠", "sea": "海洋", "mountain": "山地", "cave": "洞穴", "urban": "城市", "psychology": "心理", "kit": "装备"}}, "de": {"lang": "de", "dir": "ltr", "skip": "Zum Inhalt springen", "brand": "Überlebenshandbuch", "language": "Sprache", "heading": "In jeder Umgebung überleben.", "intro": "Offline-Überlebensreferenz für Wald, Wüste, Meer, Berge, Höhlen und städtische Umgebungen.", "manifesto": "Ein öffentlicher Dienst für die Menschheit: kostenlos, ohne Werbung, ohne Datenerfassung. Funktioniert offline.", "download": "Offline-Einzeldatei herunterladen", "disclaimer": "Nur zu Bildungszwecken.", "searchTitle": "Schnellsuche", "searchPlaceholder": "Wald, Wasser, Feuer, Unterschlupf...", "toolsTitle": "Offline-Werkzeuge", "whistleTitle": "Notfallpfeife — SOS", "whistleDesc": "SOS-Signal 3500 Hz.", "whistleStart": "Starten", "whistleStop": "Stoppen", "whistleOn": "SOS-Pfeife ertönt.", "stopped": "Gestoppt.", "flashTitle": "Notfalltaschenlampe — SOS", "flashDesc": "SOS auf dem Bildschirm.", "flashStart": "Starten", "flashStop": "Stoppen", "flashSignal": "NOTFALL · SOS", "flashKeep": "Drücken zum Stoppen", "stop": "Stopp", "notesTitle": "Überlebensnotizen", "notesDesc": "Standort und Kontakte speichern. Nur auf diesem Gerät.", "saveNotes": "Speichern", "clearNotes": "Löschen", "notesSaved": "Gespeichert.", "notesCleared": "Gelöscht.", "author": "Erstellt von", "offlineNote": "Funktioniert vollständig offline.", "live": "Website", "results": "Angezeigt", "noResults": "Keine Ergebnisse.", "audioUnsupported": "Web Audio API nicht unterstützt.", "privacyNote": "Keine Werbung · Kein Tracking · Keine Daten · Für die Menschheit entwickelt von Mustafa SOYLU.", "installTitle": "App installieren", "installDesc": "Zum Startbildschirm hinzufügen für Offline-Zugriff.", "installBtn": "Zum Startbildschirm", "installDismiss": "Nicht jetzt", "categories": {"all": "Alle", "forest": "Wald", "desert": "Wüste", "sea": "Meer", "mountain": "Berge", "cave": "Höhle", "urban": "Stadt", "psychology": "Psychologie", "kit": "Ausrüstung"}}, "fr": {"lang": "fr", "dir": "ltr", "skip": "Aller au contenu", "brand": "Guide de Survie", "language": "Langue", "heading": "Survivez dans n'importe quel environnement.", "intro": "Référence de survie hors ligne pour forêts, déserts, mer, montagnes, grottes et environnements urbains.", "manifesto": "Un service public pour l'humanité : entièrement gratuit, sans publicité, sans collecte de données. Fonctionne hors ligne.", "download": "Télécharger le fichier unique hors ligne", "disclaimer": "À des fins éducatives uniquement.", "searchTitle": "Recherche rapide", "searchPlaceholder": "Forêt, eau, feu, abri...", "toolsTitle": "Outils hors ligne", "whistleTitle": "Sifflet d'urgence — SOS", "whistleDesc": "Signal SOS 3500 Hz.", "whistleStart": "Démarrer", "whistleStop": "Arrêter", "whistleOn": "Sifflet SOS en cours.", "stopped": "Arrêté.", "flashTitle": "Lampe d'urgence — SOS", "flashDesc": "Signal SOS sur l'écran.", "flashStart": "Démarrer", "flashStop": "Arrêter", "flashSignal": "URGENCE · SOS", "flashKeep": "Appuyez pour arrêter", "stop": "Arrêter", "notesTitle": "Notes de survie", "notesDesc": "Enregistrez position et contacts. Uniquement sur cet appareil.", "saveNotes": "Sauvegarder", "clearNotes": "Effacer", "notesSaved": "Sauvegardé.", "notesCleared": "Effacé.", "author": "Préparé par", "offlineNote": "Fonctionne entièrement hors ligne.", "live": "Site web", "results": "Affiché", "noResults": "Aucun résultat.", "audioUnsupported": "Web Audio API non prise en charge.", "privacyNote": "Sans publicité · Sans suivi · Sans collecte · Développé pour l'humanité par Mustafa SOYLU.", "installTitle": "Installer l'app", "installDesc": "Ajoutez à l'écran d'accueil pour un accès hors ligne.", "installBtn": "Ajouter à l'écran d'accueil", "installDismiss": "Pas maintenant", "categories": {"all": "Tout", "forest": "Forêt", "desert": "Désert", "sea": "Mer", "mountain": "Montagne", "cave": "Grotte", "urban": "Urbain", "psychology": "Psychologie", "kit": "Équipement"}}, "ja": {"lang": "ja", "dir": "ltr", "skip": "本文へスキップ", "brand": "サバイバルガイド", "language": "言語", "heading": "どんな環境でも生き延びる。", "intro": "森林、砂漠、海、山地、洞窟、都市環境向けのオフラインサバイバル参考書。", "manifesto": "人類への公共サービス：完全無料、広告なし、個人データ収集なし。オフラインで動作。", "download": "オフライン単一ファイルをダウンロード", "disclaimer": "教育目的のみ。専門的なトレーニングの代替にはなりません。", "searchTitle": "クイック検索", "searchPlaceholder": "森林、水、火、避難所...", "toolsTitle": "オフラインツール", "whistleTitle": "緊急ホイッスル — SOS", "whistleDesc": "3500 Hz SOS信号。", "whistleStart": "開始", "whistleStop": "停止", "whistleOn": "SOSホイッスル鳴動中。", "stopped": "停止。", "flashTitle": "緊急フラッシュ — SOS", "flashDesc": "画面にSOSを点滅。", "flashStart": "開始", "flashStop": "停止", "flashSignal": "緊急事態 · SOS", "flashKeep": "ボタンで停止", "stop": "停止", "notesTitle": "サバイバルメモ", "notesDesc": "位置情報と連絡先を保存。このデバイスのみに保存。", "saveNotes": "保存", "clearNotes": "削除", "notesSaved": "保存しました。", "notesCleared": "削除しました。", "author": "制作", "offlineNote": "完全オフラインで動作。", "live": "ライブサイト", "results": "表示中", "noResults": "結果なし。", "audioUnsupported": "Web Audio APIはサポートされていません。", "privacyNote": "広告なし · 追跡なし · データ収集なし · Mustafa SOYLUが人類のために開発。", "installTitle": "アプリをインストール", "installDesc": "ホーム画面に追加してオフラインアクセス。", "installBtn": "ホーム画面に追加", "installDismiss": "後で", "categories": {"all": "全て", "forest": "森林", "desert": "砂漠", "sea": "海", "mountain": "山", "cave": "洞窟", "urban": "都市", "psychology": "心理", "kit": "装備"}}};
-    const CARDS   = {"en": [{"title": "Forest & Jungle — STOP First", "tag": "Forest", "group": "forest", "body": "<strong>STOP:</strong> Stop, Think, Observe, Plan — the most important survival rule. Panic is the fastest way to die. Before moving anywhere, assess your situation completely.<br><br><strong>Priorities in order:</strong> Protection (shelter/warmth) → Water → Signals → Food. Most people die from exposure, not starvation — shelter comes first.<br><br><strong>Navigation:</strong> In the Northern Hemisphere, moss grows thicker on the north side of trees. Sun rises east, sets west. Follow water downhill — it leads to civilization."}, {"title": "Forest — Shelter", "tag": "Forest", "group": "forest", "body": "<strong>Why first:</strong> The body loses heat 25× faster when wet. Without shelter, hypothermia can kill in hours even in mild weather.<br><br><strong>Quick shelter:</strong> A lean-to of branches takes 30 minutes. Pile dead leaves inside for insulation — 60cm deep is warm even in freezing temperatures.<br><br><strong>Site selection:</strong> Avoid valley bottoms (cold air sinks, flooding), ridgelines (wind), and dead trees (widow makers). Look for natural windbreaks."}, {"title": "Forest — Water", "tag": "Forest", "group": "forest", "body": "<strong>Finding water:</strong> Follow insects (especially bees) downhill. Animal trails converge at water. Morning dew on leaves — wipe with cloth and wring out. Rain collection from large leaves.<br><br><strong>Purification is essential:</strong> Boil for 1 minute (3 minutes above 2000m). Iodine or chlorine tablets. Never drink standing water without treatment — Giardia and bacteria kill slowly and painfully.<br><br><strong>Plants with water:</strong> Green bamboo stems hold water. Vines cut at the bottom drip water. Avoid any milky or colored sap."}, {"title": "Forest — Fire", "tag": "Forest", "group": "forest", "body": "<strong>Tinder:</strong> Dry inner bark, dried grass, bird nests, fungi. Must crumble to dust in your hand.<br><br><strong>Friction methods:</strong> Bow drill (most reliable): spindle + fireboard of same dry softwood. Hand drill: needs ideal dry conditions. Both require practice before you need them.<br><br><strong>Fire without tools:</strong> Lens (glasses, water in plastic bag) on dry tinder in direct sun. Flint + steel → char cloth.<br><br><strong>Fire management:</strong> Small fire = more heat than large fire. Keep fuel dry. Never leave unattended."}, {"title": "Forest — Signaling", "tag": "Forest", "group": "forest", "body": "<strong>Rule of three:</strong> Three of anything = distress. Three fires in a triangle, three whistle blasts, three gunshots, three flashes.<br><br><strong>Smoke signals:</strong> Daytime — green leaves, rubber, plastic on fire = dark smoke. Clear days, smoke visible for 50+ km from aircraft.<br><br><strong>Ground signals:</strong> In open clearings, lay out large letters or arrows with logs/rocks. SOS minimum 3m tall, visible from air.<br><br><strong>Reflective signaling:</strong> Mirror or any shiny object aimed at aircraft/rescuers. Visible for 50+ km on clear days."}, {"title": "Desert — Heat Management", "tag": "Desert", "group": "desert", "body": "<strong>Movement rule:</strong> Move only at dawn and dusk. Midday sun can cause fatal heat stroke within 2 hours without shelter. Rest in shade 10:00–16:00.<br><br><strong>Heat stroke signs:</strong> Hot dry skin (not sweating), confusion, rapid pulse, temperature above 40°C. <strong>Fatal if untreated.</strong> Immediate cooling: shade, wet cloth on neck/armpits/groin, fan constantly.<br><br><strong>Clothing:</strong> Cover all skin — loose light-colored clothing reduces water loss compared to bare skin, counterintuitive but true."}, {"title": "Desert — Water Finding", "tag": "Desert", "group": "desert", "body": "<strong>Dry riverbeds:</strong> Dig at the outer bend, 1–2m deep. The water table is closest there. Dig until sand is damp, then wait for water to seep in.<br><br><strong>Morning dew:</strong> Before sunrise, dew forms on metal surfaces and rocks. Wipe and collect. Can yield 0.5L per hour in some conditions.<br><br><strong>Vegetation:</strong> Follow bees and birds (especially in morning) — they fly toward water. Green vegetation in a line = underground water. Some cacti hold water — cactus wren holes often reach water.<br><br><strong>Never drink seawater or urine</strong> — both accelerate dehydration fatally."}, {"title": "Desert — Shelter", "tag": "Desert", "group": "desert", "body": "<strong>Underground is cooler:</strong> Ground temperature 60cm below surface is 15–20°C cooler than air temperature. Dig a trench and cover with material for shade.<br><br><strong>Rock shade:</strong> North-facing rock walls stay cool. Large boulders cast moving shade — plan your position for afternoon shade.<br><br><strong>Vehicle/debris shelter:</strong> Any shade is better than none. Reflective surfaces (space blanket) can be tilted to reflect sun.<br><br><strong>Never sleep on hot ground</strong> — ground surface in desert can reach 70°C. Elevate your sleeping position even slightly."}, {"title": "Sea & Water — Survival Basics", "tag": "Sea", "group": "sea", "body": "<strong>Stay with the vessel:</strong> A floating debris field is 100× easier to spot from air/sea than a person. Only abandon if vessel is actively sinking or on fire.<br><br><strong>Hypothermia timeline:</strong> Water at 10°C: unconscious in 1–2 hours. At 15°C: 2–7 hours. At 20°C: 7–12 hours. Get out of water if anything floating is available.<br><br><strong>HELP position:</strong> Heat Escape Lessening Posture — knees to chest, arms hugging knees, head back. Reduces heat loss by up to 50% compared to treading water."}, {"title": "Sea — Water & Thirst", "tag": "Sea", "group": "sea", "body": "<strong>Never drink seawater:</strong> Salt concentration (3.5%) forces kidneys to use more water than consumed. Net dehydration accelerates. Fatal within days.<br><br><strong>Rainwater collection:</strong> Use any container, clothing, tarpaulin. Rinse salt from surfaces first. First rain after sea storm may carry salt — wait for sustained rain.<br><br><strong>Solar still on raft:</strong> Plastic sheet over container, weighted in center over bowl. Evaporated moisture condenses and drips. Yields 0.5–1L per day in strong sun.<br><br><strong>Fish contain fresh water</strong> in flesh and eyes. Suck moisture from fresh-caught fish."}, {"title": "Mountain & Cold — Hypothermia", "tag": "Mountain", "group": "mountain", "body": "<strong>The triad that kills:</strong> Wet + Cold + Wind. Any two alone are manageable. All three together are lethal within hours regardless of fitness.<br><br><strong>Stages:</strong> Mild (32–35°C core): shivering, clumsiness, impaired judgment. Severe (below 32°C): shivering stops, confusion, cannot walk. At 28°C: cardiac arrest risk.<br><br><strong>Rewarming:</strong> Mild — dry clothes, warm shelter, warm sweet drinks. Severe — hospital only. Field rewarming of severe hypothermia can trigger ventricular fibrillation. Keep still, horizontal, insulated, and get rescue."}, {"title": "Mountain — Snow Shelter", "tag": "Mountain", "group": "mountain", "body": "<strong>Snow trench:</strong> Fastest option — dig 60cm wide, 60cm deeper than your body, length of your body. Cover with skis, branches, poncho, snow blocks. Interior stays near 0°C even at −40°C outside. One candle can raise interior 15°C.<br><br><strong>Quinzhee:</strong> Pile snow 2m high, let sinter 2 hours (crystals bond). Insert sticks 25cm deep around outside as thickness guides. Hollow out from one entry point, leaving 25cm walls. Poke ventilation hole in roof.<br><br><strong>Never close ventilation completely</strong> — CO2 buildup in sealed snow shelter is a known cause of death."}, {"title": "Mountain — Avalanche", "tag": "Mountain", "group": "mountain", "body": "<strong>Recognition:</strong> Convex slopes 30–45°, recent snow loading, cracking sounds (whumpf), shooting cracks in snow surface. Avoid slopes after heavy snowfall, rapid warming, or rain.<br><br><strong>If caught:</strong> Discard poles and pack. Try to ski/run to the side of the slide path. If engulfed: swimming motion upward, protect face with arms. As motion slows — punch out to create air pocket before snow sets hard.<br><br><strong>If buried:</strong> Snow sets like concrete. Spit to find which way is down (saliva falls). Dig toward the surface. Compressed air pocket lasts 15–30 minutes — work quickly."}, {"title": "Cave — Light & Navigation", "tag": "Cave", "group": "cave", "body": "<strong>Three independent light sources:</strong> Never enter beyond daylight with fewer. When one fails you have two. When two fail you exit. Batteries die fast in cold — carry extras in a pocket close to your body.<br><br><strong>Mark your route:</strong> At every junction, leave a visible marker pointing back toward the entrance — reflective tape, stacked rocks, chalk arrows. Never rely on memory in cave systems.<br><br><strong>If lights fail:</strong> Stop immediately. Mark your position. Wait for rescue. Attempting to navigate in total darkness in a cave almost always makes the situation worse."}, {"title": "Cave — Flooding & Temperature", "tag": "Cave", "group": "cave", "body": "<strong>Flash flooding:</strong> Caves can flood in minutes from rain miles away on the surface. The danger gives no warning. High-water marks on cave walls show maximum flood level — never camp below them. Never rest in a dry streambed passage.<br><br><strong>Temperature trap:</strong> Most caves maintain 8–14°C year-round regardless of season. Without movement, the body steadily loses heat to cave air and walls. Hypothermia in a cave in summer is a documented cause of death.<br><br><strong>If lost:</strong> Stop moving. Conserve heat and energy. Blow whistle (3 blasts) every 10 minutes — sound travels far in caves. Rescuers search methodically."}, {"title": "Urban Survival — Power & Infrastructure", "tag": "Urban", "group": "urban", "body": "<strong>Downed power lines:</strong> Treat every downed line as live. The ground up to 10m away may be electrified (step potential). Shuffle out feet together — do not lift feet.<br><br><strong>Gas leaks:</strong> Do not use electrical switches, lighters, or phones near a gas smell. Open windows, leave building, call from outside. Turn off at meter only if you can do so safely without entering the leak area.<br><br><strong>Structural damage:</strong> Cracked foundations, leaning walls, or unusual sounds after an earthquake — evacuate immediately. Aftershocks can collapse already-weakened buildings."}, {"title": "Urban — Water Without Utilities", "tag": "Urban", "group": "urban", "body": "<strong>Toilet tank:</strong> (not bowl) Contains 6–12 liters of clean water. First source to use. Do not add bleach tablets to tank — it will contaminate this reserve.<br><br><strong>Water heater:</strong> Contains 100–300 liters. Turn off power/gas first. Open drain valve at bottom. Open pressure relief valve on top to allow flow. This water may taste metallic but is safe.<br><br><strong>Building pipes:</strong> Turn off main water supply first. Open lowest tap in building — water drains from pipes above. Can yield 10–50 liters.<br><br><strong>Pool/fountain water:</strong> Treat before drinking — boil or use 8 drops of plain bleach (sodium hypochlorite) per liter, wait 30 minutes."}, {"title": "Survival Psychology", "tag": "Psychology", "group": "psychology", "body": "<strong>The will to survive is the primary variable.</strong> Research on survival incidents consistently shows that physical fitness and equipment matter less than mental attitude. People with weaker physical condition but stronger determination outlive better-equipped individuals who gave up.<br><br><strong>Rule of Threes:</strong> 3 minutes without air → 3 hours without shelter in cold → 3 days without water → 3 weeks without food. This is your priority order, always.<br><br><strong>Micro-goals:</strong> 'Find water today' beats 'get rescued somehow.' Break the situation into small achievable tasks. Each completion builds confidence and momentum."}, {"title": "Psychology — Managing Fear & Group", "tag": "Psychology", "group": "psychology", "body": "<strong>Fear is physiologically useful.</strong> Adrenaline sharpens focus and increases strength. Uncontrolled panic causes tunnel vision and poor decisions. Channel it: name what you can control right now and act on that only.<br><br><strong>Avoid tunnel vision:</strong> Every 30–60 minutes, stop completely. Reassess your situation from scratch as if you just arrived. Urgency causes tunnel vision that misses obvious solutions.<br><br><strong>Group leadership:</strong> One clear decision-maker prevents paralysis. Rotating shifts on tasks prevents burnout. Keep everyone mentally occupied — idle minds spiral toward despair faster than hungry stomachs."}, {"title": "10 Essential Survival Items", "tag": "Kit", "group": "kit", "body": "<strong>1. Water purification</strong> — iodine tabs or 0.1μm filter<br><strong>2. Fire starter</strong> — windproof lighter + waterproof matches + ferro rod<br><strong>3. Emergency whistle</strong> — 100+ dB, pealess<br><strong>4. Space blanket</strong> — 90% heat reflection, doubles as signal mirror<br><strong>5. First aid kit</strong> — gauze, antiseptic, pain relief, personal meds<br><strong>6. Fixed blade knife</strong> — more reliable than folder under stress<br><strong>7. Headlamp + spare batteries</strong> — hands-free light<br><strong>8. Compass + printed topo map</strong> — GPS batteries die<br><strong>9. Paracord 10m+</strong> — 550lb rated, multiple uses<br><strong>10. High-calorie bars</strong> — 2000+ kcal minimum for decision-making quality"}], "tr": [{"title": "Orman — Önce DUR", "tag": "Orman", "group": "forest", "body": "<strong>DUR:</strong> Dur, Düşün, Gözlemle, Planla. Panik en hızlı öldürücüdür. Hareket etmeden önce durumu tamamen değerlendir.<br><br><strong>Öncelik sırası:</strong> Koruma (barınak/sıcaklık) → Su → Sinyal → Yiyecek. Çoğu insan açlıktan değil, hipotermi ve yorgunluktan ölür.<br><br><strong>Yön bulma:</strong> Kuzey Yarımküre'de yosun ağaçların kuzey yüzünde daha yoğun büyür. Suyu aşağı doğru takip et — medeniyete ulaştırır."}, {"title": "Orman — Barınak", "tag": "Orman", "group": "forest", "body": "<strong>Neden önce:</strong> Vücut ıslak ortamda 25 kat daha hızlı ısı kaybeder. Barınaksız, ılıman havada bile hipotermi saatler içinde öldürür.<br><br><strong>Hızlı barınak:</strong> Dal çatı 30 dakika alır. İçini 60 cm kalınlığında ölü yaprakla doldur — dondurucu soğukta bile sıcak tutar.<br><br><strong>Yer seçimi:</strong> Vadi tabanından kaçın (soğuk hava ve sel), sırt çizgilerinden kaçın (rüzgar), ölü ağaçlardan kaçın. Doğal rüzgar kıran ara."}, {"title": "Orman — Su", "tag": "Orman", "group": "forest", "body": "<strong>Su bulmak:</strong> Böcekleri (özellikle arıları) aşağıya doğru takip et. Sabah çiyini yapraklardan bez ile topla. Yağmur suyu büyük yapraklardan toplanabilir.<br><br><strong>Arıtma zorunludur:</strong> 1 dakika kaynat (2000m üzerinde 3 dakika). İyot veya klor tableti. Asla arıtmadan su içme.<br><br><strong>Bitkilerde su:</strong> Yeşil bambu gövdeleri su tutar. Sarmaşıkları altta kes — su damlar. Sütlü veya renkli özden kaçın."}, {"title": "Çöl — Isı Yönetimi", "tag": "Çöl", "group": "desert", "body": "<strong>Hareket kuralı:</strong> Yalnızca şafak ve alacakaranlıkta hareket et. Öğlen güneşi barınaksız 2 saat içinde ölümcül ısı çarpmasına neden olabilir.<br><br><strong>Isı çarpması belirtileri:</strong> Sıcak kuru deri (terleme yok), kafa karışıklığı, hızlı nabız, 40°C üzeri vücut ısısı. <strong>Tedavisiz ölümcüldür.</strong><br><br><strong>Giysi:</strong> Tüm cildi kapat — bol açık renkli giysi, çıplak deriden daha az su kaybettirir."}, {"title": "Çöl — Su Bulma", "tag": "Çöl", "group": "desert", "body": "<strong>Kuru nehir yatakları:</strong> Dış büküntüde 1–2 m kaz. Su tablası orada en yakındır. Kum ıslanana kadar kaz, suyun sızmasını bekle.<br><br><strong>Sabah çiyi:</strong> Gün doğmadan önce metal yüzeylerde ve kayalarda çiğ oluşur. Sil ve topla.<br><br><strong>Bitki örtüsü:</strong> Sabah arı ve kuşları takip et — suya doğru uçarlar. Bir sıra halinde yeşil bitki = yeraltı suyu.<br><br><strong>Asla deniz suyu veya idrar içme</strong> — her ikisi de dehidratasyonu hızlandırır."}, {"title": "Deniz — Temel Kurallar", "tag": "Deniz", "group": "sea", "body": "<strong>Araçla kal:</strong> Yüzen enkaz alanı, tek kişiden 100 kat daha kolay görünür. Araç aktif batmıyorsa veya yanmıyorsa yanında kal.<br><br><strong>Hipotermi:</strong> 10°C su: 1–2 saatte bilinç kaybı. YARDIM pozisyonu: dizleri göğse çek, kolları dizlerin etrafına sar. Isı kaybını %50 azaltır.<br><br><strong>Asla deniz suyu içme.</strong> Yağmur suyu topla. Güneş ışığında basit güneş damıtması günde 0.5–1L verebilir."}, {"title": "Dağ — Hipotermi", "tag": "Dağ", "group": "mountain", "body": "<strong>Öldüren üçlü:</strong> Islak + Soğuk + Rüzgar. Üçü birlikte kondisyondan bağımsız saatler içinde ölümcüldür.<br><br><strong>Aşamalar:</strong> Hafif (32–35°C): titreme, koordinasyon bozukluğu. Ağır (32°C altı): titreme durur, kafa karışıklığı. 28°C: kardiyak arrest riski.<br><br><strong>Isıtma:</strong> Hafif — kuru giysi, sıcak yer, ılık tatlı içecek. Ağır — yalnızca hastane. Sahadaki ısıtma girişimi ventriküler fibrilasyona neden olabilir."}, {"title": "Dağ — Kar Barınağı", "tag": "Dağ", "group": "mountain", "body": "<strong>Kar hendeği:</strong> En hızlı seçenek. 60 cm geniş, vücuttan 60 cm derin kaz. Kayak, dal, ponço veya kar bloklarıyla kapat. İç mekan dışarısı -40°C iken 0°C'ye yakın kalır.<br><br><strong>Quinzhee:</strong> 2 m yüksekliğinde kar yığ, 2 saat bekle (kristaller bağlanır). Dışarıdan 25 cm çıkıntı çubukları sok. Bir girişten içini boşalt, 25 cm duvar bırak. Çatıya havalandırma deliği aç.<br><br><strong>Havalandırmayı asla tamamen kapatma</strong> — kapalı kar barınağında CO2 birikimi bilinen bir ölüm nedenidir."}, {"title": "Mağara — Işık ve Navigasyon", "tag": "Mağara", "group": "cave", "body": "<strong>Üç bağımsız ışık kaynağı:</strong> Daha azıyla gün ışığı dışına asla girme. Piller soğukta hızla biter — fazladan pilleri vücuduna yakın bir cebinde taşı.<br><br><strong>Rotayı işaretle:</strong> Her kavşakta girişe işaret eden görünür işaret bırak — yansıtıcı bant, yığılmış taşlar, tebeşir okları. Mağara sisteminde hafızaya asla güvenme.<br><br><strong>Işıklar söner:</strong> Hemen dur. Konumunu işaretle. Kurtarma için bekle. Mağarada karanlıkta yönlenme girişimi neredeyse her zaman durumu kötüleştirir."}, {"title": "Kentsel — Altyapı Çöküşü", "tag": "Kentsel", "group": "urban", "body": "<strong>Düşmüş elektrik telleri:</strong> Her düşmüş teli canlı kabul et. Çevresindeki zemin 10 m'ye kadar elektrik taşıyabilir.<br><br><strong>Gaz kaçağı:</strong> Gaz kokusu yakınında elektrik anahtarı, çakmak veya telefon kullanma. Pencereleri aç, binayı terk et, dışarıdan ara.<br><br><strong>Yapısal hasar:</strong> Deprem sonrası çatlak temel, eğik duvar veya alışılmadık sesler — hemen tahliye et. Artçılar zayıflamış binaları çökertebilir."}, {"title": "Psikoloji — Hayatta Kalma İradesi", "tag": "Psikoloji", "group": "psychology", "body": "<strong>Hayatta kalma iradesi birincil değişkendir.</strong> Araştırmalar tutarlı biçimde gösteriyor ki fiziksel kondisyon ve ekipman, zihinsel tutumdan daha az önemli.<br><br><strong>Üçler Kuralı:</strong> 3 dakika havasız → 3 saat barınaksız (soğukta) → 3 gün susuz → 3 hafta yiyeceksiz. Bu öncelik sırandır, her zaman.<br><br><strong>Mikro hedefler:</strong> 'Bugün su bul' > 'bir şekilde kurtarıl.' Durumu küçük, ulaşılabilir görevlere böl. Her tamamlama güven ve ivme kazandırır."}, {"title": "10 Temel Hayatta Kalma Malzemesi", "tag": "Ekipman", "group": "kit", "body": "<strong>1. Su arıtma</strong> — iyot tableti veya 0.1μm filtre<br><strong>2. Ateş yakıcı</strong> — rüzgara dayanıklı çakmak + suya dayanıklı kibrit + çakmak çeliği<br><strong>3. Acil düdük</strong> — 100+ dB<br><strong>4. Uzay battaniyesi</strong> — %90 ısı yansıtır<br><strong>5. İlk yardım çantası</strong> — sargı, antiseptik, ağrı kesici<br><strong>6. Sabit bıçak</strong> — streste daha güvenilir<br><strong>7. Baş feneri + yedek pil</strong><br><strong>8. Pusula + baskı topoğrafik harita</strong> — GPS pil bitirir<br><strong>9. Paraşüt ipi 10m+</strong> — 250 kg yük kapasitesi<br><strong>10. Yüksek kalorili bar</strong> — karar kalitesi için 2000+ kcal"}], "ar": [{"title": "قاعدة الثلاثة", "tag": "أساسيات", "group": "psychology", "body": "3 دقائق بدون هواء · 3 ساعات بدون مأوى (البرد) · 3 أيام بدون ماء · 3 أسابيع بدون طعام. هذا هو ترتيب أولوياتك دائماً."}, {"title": "الغابة — المأوى أولاً", "tag": "غابة", "group": "forest", "body": "المأوى أولاً لأن الجسم يفقد الحرارة أسرع بـ25 مرة عند البلل. ابنِ مأوى قبل الظلام. المكان: تجنب قاع الوادي والقمم. الملء بالأوراق الميتة 60 سم = عزل ممتاز."}, {"title": "الغابة — الماء", "tag": "غابة", "group": "forest", "body": "تتبع النحل والحيوانات نحو الأسفل. اجمع ندى الصباح بقماش. اغلِ الماء دقيقة واحدة. لا تشرب الماء الراكد دون معالجة."}, {"title": "الصحراء — الماء", "tag": "صحراء", "group": "desert", "body": "احفر في الانحناء الخارجي للأنهار الجافة بعمق 1-2 متر. اجمع ندى الصباح. تتبع النحل والطيور صباحاً. لا تشرب ماء البحر أو البول أبداً."}, {"title": "البحر — البقاء", "tag": "بحر", "group": "sea", "body": "ابقَ مع الحطام — أسهل رؤية من الجو. موقف HELP: ركبتا إلى الصدر يقلل فقدان الحرارة 50%. لا تشرب ماء البحر. اجمع مياه الأمطار."}, {"title": "الجبل — انخفاض حرارة الجسم", "tag": "جبل", "group": "mountain", "body": "رطب + بارد + رياح = مميت. المرحلة الخفيفة: ارتجاف. الشديدة: توقف الارتجاف، ارتباك — خطر توقف القلب. التدفئة الميدانية للحالات الشديدة خطرة — احصل على إنقاذ."}, {"title": "الكهف — الضوء والملاحة", "tag": "كهف", "group": "cave", "body": "ثلاثة مصادر ضوء مستقلة دائماً. علّم مسارك في كل تقاطع. إذا انطفأ الضوء: توقف فوراً، علّم موقعك، انتظر الإنقاذ."}, {"title": "علم نفس البقاء", "tag": "نفسية", "group": "psychology", "body": "إرادة البقاء هي المتغير الأساسي. الخوف مفيد فيزيولوجياً — سيطر عليه. ضع أهدافاً صغيرة قابلة للتحقيق. تجنب نفق الرؤية — أعد تقييم الوضع كل 30-60 دقيقة."}], "es": [{"title": "Regla de los Tres", "tag": "Básicos", "group": "psychology", "body": "3 min sin aire · 3 h sin refugio (frío) · 3 días sin agua · 3 semanas sin comida. Este es siempre tu orden de prioridades."}, {"title": "Bosque — Refugio primero", "tag": "Bosque", "group": "forest", "body": "El cuerpo pierde calor 25× más rápido cuando está mojado. Construye refugio antes del anochecer. Rellena con hojas muertas 60cm para aislamiento."}, {"title": "Bosque — Agua", "tag": "Bosque", "group": "forest", "body": "Sigue abejas y animales cuesta abajo. Recoge rocío matutino con tela. Hierve 1 minuto. Nunca bebas agua estancada sin tratar."}, {"title": "Desierto — Calor", "tag": "Desierto", "group": "desert", "body": "Muévete solo al amanecer/anochecer. Golpe de calor sin refugio en 2 horas. Cubre toda la piel."}, {"title": "Mar — Supervivencia", "tag": "Mar", "group": "sea", "body": "Quédate con los restos — más fácil de ver desde el aire. Posición HELP: rodillas al pecho. Nunca bebas agua de mar."}, {"title": "Montaña — Hipotermia", "tag": "Montaña", "group": "mountain", "body": "Mojado + frío + viento = letal. Refugio de nieve: dentro permanece cerca de 0°C aunque afuera sea -40°C."}, {"title": "Psicología de supervivencia", "tag": "Psicología", "group": "psychology", "body": "La voluntad de sobrevivir es la variable principal. Establece micro-objetivos. Evalúa la situación cada 30-60 minutos para evitar visión de túnel."}], "pt": [{"title": "Regra dos Três", "tag": "Básicos", "group": "psychology", "body": "3 min sem ar · 3 h sem abrigo (frio) · 3 dias sem água · 3 semanas sem comida."}, {"title": "Floresta — Abrigo primeiro", "tag": "Floresta", "group": "forest", "body": "O corpo perde calor 25× mais rápido quando molhado. Construa abrigo antes do anoitecer."}, {"title": "Floresta — Água", "tag": "Floresta", "group": "forest", "body": "Siga abelhas e animais morro abaixo. Colete orvalho com pano. Ferva 1 minuto."}, {"title": "Deserto — Calor", "tag": "Deserto", "group": "desert", "body": "Mova-se apenas ao amanhecer/anoitecer. Cubra toda a pele."}, {"title": "Mar — Sobrevivência", "tag": "Mar", "group": "sea", "body": "Fique com os destroços. Posição HELP: joelhos ao peito. Nunca beba água do mar."}, {"title": "Psicologia de sobrevivência", "tag": "Psicologia", "group": "psychology", "body": "A vontade de sobreviver é a variável principal. Defina micro-objetivos."}], "ru": [{"title": "Правило трёх", "tag": "Основы", "group": "psychology", "body": "3 мин без воздуха · 3 ч без укрытия (холод) · 3 дня без воды · 3 недели без еды."}, {"title": "Лес — Укрытие", "tag": "Лес", "group": "forest", "body": "Тело теряет тепло в 25 раз быстрее во влажных условиях. Стройте укрытие до темноты."}, {"title": "Лес — Вода", "tag": "Лес", "group": "forest", "body": "Следуйте за пчёлами вниз. Собирайте росу тканью. Кипятите 1 минуту."}, {"title": "Пустыня — Вода", "tag": "Пустыня", "group": "desert", "body": "Копайте у внешнего изгиба сухих русел на 1–2 м. Собирайте утреннюю росу."}, {"title": "Море — Выживание", "tag": "Море", "group": "sea", "body": "Оставайтесь с обломками. Поза HELP: колени к груди. Никогда не пейте морскую воду."}, {"title": "Психология выживания", "tag": "Психология", "group": "psychology", "body": "Воля к жизни — главная переменная. Ставьте микроцели. Переоценивайте ситуацию каждые 30–60 минут."}], "zh": [{"title": "三三法则", "tag": "基础", "group": "psychology", "body": "3分钟无空气 · 寒冷中3小时无庇护所 · 3天无水 · 3周无食物。"}, {"title": "森林 — 先找庇护所", "tag": "森林", "group": "forest", "body": "在潮湿条件下，身体散热速度快25倍。在天黑前建造庇护所。"}, {"title": "森林 — 水", "tag": "森林", "group": "forest", "body": "跟随蜜蜂和动物向下坡走。用布收集晨露。煮沸1分钟。"}, {"title": "沙漠 — 水", "tag": "沙漠", "group": "desert", "body": "在干涸河床外弯处挖1-2米深。收集晨露。"}, {"title": "海洋 — 生存", "tag": "海洋", "group": "sea", "body": "待在残骸旁——更容易从空中发现。HELP姿势：双膝贴胸。不要喝海水。"}, {"title": "生存心理学", "tag": "心理", "group": "psychology", "body": "求生意志是最主要的变量。设定微目标。每30-60分钟重新评估情况。"}], "de": [{"title": "Dreier-Regel", "tag": "Grundlagen", "group": "psychology", "body": "3 Min ohne Luft · 3 Std ohne Schutz (Kälte) · 3 Tage ohne Wasser · 3 Wochen ohne Nahrung."}, {"title": "Wald — Zuerst Schutz", "tag": "Wald", "group": "forest", "body": "Der Körper verliert 25× schneller Wärme bei Nässe. Unterschlupf vor Einbruch der Dunkelheit bauen."}, {"title": "Wald — Wasser", "tag": "Wald", "group": "forest", "body": "Bienen und Tiere bergab folgen. Morgentau mit Tuch sammeln. 1 Minute kochen."}, {"title": "Wüste — Wasser", "tag": "Wüste", "group": "desert", "body": "An der Außenkurve trockener Flussbetten 1–2 m tief graben. Morgentau sammeln."}, {"title": "Meer — Überleben", "tag": "Meer", "group": "sea", "body": "Bei den Trümmern bleiben. HELP-Position: Knie an Brust. Niemals Meerwasser trinken."}, {"title": "Überlebenspsychologie", "tag": "Psychologie", "group": "psychology", "body": "Der Überlebenswille ist die Hauptvariable. Mikroziele setzen. Lage alle 30-60 Min. neu bewerten."}], "fr": [{"title": "Règle des Trois", "tag": "Bases", "group": "psychology", "body": "3 min sans air · 3 h sans abri (froid) · 3 jours sans eau · 3 semaines sans nourriture."}, {"title": "Forêt — Abri d'abord", "tag": "Forêt", "group": "forest", "body": "Le corps perd de la chaleur 25× plus vite mouillé. Construisez un abri avant la nuit."}, {"title": "Forêt — Eau", "tag": "Forêt", "group": "forest", "body": "Suivez les abeilles et animaux vers le bas. Récoltez la rosée avec un tissu. Faites bouillir 1 minute."}, {"title": "Désert — Eau", "tag": "Désert", "group": "desert", "body": "Creusez 1-2m à la courbe extérieure des lits secs. Récoltez la rosée matinale."}, {"title": "Mer — Survie", "tag": "Mer", "group": "sea", "body": "Restez avec les débris. Position HELP : genoux à la poitrine. Ne jamais boire d'eau de mer."}, {"title": "Psychologie de survie", "tag": "Psychologie", "group": "psychology", "body": "La volonté de survivre est la variable principale. Fixez des micro-objectifs."}], "ja": [{"title": "3の法則", "tag": "基礎", "group": "psychology", "body": "3分間空気なし · 寒冷地で3時間避難所なし · 3日間水なし · 3週間食料なし。"}, {"title": "森林 — まず避難所", "tag": "森林", "group": "forest", "body": "湿った環境では体が25倍速く熱を失う。日が暮れる前に避難所を建てる。"}, {"title": "森林 — 水", "tag": "森林", "group": "forest", "body": "ミツバチや動物を下流方向に追う。布で朝露を集める。1分間煮沸する。"}, {"title": "砂漠 — 水", "tag": "砂漠", "group": "desert", "body": "乾燥した川床の外側の曲がり角を1-2m掘る。朝露を集める。"}, {"title": "海 — 生存", "tag": "海", "group": "sea", "body": "残骸の近くにいる。HELP姿勢：膝を胸に引き寄せる。海水を飲まない。"}, {"title": "サバイバル心理学", "tag": "心理", "group": "psychology", "body": "生存への意志が主要な変数。マイクロゴールを設定する。"}]};
-
-    let currentLang = "en";
-    let whistleOn = false, flashOn = false;
-    let audioCtx = null, flashTimer = null;
-    let activeFilters = new Set();
-    let deferredInstall = null;
-
-    function $(id){ return document.getElementById(id); }
-    function t(k){ return (LOCALES[currentLang]||LOCALES.en)[k] || LOCALES.en[k] || k; }
-    function getCtx(){
-      if(!audioCtx||audioCtx.state==="closed")
-        audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-      return audioCtx;
-    }
-    function beep(freq,dur,vol=0.7){
-      const ctx=getCtx(),osc=ctx.createOscillator(),g=ctx.createGain();
-      osc.connect(g);g.connect(ctx.destination);
-      osc.type="sine";osc.frequency.value=freq;g.gain.value=vol;
-      osc.start();osc.stop(ctx.currentTime+dur);
-    }
-
-    // ── PWA Install ──────────────────────────────────────────────────────────
-    window.addEventListener("beforeinstallprompt", e => {
-      e.preventDefault();
-      deferredInstall = e;
-      const dismissed = (() => { try{ return localStorage.getItem("sg-install-dismissed"); }catch(e){return null;} })();
-      if(!dismissed) $("install-banner").classList.add("show");
-    });
-    $("install-btn").addEventListener("click", async () => {
-      if(!deferredInstall) return;
-      deferredInstall.prompt();
-      const { outcome } = await deferredInstall.userChoice;
-      deferredInstall = null;
-      $("install-banner").classList.remove("show");
-    });
-    $("dismiss-btn").addEventListener("click", () => {
-      $("install-banner").classList.remove("show");
-      try{ localStorage.setItem("sg-install-dismissed","1"); }catch(e){}
-    });
-    window.addEventListener("appinstalled", () => {
-      $("install-banner").classList.remove("show");
-    });
-
-    // ── Language ─────────────────────────────────────────────────────────────
-    function applyLang(code){
-      const loc = LOCALES[code]||LOCALES.en;
-      currentLang = code;
-      document.documentElement.lang = code;
-      document.documentElement.dir  = loc.dir||"ltr";
-      document.title = loc.brand + " — offline survival reference";
-      $("skip-link").textContent    = loc.skip;
-      $("brand-text").textContent   = "🌲 " + loc.brand;
-      $("lang-label").textContent   = loc.language;
-      $("heading-text").textContent = loc.heading;
-      $("intro-text").textContent   = loc.intro;
-      $("manifesto-text").textContent = loc.manifesto;
-      $("download-btn").textContent = "⬇ " + loc.download;
-      $("disclaimer-text").textContent = loc.disclaimer;
-      $("search-heading").textContent  = loc.searchTitle;
-      $("search-input").placeholder    = loc.searchPlaceholder;
-      $("tools-heading").textContent   = loc.toolsTitle;
-      $("whistle-title").textContent   = loc.whistleTitle;
-      $("whistle-desc").textContent    = loc.whistleDesc;
-      $("flash-title").textContent     = loc.flashTitle;
-      $("flash-desc").textContent      = loc.flashDesc;
-      $("notes-title").textContent     = loc.notesTitle;
-      $("notes-desc").textContent      = loc.notesDesc;
-      $("notes-save-btn").textContent  = loc.saveNotes;
-      $("notes-clear-btn").textContent = loc.clearNotes;
-      $("flash-signal-text").textContent = loc.flashSignal;
-      $("flash-keep-text").textContent   = loc.flashKeep;
-      $("flash-stop-btn").textContent    = loc.stop;
-      $("install-title").textContent  = loc.installTitle;
-      $("install-desc").textContent   = loc.installDesc;
-      $("install-btn").textContent    = loc.installBtn;
-      $("dismiss-btn").textContent    = loc.installDismiss;
-      $("footer-star-text").textContent    = t("star") || "Star on GitHub";
-      $("footer-suggest-text").textContent = t("suggest") || "Suggest an improvement";
-      $("footer-note-text").textContent    = loc.privacyNote;
-      $("offline-note-text").textContent   = loc.offlineNote;
-      $("live-link").textContent           = loc.live;
-      $("footer-dev-text").innerHTML = loc.author + ': <strong>Mustafa SOYLU</strong>'
-        + ' &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>'
-        + ' &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>'
-        + ' &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>';
-      $("whistle-btn").textContent = whistleOn ? loc.whistleStop : loc.whistleStart;
-      $("flash-btn").textContent   = flashOn   ? loc.flashStop   : loc.flashStart;
-      $("notes-area").value = (() => { try{ return localStorage.getItem("sg-notes-"+code)||""; }catch(e){return "";} })();
-      buildFilters();
-      buildCards();
-      try{ localStorage.setItem("sg-lang",code); }catch(e){}
-    }
-
-    // ── Cards ────────────────────────────────────────────────────────────────
-    function buildCards(){
-      const grid = $("cards-grid");
-      grid.innerHTML = "";
-      const cards = CARDS[currentLang]||CARDS.en;
-      const q = $("search-input").value.trim().toLowerCase();
-      let shown = 0;
-      cards.forEach((c,i) => {
-        const ms = !q||(c.title+c.tag+c.body).toLowerCase().includes(q);
-        const mf = activeFilters.size===0||activeFilters.has(c.group);
-        const el = document.createElement("div");
-        el.className = "card"+(ms&&mf?"":" hidden");
-        el.dataset.group = c.group||"general";
-        el.innerHTML = `<div class="card-head" role="button" tabindex="0" aria-expanded="false">
-          <h3 class="card-title">${c.title}</h3>
-          <span class="card-tag">${c.tag}</span>
-          <span class="card-chevron" aria-hidden="true">&#9660;</span>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>Tap ⋮ menu → Add to Home Screen</li><li>Tap Add</li></ol>
         </div>
-        <div class="card-body">${c.body}</div>`;
-        const h = el.querySelector(".card-head");
-        const toggle = ()=>{
-          const o=el.classList.toggle("open");
-          h.setAttribute("aria-expanded",o);
-        };
-        h.addEventListener("click", toggle);
-        h.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();} });
-        grid.appendChild(el);
-        if(ms&&mf) shown++;
-      });
-      const loc = LOCALES[currentLang]||LOCALES.en;
-      $("result-count").textContent = shown===cards.length?"":
-        shown===0?loc.noResults:shown+" "+loc.results;
-    }
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Tap Share button ↑</li><li>Tap Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open in Chrome or Edge</li><li>Click Install icon ⊕ in address bar</li><li>Click Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only. Always call emergency services when possible.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-tr" lang="tr" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Hayatta Kalma Rehberi</h1>
+      <p class="hero-tagline">Her ortamda hayatta kal.</p>
+      <div class="manifesto-badges"><span class="mbadge">Tamamen Ücretsiz</span><span class="mbadge">Reklam Yok</span><span class="mbadge">Veri Toplanmaz</span><span class="mbadge">Çevrimdışı</span></div>
+      <p class="hero-about">Orman, çöl, deniz, dağ, mağara ve kentsel ortamlar için pratik çevrimdışı hayatta kalma rehberi. Ana ekranınıza ekleyin.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Hayatta Kalma Konuları</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">DUR — Hareket Etmeden Önce</span><span class="chevron">▾</span></summary><div class="card-body">Dur, Düşün, Gözlemle, Planla. Panik en hızlı öldürücüdür. Öncelik: Barınak → Su → Sinyal → Yiyecek.</div></details><details class="card"><summary class="card-head"><span class="card-title">Orman — Barınak</span><span class="chevron">▾</span></summary><div class="card-body">Vücut ıslak ortamda 25 kat daha hızlı ısı kaybeder. Karanlık basmadan barınak kur. Vadi tabanından (sel) ve sırt çizgilerinden (rüzgar) kaçın.</div></details><details class="card"><summary class="card-head"><span class="card-title">Orman — Su ve Ateş</span><span class="chevron">▾</span></summary><div class="card-body">Böcekleri aşağıya doğru takip et. 1 dakika kaynat veya tablet kullan. Ateş: kuru iç kabuk tinder olarak kullan. 3 ateş üçgen = 50+ km görünür distres sinyali.</div></details><details class="card"><summary class="card-head"><span class="card-title">Çöl — Sıcak ve Su</span><span class="chevron">▾</span></summary><div class="card-body">Yalnızca şafak/alacakaranlıkta hareket et. Barınaksız 2 saatte ısı çarpması. Kuru nehir yatağında 1-2 m kaz. Asla deniz suyu veya idrar içme.</div></details><details class="card"><summary class="card-head"><span class="card-title">Deniz — Ayakta Kal</span><span class="chevron">▾</span></summary><div class="card-body">Araçla kal — enkaz 100 kat daha kolay görünür. YARDIM pozisyonu: dizleri göğse çek. Asla deniz suyu içme.</div></details><details class="card"><summary class="card-head"><span class="card-title">Dağ ve Soğuk — Hipotermi</span><span class="chevron">▾</span></summary><div class="card-body">Islak + Soğuk + Rüzgar = ölümcül. Kar barınağı dışarısı -40°C iken 0°C'ye yakın kalır. Donma: beyaz deri — vücut ısısıyla ısıt, ovma.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mağara — Işık ve Taşkın</span><span class="chevron">▾</span></summary><div class="card-body">En az 3 bağımsız ışık kaynağı. Her kavşakta rota işaretle. Uzak yağmurdan bile dakikalar içinde taşabilir. Yıl boyunca 8-14°C — yaz aylarında bile hipotermi riski.</div></details><details class="card"><summary class="card-head"><span class="card-title">Kentsel — Altyapı</span><span class="chevron">▾</span></summary><div class="card-body">Düşmüş tüm elektrik tellerini canlı kabul et. Rezervuar (klozet değil) 6-12 L temiz su. Şofben 100-300 L. Önce buzdolabı, sonra dondurucu, sonra konserve.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psikoloji — Üçler Kuralı</span><span class="chevron">▾</span></summary><div class="card-body">3 dakika havasız → 3 saat barınaksız (soğukta) → 3 gün susuz → 3 hafta yiyeceksiz. Hayatta kalma iradesi birincil değişken. Mikro hedefler belirle.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Temel Malzeme</span><span class="chevron">▾</span></summary><div class="card-body">1. Su arıtma · 2. Ateş yakıcı (çakmak + kibrit + çakmak çeliği) · 3. Düdük · 4. Uzay battaniyesi · 5. İlk yardım çantası · 6. Sabit bıçak · 7. Baş feneri + pil · 8. Pusula + harita · 9. Paraşüt ipi 10m+ · 10. Yüksek kalorili bar</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Cihazınıza Kurun</h2>
+      <p class="install-note">✓ Kurulduktan sonra internetsiz açılır.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Chrome'da açın</li><li>⋮ menüsü → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Safari'de açın</li><li>Paylaş düğmesine ↑ dokunun</li><li>Ana Ekrana Ekle</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Chrome veya Edge'de açın</li><li>Adres çubuğunda ⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ Yalnızca eğitim amaçlıdır. Mümkün olduğunda acil servisleri arayın.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-ar" lang="ar" dir="rtl">
+    <header class="page-hero">
+      <h1 class="hero-title">دليل البقاء</h1>
+      <p class="hero-tagline">ابق على قيد الحياة في أي بيئة.</p>
+      <div class="manifesto-badges"><span class="mbadge">مجاني 100%</span><span class="mbadge">بلا إعلانات</span><span class="mbadge">لا بيانات</span><span class="mbadge">يعمل دون إنترنت</span></div>
+      <p class="hero-about">مرجع بقاء عملي للغابات والصحراء والبحر والجبال والكهوف والبيئات الحضرية.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">مواضيع البقاء</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">ثبّت على جهازك</h2>
+      <p class="install-note">✓ يفتح فوراً بدون إنترنت بعد التثبيت.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>افتح في Chrome</li><li>القائمة ⋮ → إضافة إلى الشاشة الرئيسية</li><li>أضف</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>افتح في Safari</li><li>زر المشاركة ↑</li><li>إضافة إلى الشاشة الرئيسية</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>افتح في Chrome أو Edge</li><li>أيقونة ⊕ في شريط العنوان</li><li>ثبّت</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ للتوعية فقط. اتصل بخدمات الطوارئ دائماً.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-es" lang="es" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Guía de Supervivencia</h1>
+      <p class="hero-tagline">Sobrevive en cualquier entorno.</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">Referencia de supervivencia offline para bosques, desiertos, mar, montañas, cuevas y entornos urbanos.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-pt" lang="pt" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Guia de Sobrevivência</h1>
+      <p class="hero-tagline">Sobreviva em qualquer ambiente.</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">Referência de sobrevivência offline para florestas, desertos, mar, montanhas, cavernas e ambientes urbanos.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-ru" lang="ru" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Руководство по выживанию</h1>
+      <p class="hero-tagline">Выживайте в любой среде.</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">Офлайн-справочник по выживанию для леса, пустыни, моря, гор, пещер и городских условий.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-zh" lang="zh" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">生存指南</h1>
+      <p class="hero-tagline">在任何环境中生存。</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">适用于森林、沙漠、海洋、山地、洞穴和城市环境的离线生存参考。</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-de" lang="de" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Überlebenshandbuch</h1>
+      <p class="hero-tagline">In jeder Umgebung überleben.</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">Offline-Überlebensreferenz für Wald, Wüste, Meer, Berge, Höhlen und städtische Umgebungen.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-fr" lang="fr" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">Guide de Survie</h1>
+      <p class="hero-tagline">Survivez dans n'importe quel environnement.</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">Référence de survie hors ligne pour forêts, déserts, mer, montagnes, grottes et environnements urbains.</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section>
+  <section class="lang-section" id="lang-ja" lang="ja" dir="ltr">
+    <header class="page-hero">
+      <h1 class="hero-title">サバイバルガイド</h1>
+      <p class="hero-tagline">どんな環境でも生き延びる。</p>
+      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
+      <p class="hero-about">森林・砂漠・海・山・洞窟・都市環境向けオフラインサバイバル参考書。</p>
+    </header>
+    <section class="cards-section">
+      <h2 class="section-h">Topics</h2>
+      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">Rule of Threes</span><span class="chevron">▾</span></summary><div class="card-body">3 min without air → 3 hours without shelter (cold) → 3 days without water → 3 weeks without food.</div></details><details class="card"><summary class="card-head"><span class="card-title">Forest</span><span class="chevron">▾</span></summary><div class="card-body">STOP first. Shelter before dark. Follow insects downhill for water. Boil all water. Three signals = distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Desert</span><span class="chevron">▾</span></summary><div class="card-body">Move at dawn/dusk only. Dig river bends for water. Cover all skin. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sea</span><span class="chevron">▾</span></summary><div class="card-body">Stay with vessel. HELP position (knees to chest). Collect rainwater. Never drink seawater.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mountain & Cold</span><span class="chevron">▾</span></summary><div class="card-body">Wet+Cold+Wind = lethal. Snow trench for shelter. Never rub frostbitten tissue.</div></details><details class="card"><summary class="card-head"><span class="card-title">Cave</span><span class="chevron">▾</span></summary><div class="card-body">3 independent lights. Mark route. Can flood from distant rain. Hypothermia risk year-round.</div></details><details class="card"><summary class="card-head"><span class="card-title">Urban</span><span class="chevron">▾</span></summary><div class="card-body">Treat downed lines as live. Toilet tank holds clean water. Eat refrigerator first.</div></details><details class="card"><summary class="card-head"><span class="card-title">Psychology</span><span class="chevron">▾</span></summary><div class="card-body">Will to survive is the primary variable. Set micro-goals.</div></details><details class="card"><summary class="card-head"><span class="card-title">10 Essentials</span><span class="chevron">▾</span></summary><div class="card-body">Purification · Fire starter · Whistle · Space blanket · First aid · Knife · Headlamp · Compass · Paracord · Food bars</div></details></div>
+    </section>
+    
+    <section class="install-section">
+      <h2 class="section-h">Install on Your Device</h2>
+      <p class="install-note">✓ Works offline after install.</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="picon android-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
+            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
+            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
+          </div>
+          <h3>Android</h3>
+          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon ios-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
+            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
+            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>iPhone / iPad</h3>
+          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
+        </div>
+        <div class="install-card">
+          <div class="picon pc-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
+            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
+            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Windows / Mac</h3>
+          <ol><li>Open Chrome/Edge</li><li>Install icon ⊕</li><li>Install</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="disclaimer-section">
+      <p class="disclaimer">⚠ For education only.</p>
+    </section>
+  </section></main>
 
-    function buildFilters(){
-      const loc = LOCALES[currentLang]||LOCALES.en;
-      const cats = loc.categories||{};
-      const cards = CARDS[currentLang]||CARDS.en;
-      const groups = [...new Set(cards.map(c=>c.group))];
-      const wrap = $("cat-filters");
-      wrap.innerHTML = "";
-      // All button
-      const allBtn = document.createElement("button");
-      allBtn.textContent = cats.all||"All";
-      allBtn.className = activeFilters.size===0?"on":"";
-      allBtn.type = "button";
-      allBtn.addEventListener("click",()=>{
-        activeFilters.clear();
-        wrap.querySelectorAll("button").forEach(b=>b.classList.remove("on"));
-        allBtn.classList.add("on");
-        buildCards();
-      });
-      wrap.appendChild(allBtn);
-      groups.forEach(g=>{
-        const btn=document.createElement("button");
-        btn.textContent=cats[g]||(g.charAt(0).toUpperCase()+g.slice(1));
-        btn.className=activeFilters.has(g)?"on":"";
-        btn.type="button";
-        btn.dataset.group=g;
-        btn.addEventListener("click",()=>{
-          if(activeFilters.has(g)){activeFilters.delete(g);btn.classList.remove("on");}
-          else{activeFilters.add(g);btn.classList.add("on");allBtn.classList.remove("on");}
-          buildCards();
-        });
-        wrap.appendChild(btn);
-      });
-    }
+<footer class="site-footer">
+  <p class="footer-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever.</p>
+  <div class="footer-links">
+    <a class="footer-link fl-gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>GitHub
+    </a>
+    <a class="footer-link fl-li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn
+    </a>
+    <a class="footer-link fl-x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X
+    </a>
+    <a class="footer-link fl-star" href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Star
+    </a>
+    <a class="footer-link fl-sug" href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Suggest
+    </a>
+  </div>
+  <p class="privacy-note">No ads · No tracking · No data collection · MIT License</p>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var SUPPORTED = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
+  var NAV_TITLES = {"en": "Survival Guide", "tr": "Hayatta Kalma Rehberi", "ar": "دليل البقاء", "es": "Guía de Supervivencia", "pt": "Guia de Sobrevivência", "ru": "Руководство по выживанию", "zh": "生存指南", "de": "Überlebenshandbuch", "fr": "Guide de Survie", "ja": "サバイバルガイド"};
+  var KEY = "sg6-lang";
 
-    // ── Whistle ───────────────────────────────────────────────────────────────
-    function toggleWhistle(){
-      const loc=LOCALES[currentLang]||LOCALES.en;
-      if(!window.AudioContext&&!window.webkitAudioContext){
-        $("whistle-status").textContent=loc.audioUnsupported;return;
-      }
-      whistleOn=!whistleOn;
-      $("whistle-btn").textContent=whistleOn?loc.whistleStop:loc.whistleStart;
-      $("whistle-btn").setAttribute("aria-pressed",whistleOn);
-      $("whistle-status").textContent=whistleOn?loc.whistleOn:loc.stopped;
-      if(whistleOn) playSOS(); else{if(audioCtx)audioCtx.close();audioCtx=null;}
-    }
-    function playSOS(){
-      if(!whistleOn)return;
-      const ctx=getCtx();let t0=ctx.currentTime+0.05;
-      const freq=3500,gap=0.1,lg=0.3,wg=0.9;
-      [[0.1,0.1,0.1],[0.3,0.3,0.3],[0.1,0.1,0.1]].forEach((g,gi)=>{
-        g.forEach(d=>{
-          const o=ctx.createOscillator(),gn=ctx.createGain();
-          o.connect(gn);gn.connect(ctx.destination);
-          o.type="sine";o.frequency.value=freq;gn.gain.value=0.8;
-          o.start(t0);o.stop(t0+d);t0+=d+gap;
-        });
-        t0+=gi<2?lg:wg;
-      });
-      setTimeout(()=>{if(whistleOn)playSOS();},(t0-ctx.currentTime)*1000);
-    }
-
-    // ── Flash ─────────────────────────────────────────────────────────────────
-    function toggleFlash(){
-      const loc=LOCALES[currentLang]||LOCALES.en;
-      flashOn=!flashOn;
-      $("flash-btn").textContent=flashOn?loc.flashStop:loc.flashStart;
-      $("flash-btn").setAttribute("aria-pressed",flashOn);
-      if(flashOn){$("flash-overlay").classList.add("on");runFlash();}
-      else{clearTimeout(flashTimer);$("flash-overlay").classList.remove("on");$("flash-overlay").style.background="";}
-    }
-    function runFlash(){
-      if(!flashOn)return;
-      const SOS=[1,0,1,0,1,0,0,1,1,0,1,1,0,1,1,0,0,1,0,1,0,1,0,0,0];
-      let i=0;
-      function next(){
-        if(!flashOn)return;
-        const on=SOS[i];
-        $("flash-overlay").style.background=on?"#fff":"#000";
-        $("flash-overlay").style.color=on?"#000":"#fff";
-        i=(i+1)%SOS.length;
-        flashTimer=setTimeout(next,200);
-      }
-      next();
-    }
-
-    // ── Notes ─────────────────────────────────────────────────────────────────
-    $("notes-save-btn").addEventListener("click",()=>{
-      try{
-        localStorage.setItem("sg-notes-"+currentLang,$("notes-area").value);
-        $("notes-status").textContent=t("notesSaved");
-        setTimeout(()=>{$("notes-status").textContent="";}),2000);
-      }catch(e){$("notes-status").textContent="Error.";}
+  function activate(code){
+    if(!SUPPORTED.includes(code)) code = "en";
+    document.querySelectorAll(".lang-section").forEach(function(el){
+      el.classList.remove("visible");
     });
-    $("notes-clear-btn").addEventListener("click",()=>{
-      $("notes-area").value="";
-      try{localStorage.removeItem("sg-notes-"+currentLang);}catch(e){}
-      $("notes-status").textContent=t("notesCleared");
-      setTimeout(()=>{$("notes-status").textContent="";},2000);
+    var sec = document.getElementById("lang-" + code);
+    if(sec) sec.classList.add("visible");
+    document.querySelectorAll(".lang-btn").forEach(function(btn){
+      btn.classList.toggle("active", btn.dataset.lang === code);
     });
+    document.documentElement.lang = code;
+    if(sec) document.documentElement.dir = sec.getAttribute("dir") || "ltr";
+    var nt = document.getElementById("nav-title");
+    if(nt) nt.textContent = NAV_TITLES[code] || NAV_TITLES["en"];
+    try{ localStorage.setItem(KEY, code); } catch(e){}
+  }
 
-    // ── Wire up ───────────────────────────────────────────────────────────────
-    $("whistle-btn").addEventListener("click",toggleWhistle);
-    $("flash-btn").addEventListener("click",toggleFlash);
-    $("flash-stop-btn").addEventListener("click",()=>{if(flashOn)toggleFlash();});
-    $("search-input").addEventListener("input",buildCards);
-    $("download-btn").addEventListener("click",()=>{
-      const blob=new Blob(["<!DOCTYPE html>\n"+document.documentElement.outerHTML],{type:"text/html;charset=utf-8"});
-      const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-      a.download="survival-guide.html";a.click();
+  document.querySelectorAll(".lang-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ activate(btn.dataset.lang); });
+  });
+
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); } catch(e){}
+  var br = (navigator.language || "en").split("-")[0];
+  activate(SUPPORTED.includes(saved) ? saved : SUPPORTED.includes(br) ? br : "en");
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
     });
-    $("lang-select").addEventListener("change",e=>{
-      activeFilters.clear();
-      applyLang(e.target.value);
-    });
-
-    // ── Init ──────────────────────────────────────────────────────────────────
-    const sv=(()=>{try{return localStorage.getItem("sg-lang");}catch(e){return null;}})();
-    const br=(navigator.language||"en").split("-")[0];
-    const supported=Object.keys(LOCALES);
-    const init=supported.includes(sv)?sv:(supported.includes(br)?br:"en");
-    $("lang-select").value=init;
-    applyLang(init);
-
-    if("serviceWorker" in navigator)
-      window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-  })();
-  </script>
-</body>
-</html>
-<!-- rebuild -->
+  }
+})();
+</script>
+</body></html>
