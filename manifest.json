@@ -1,13 +1,13 @@
 {
   "name": "Survival Guide",
-  "short_name": "Survival",
-  "description": "Free offline survival guide for forest, desert, sea, mountain, cave and urban emergencies. 10 languages. No ads. No tracking. PWA.",
+  "short_name": "survival-guide",
+  "description": "Free offline survival guide — forest, desert, sea, mountain, cave, urban. 10 languages. No ads. PWA.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#73e6a1",
-  "theme_color": "#73e6a1",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "categories": [
     "education",
     "utilities"
