@@ -1,8 +1,8 @@
 # Survival Guide
 
-> Offline · Encyclopedic · 10 Languages · No Ads · No Tracking · PWA
+> Free · Ad-free · Offline · 10 Languages · PWA · No Tracking · MIT
 
-Comprehensive field-ready survival reference covering forest, desert, sea, mountain, cave, and urban environments.
+Comprehensive offline survival reference for forest, desert, sea, mountain, cave, and urban environments.
 
 ## Live Site
 
@@ -10,29 +10,38 @@ Comprehensive field-ready survival reference covering forest, desert, sea, mount
 
 ## Languages
 
-English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
+English · Türkçe · العربية · Español · Português · Русский · 中文 · Deutsch · Français · 日本語
 
-## Content Sections
+## Content
 
-| Section | Coverage |
-|---------|----------|
-| Forest & Jungle | STOP procedure, shelter, water, fire, signals, navigation, food, wildlife |
-| Desert | Movement timing, water finding, sun protection, heat stroke, signaling |
-| Sea & Water | Vessel survival, hypothermia, hydration, rip currents, sharks, signaling |
-| Mountain & Cold | Hypothermia stages, snow shelter, frostbite, avalanche, altitude sickness |
-| Cave | Light management, route marking, flooding, temperature, lost procedure |
-| Urban Survival | Utilities, water sources, food prioritization, medical, security |
+| Category | Topics |
+|----------|--------|
+| Forest & Jungle | STOP, shelter, water, fire, signaling, navigation, food, wildlife |
+| Desert | Heat management, water finding, shelter, signaling |
+| Sea & Water | Vessel survival, hypothermia HELP, hydration, rip currents, sharks |
+| Mountain & Cold | Hypothermia stages, snow shelter, frostbite, avalanche |
+| Cave | Light management, route marking, flooding, temperature |
+| Urban | Infrastructure failure, water sources, food, security |
 | Psychology | Will to survive, Rule of Threes, fear management, micro-goals |
-| Essential Kit | 10 essential items with detailed rationale for each |
+| Essential Kit | 10 items with detailed rationale |
 
 ## Features
 
-- Encyclopedic reference format — term + definition structure
-- Sidebar navigation with section anchors
-- Responsive layout (desktop sidebar + mobile stacked)
-- 100% offline PWA with Service Worker
-- No ads · No tracking · No data collection
-- MIT License
+- Live search across all cards
+- Filter by environment category
+- Emergency whistle (SOS audio, Web Audio API)
+- Emergency flashlight (SOS screen flash)
+- Survival notes (localStorage, never sent anywhere)
+- Downloadable offline single-file HTML
+- PWA install prompt (Add to Home Screen)
+- iOS apple-mobile-web-app support
+- GitHub Actions CI/CD
+- ⭐ Star & 💬 Suggest links in footer
+
+## Privacy
+
+No ads · No tracking · No data collection · No server communication
+Only notes and language preference stored in localStorage on your device.
 
 ## Developer
 
