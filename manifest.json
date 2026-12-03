@@ -1,23 +1,32 @@
 {
   "name": "Survival Guide",
-  "short_name": "survival-guide",
-  "description": "Free offline survival guide — forest, desert, sea, mountain, cave, urban. 10 languages. No ads. PWA.",
-  "lang": "en",
-  "start_url": "./",
-  "scope": "./",
+  "short_name": "Survival Guide",
+  "description": "Free offline guide — Survival Guide. No internet needed.",
+  "start_url": "/survival-guide/",
+  "scope": "/survival-guide/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "categories": [
-    "education",
-    "utilities"
-  ],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000'/%3E%3Cpath d='M256 60l80 120H280v60l60 90H300v80H212v-80H172l60-90v-60H180z' fill='%2373e6a1'/%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "categories": [
+    "education",
+    "health",
+    "lifestyle"
+  ],
+  "lang": "en",
+  "dir": "ltr"
 }
