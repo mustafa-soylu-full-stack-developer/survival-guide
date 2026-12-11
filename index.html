@@ -3,552 +3,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Survival Guide — doğada hayatta kalma rehberi. Su bulmak, barınak kurmak, ateş yakmak, yiyecek bulmak. İnternetsiz çalışır, PWA.">
-<meta name="keywords" content="hayatta kalma, survival, doğa, kamp, ateş yakma, su bulma, barınak, wilderness survival">
+<meta name="description" content="Doğada Hayatta Kalma Rehberi — SYL Ekosistemi">
 <meta name="theme-color" content="#16a34a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Survival Guide — Doğada Hayatta Kalma</title>
+<title>Doğada Hayatta Kalma Rehberi</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23010a01'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E🌿%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#010a01;--bg2:#031403;--bg3:#071c06;--fg:#f0fdf4;--muted:#5a8060;
-  --acc:#16a34a;--ok:#22c55e;--err:#ef4444;--border:#0a2d0a}
+:root {
+  --bg: #010a01;
+  --bg2: #031403;
+  --bg3: #071c06;
+  --fg: #f0fdf4;
+  --muted: #5a8060;
+  --acc: #16a34a;
+  --acc2: #0d9488;
+  --ok: #22c55e;
+  --err: #ef4444;
+  --border: #0a2d0a;
+}
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-section{padding:72px 0}
-h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:12px;font-weight:700}
-.accent{color:var(--acc)}
-.sub{color:var(--muted);max-width:720px;margin-bottom:34px;font-size:1.04rem}
-.topbar{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1180px;margin:0 auto;padding:0 24px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--fg)}
-.brand-ic{width:34px;height:34px;border-radius:9px;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-nav a{color:var(--muted);text-decoration:none;font-size:.93rem;margin-left:24px;transition:color .2s}
-nav a:hover{color:var(--acc)}
-@media(max-width:860px){nav{display:none}}
-.langwrap{position:relative}
-.langbtn{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);padding:7px 13px;border-radius:9px;cursor:pointer;font-size:.93rem}
-.langmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg2);border:1px solid var(--border);border-radius:11px;min-width:180px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.55);display:none;z-index:200}
-.langmenu.open{display:block}
-.langmenu button{display:flex;align-items:center;gap:9px;width:100%;padding:10px 15px;background:none;border:none;color:var(--fg);cursor:pointer;font-size:.93rem;text-align:left}
-.langmenu button:hover{background:var(--bg3)}
-.langmenu button.sel{background:rgba(255,255,255,.08);color:var(--acc)}
-.hero{padding:100px 0 80px;background:radial-gradient(600px 300px at 20% 30%,rgba(255,255,255,.06),transparent)}
-.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.15;margin-bottom:16px}
-.grad{background:linear-gradient(90deg,var(--acc),#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.1rem;color:var(--muted);margin-bottom:26px;max-width:600px}
-.badge-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
-.pill{background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:4px 13px;font-size:.8rem;color:var(--muted)}
-.btnrow{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.96rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--acc);color:#000;box-shadow:0 8px 28px rgba(0,0,0,.3)}
-.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
-.btn-install{background:var(--ok);color:#04140b;display:none}
-.btn-install.show{display:inline-flex}
-.warn-box{background:rgba(239,68,68,.1);border:2px solid rgba(239,68,68,.5);border-radius:14px;padding:22px 26px;margin-bottom:36px}
-.warn-box h3{color:#fca5a5;margin-bottom:8px;font-size:1.05rem}
-.warn-box p{color:var(--muted);font-size:.93rem}
-.sec-card{display:flex;gap:20px;padding:22px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;margin-bottom:16px;transition:border-color .2s,transform .2s;align-items:flex-start}
-.sec-card:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:translateX(4px)}
-.sec-icon{font-size:2rem;flex-shrink:0;margin-top:2px}
-.sec-body h3{font-size:1.05rem;margin-bottom:8px}
-.sec-body p{color:var(--muted);font-size:.93rem;margin-bottom:10px}
-.sec-list{padding-left:20px;color:var(--muted);font-size:.88rem;line-height:1.9}
-.sec-list li{margin-bottom:2px}
-.install-box{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:36px;text-align:center}
-.dev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;text-align:left}
-.dev-card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px}
-.dev-card h4{margin-bottom:8px}
-.dev-card ol{padding-left:18px;color:var(--muted);font-size:.88rem}
-.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px}
-.share-item{display:flex;align-items:center;justify-content:center;height:50px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;transition:all .15s;text-decoration:none}
-.share-item:hover{border-color:var(--acc);transform:translateY(-3px)}
-.share-item svg{width:22px;height:22px;fill:var(--muted);transition:fill .15s}
-.share-item:hover svg{fill:var(--acc)}
-footer{border-top:1px solid var(--border);padding:48px 0 36px;background:var(--bg2)}
-.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:32px}
-@media(max-width:780px){.foot-grid{grid-template-columns:1fr}}
-.foot-col h4{font-size:.93rem;margin-bottom:12px}
-.foot-col a{display:block;color:var(--muted);text-decoration:none;font-size:.88rem;padding:3px 0;transition:color .15s}
-.foot-col a:hover{color:var(--acc)}
-.devline{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--border);font-size:.88rem;color:var(--muted)}
-.devline a{color:var(--muted);text-decoration:none}
-.devline a:hover{color:var(--acc)}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:7px;font-size:.78rem;border:1px solid var(--border)}
-.badge.gh{background:#000;color:#fff}.badge.li{background:#0077B5;color:#fff}.badge.x{background:#000;color:#fff}
-.lang-content{display:none}.lang-content.active{display:block}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
+code,pre{font-family:'Cascadia Code','Fira Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---- Topbar ---- */
+.sg-topbar{position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.sg-topbar-inner{display:flex;align-items:center;justify-content:space-between;
+  height:64px;max-width:1180px;margin:0 auto;padding:0 24px}
+.sg-brand{display:flex;align-items:center;gap:10px;font-weight:700;
+  font-size:1.1rem;color:var(--fg);text-decoration:none}
+.sg-brand:hover{text-decoration:none;color:var(--acc)}
+.sg-nav{display:flex;gap:24px}
+.sg-nav a{color:var(--muted);font-size:.93rem;transition:color .2s}
+.sg-nav a:hover{color:var(--acc);text-decoration:none}
+@media(max-width:860px){.sg-nav{display:none}}
+
+/* ---- Lang dropdown ---- */
+.sg-langwrap{position:relative}
+.sg-langbtn{display:flex;align-items:center;gap:7px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--fg);padding:7px 13px;
+  border-radius:9px;cursor:pointer;font-size:.93rem}
+.sg-langbtn:hover{border-color:var(--acc)}
+.sg-langmenu{position:absolute;right:0;top:calc(100% + 6px);background:var(--bg2);
+  border:1px solid var(--border);border-radius:11px;min-width:170px;
+  overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.55);display:none;z-index:200}
+.sg-langmenu.acik{display:block}
+.sg-langmenu button{display:flex;align-items:center;gap:9px;width:100%;
+  padding:10px 14px;background:none;border:none;color:var(--fg);
+  cursor:pointer;font-size:.93rem;text-align:left}
+.sg-langmenu button:hover{background:var(--bg3)}
+.sg-langmenu button.secili{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+
+/* ---- Main & Container ---- */
+.sg-main{flex:1;padding:0}
+.sg-container{max-width:1180px;margin:0 auto;padding:48px 24px}
+
+/* ---- Lang içerik ---- */
+.lang-icerik{display:none}
+.lang-icerik.aktif{display:block}
 [dir="rtl"]{text-align:right}
-@media(max-width:620px){section{padding:52px 0}.hero{padding:68px 0 56px}}
+
+/* ---- Tipografi ---- */
+.sg-baslik{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;
+  line-height:1.15;margin-bottom:18px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sg-alt-baslik{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:700;
+  margin:36px 0 14px;color:var(--fg)}
+.sg-bolum{font-size:1.1rem;font-weight:700;color:var(--acc);
+  margin:28px 0 10px;padding-left:14px;
+  border-left:4px solid var(--acc)}
+.sg-metin{color:var(--muted);max-width:760px;margin-bottom:14px;font-size:1rem}
+.sg-alinti{background:var(--bg2);border-left:4px solid var(--acc);
+  padding:14px 20px;border-radius:0 10px 10px 0;margin:16px 0;
+  color:var(--muted);font-style:italic}
+.sg-uyari{background:color-mix(in srgb,var(--err) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--err) 40%,transparent);
+  border-radius:10px;padding:14px 18px;margin:16px 0;color:var(--fg)}
+.sg-bilgi{background:color-mix(in srgb,var(--acc) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);
+  border-radius:10px;padding:14px 18px;margin:16px 0;color:var(--fg)}
+.sg-cizgi{border:none;border-top:1px solid var(--border);margin:32px 0}
+.sg-bosluk{height:24px}
+
+/* ---- Kod ---- */
+.sg-kod{background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:18px 20px;overflow-x:auto;margin:16px 0;font-size:.88rem;
+  line-height:1.75;color:var(--ok)}
+.sg-kod-satir{background:var(--bg2);border:1px solid var(--border);
+  border-radius:5px;padding:2px 8px;font-size:.88em}
+
+/* ---- Liste ---- */
+.sg-liste{padding-left:22px;margin:12px 0;color:var(--muted)}
+.sg-liste li{margin-bottom:6px;line-height:1.65}
+
+/* ---- Tablo ---- */
+.sg-tablo-wrap{overflow-x:auto;margin:16px 0}
+.sg-tablo{width:100%;border-collapse:collapse;font-size:.9rem}
+.sg-tablo th{background:var(--bg3);padding:10px 14px;text-align:left;
+  border-bottom:2px solid var(--border);color:var(--muted);font-size:.8rem;text-transform:uppercase}
+.sg-tablo td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.sg-tablo tr:last-child td{border-bottom:none}
+.sg-tablo tr:hover td{background:var(--bg3)}
+
+/* ---- Kart ---- */
+.sg-kart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.sg-kart{background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:24px;transition:border-color .2s,transform .2s}
+.sg-kart:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-3px)}
+.sg-kart-ic{font-size:2rem;margin-bottom:12px}
+.sg-kart h3{font-size:1.05rem;margin-bottom:8px}
+.sg-kart p{color:var(--muted);font-size:.93rem}
+
+/* ---- Özellik ---- */
+.sg-ozellik-grid{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+.sg-ozellik{display:flex;gap:16px;padding:18px;background:var(--bg2);
+  border:1px solid var(--border);border-radius:12px;align-items:flex-start}
+.sg-ozellik-ic{font-size:1.5rem;flex-shrink:0}
+.sg-ozellik p{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+/* ---- Stat ---- */
+.sg-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.sg-stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  padding:20px;text-align:center}
+.sg-stat-num{font-size:2rem;font-weight:800;color:var(--acc);font-family:monospace}
+.sg-stat-lbl{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* ---- Kutu & Badge ---- */
+.sg-kutu{border-radius:8px;margin:12px 0;display:inline-block}
+.sg-badge{display:inline-flex;align-items:center;padding:4px 12px;
+  border-radius:99px;font-size:.8rem;font-weight:600;color:#000;margin:3px}
+
+/* ---- Button ---- */
+.sg-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;
+  border-radius:11px;font-weight:600;font-size:.96rem;text-decoration:none;
+  cursor:pointer;border:none;transition:transform .15s,opacity .15s;margin:4px}
+.sg-btn:hover{transform:translateY(-2px);text-decoration:none;opacity:.92}
+.sg-btn-primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
+.sg-btn-secondary{background:var(--bg3);color:var(--fg);border:1px solid var(--border)}
+.sg-btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border)}
+.sg-btn-install{background:var(--ok);color:#04140b}
+.sg-link{color:var(--acc)}
+
+/* ---- PWA ---- */
+.sg-pwa-box{background:color-mix(in srgb,var(--ok) 8%,transparent);
+  border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);
+  border-radius:16px;padding:32px;text-align:center;margin:24px 0}
+.sg-pwa-box h3{font-size:1.3rem;margin-bottom:8px}
+.sg-pwa-box p{color:var(--muted);margin-bottom:16px}
+.sg-dev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;margin-top:20px;text-align:left}
+.sg-dev-card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:16px}
+.sg-dev-card h4{margin-bottom:8px}
+.sg-dev-card ol{padding-left:18px;color:var(--muted);font-size:.88rem}
+
+/* ---- Share ---- */
+.sg-share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:7px;margin:16px 0}
+.sg-share-item{display:flex;align-items:center;justify-content:center;
+  height:50px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:11px;transition:all .15s}
+.sg-share-item:hover{border-color:var(--acc);transform:translateY(-3px)}
+.sg-share-item svg{width:22px;height:22px;fill:var(--muted)}
+.sg-share-item:hover svg{fill:var(--acc)}
+
+/* ---- Section ---- */
+.sg-section{padding:48px 0;border-bottom:1px solid var(--border)}
+.sg-section:last-child{border-bottom:none}
+
+/* ---- Footer ---- */
+.sg-footer{border-top:1px solid var(--border);padding:36px 0 28px;background:var(--bg2)}
+.sg-footer-row{display:flex;align-items:center;justify-content:center;
+  gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.sg-footer-row a{color:var(--muted)}
+.sg-footer-row a:hover{color:var(--acc)}
+.sg-footer-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:10px}
+
+/* ---- Responsive ---- */
+@media(max-width:620px){
+  .sg-container{padding:36px 16px}
+  .sg-baslik{font-size:clamp(1.6rem,8vw,2.4rem)}
+}
+
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/"><span class="brand-ic">🌿</span> Survival Guide</a>
-    <nav>
-      <a href="#icerik">İçerik</a>
-      <a href="#install">Yükle</a>
-      <a href="#paylas">Paylaş</a>
+<header class="sg-topbar">
+  <div class="sg-topbar-inner">
+    <a class="sg-brand" href=".">🌿 Survival Guide</a>
+    <nav class="sg-nav">
+    <a href="#su">Su</a>
+    <a href="#ates">Ateş</a>
+    <a href="#barinak">Barınak</a>
+    <a href="#nav">Navigasyon</a>
     </nav>
-    <div class="langwrap">
-      <button class="langbtn" id="langbtn"><span id="curflag">🇹🇷</span> <span id="cur">Türkçe</span> ▾</button>
-      <div class="langmenu" id="langmenu">
-        <button data-lang-set="tr">🇹🇷 Türkçe</button>
-        <button data-lang-set="en">🇬🇧 English</button>
-        <button data-lang-set="de">🇩🇪 Deutsch</button>
-        <button data-lang-set="fr">🇫🇷 Français</button>
-        <button data-lang-set="ar">🇸🇦 العربية</button>
-        <button data-lang-set="ja">🇯🇵 日本語</button>
+    <div class="sg-langwrap">
+      <button class="sg-langbtn" id="langbtn">
+        <span id="curflag">🌐</span> <span id="cur">Dil</span> ▾
+      </button>
+      <div class="sg-langmenu" id="langmenu">
+        <button data-lang-set="tr">🇹🇷 TR</button>
+        <button data-lang-set="en">🇬🇧 EN</button>
+        <button data-lang-set="de">🇩🇪 DE</button>
+        <button data-lang-set="fr">🇫🇷 FR</button>
       </div>
     </div>
   </div>
 </header>
-<section class="hero">
-  <div class="container">
-    <div class="warn-box">
-      <h3>⚠️ Bu bilgilendirme amaçlıdır</h3>
-      <p>Aktif tehlike durumunda 112'yi arayın. Bu rehber profesyonel eğitimin yerini tutamaz — saha pratiği şarttır. Acil yardım önce gelir.</p>
-    </div>
-    <div class="lang-content active" data-lang-id="tr">
-      <h1>Survival Guide — <span class="grad">Doğada Hayatta Kalma</span></h1>
-      <p class="lead">Kaybolmak, mahsur kalmak, doğal afet sonrası hayatta kalmak — temel becerileri öğrenmek ve tatbik etmek hayatınızı kurtarabilir. İnternetsiz çalışır.</p>
-    </div>
-    <div class="lang-content" data-lang-id="en">
-      <h1>Survival Guide — <span class="grad">Wilderness Survival</span></h1>
-      <p class="lead">Getting lost, becoming stranded, surviving after a natural disaster — learning and practising basic skills can save your life. Works offline.</p>
-    </div>
-    <div class="lang-content" data-lang-id="de">
-      <h1>Überlebensführer — <span class="grad">Überleben in der Wildnis</span></h1>
-      <p class="lead">Sich verirren, gestrandet sein, nach einer Naturkatastrophe überleben — grundlegende Fähigkeiten zu lernen kann Ihr Leben retten.</p>
-    </div>
-    <div class="lang-content" data-lang-id="fr">
-      <h1>Guide de Survie — <span class="grad">Survie en Nature</span></h1>
-      <p class="lead">Se perdre, être bloqué, survivre après une catastrophe naturelle — apprendre les compétences de base peut sauver votre vie.</p>
-    </div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl">
-      <h1>دليل البقاء — <span class="grad">البقاء في الطبيعة</span></h1>
-      <p class="lead">الضياع، الانحصار، البقاء بعد كارثة طبيعية — تعلّم المهارات الأساسية قد ينقذ حياتك.</p>
-    </div>
-    <div class="lang-content" data-lang-id="ja">
-      <h1>サバイバルガイド — <span class="grad">野生での生存</span></h1>
-      <p class="lead">迷子になること、立ち往生すること、自然災害後の生存 — 基本的なスキルを学ぶことが命を救います。</p>
-    </div>
-    <div class="badge-row"><span class="pill">🌲 Vahşi Doğa</span><span class="pill">📴 İnternetsiz</span><span class="pill">🆓 Ücretsiz</span><span class="pill">📱 PWA</span></div>
-    <div class="btnrow">
-      <a class="btn btn-primary" href="#icerik">🌿 Rehbere Başla</a>
-      <a class="btn btn-ghost" href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">⌨ GitHub</a>
-      <button class="btn btn-install" id="installBtn">📱 Cihazına Yükle</button>
-    </div>
-  </div>
-</section>
-
-<section id="icerik">
-  <div class="container">
-    <h2>🌿 <span class="accent">Temel Hayatta Kalma Becerileri</span></h2>
-    <div class="lang-content active" data-lang-id="tr">
-      <p class="sub">Üçlü öncelik kuralı: Hava (3 dakika) → Su (3 gün) → Yiyecek (3 hafta). Önce hava yolunu açık tutun, sonra su bulun.</p>
-      
-        <div class="sec-card">
-          <div class="sec-icon">💧</div>
-          <div class="sec-body">
-            <h3>Su Bulma & Arıtma</h3>
-            <p>Susuzluk en hızlı öldürür. Saf su bulmak hayati öneme sahiptir.</p>
-            <ul class="sec-list"><li>Akan su tercih edin (durgun su bakteri üretir)</li><li>Su arayışında vadilere ve çukurlara inin</li><li>Bitki örtüsü yoğun yerler çoğunlukla su kaynağına yakındır</li><li>Kaynatın: 1 dakika tam kaynatma tüm patojenleri öldürür</li><li>SODIS: şeffaf plastik şişeyi 6 saat güneşe bırakın (berrak su için)</li><li>Çiğden su: sabah yapraklardan toplayın</li><li>Karı eritin ama asla yemeyin — hipotermi riski</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🔥</div>
-          <div class="sec-body">
-            <h3>Ateş Yakma</h3>
-            <p>Ateş: ısınmak, su arıtmak, sinyal vermek, moral. En önemli beceridir.</p>
-            <ul class="sec-list"><li>Kuru ceviz büyüklüğünde odun kırıntıları (kindling) toplayın</li><li>Kuş yuvası şeklinde tutam (tinder): kuru ot, kabuk, kâğıt</li><li>Rüzgardan korunaklı yer seçin — C şeklinde taşlarla çevirin</li><li>Çakmaklık taşı: çakmak taşı + çelik = kıvılcım</li><li>Sürtünme yöntemi: diz üstü tahtası + ok tahtası + sicim yayı</li><li>Ateşi söndürmeden ayrılmayın — küllere su dökün</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🏕</div>
-          <div class="sec-body">
-            <h3>Barınak Kurma</h3>
-            <p>Hipotermi gecede bile oluşabilir. İyi bir barınak hayat kurtarır.</p>
-            <ul class="sec-list"><li>Hakim rüzgara arkayı dönük kurun</li><li>Aşağıya çökmüş kuru ağaçları destek olarak kullanın</li><li>Çift duvarlı barınak daha fazla ısı tutar</li><li>Zemin yalıtımı (yaprak, çam dalı) vücut ısısını korur</li><li>Giriş küçük olsun — ısı kaybını azaltır</li><li>Su birikmesini önlemek için zemini 10 cm yükseğe yapın</li><li>Su kaynağına yakın ama çok alçakta değil — sel riski</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🧭</div>
-          <div class="sec-body">
-            <h3>Yön Bulma & Navigasyon</h3>
-            <p>Pusula olmadan da yön bulunabilir — doğa size işaretler verir.</p>
-            <ul class="sec-list"><li>Güneş: sabah doğudan, öğlen güneyde (kuzey yarımküre), akşam batıda</li><li>Kutup Yıldızı (Polaris): Büyükayı'nın son iki yıldızından 5× uzak</li><li>Ağaç gövdelerinde yosun genellikle kuzeye bakar (güneşsiz taraf)</li><li>Kar erimesi: güneye bakan yamaçlar daha hızlı erir</li><li>Nehiri takip edin — genellikle insanlara götürür</li><li>Yüksek noktaya çıkın — yerleşim görünebilir</li><li>SOS: kayalık veya açık alanda 3 taş/ağaç üçgeni</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🌿</div>
-          <div class="sec-body">
-            <h3>Yiyecek Bulma</h3>
-            <p>3 hafta yiyeceksiz yaşayabilirsiniz. Önce su, sonra yiyecek.</p>
-            <ul class="sec-list"><li>Tükettiğiniz 10 kat enerji harcar — yiyecek aramak yorar</li><li>Meşe palamutları: kaynatın, suyu değiştirin × 3 — acılık gider</li><li>Karahindiba: yaprakları, kökleri yenebilir, bol bulunur</li><li>Böğürtlen, kuşburnu: güvenli meyve işaretçileri</li><li>Böcekler: en yüksek protein/ağırlık oranı (kızartın)</li><li>Tanımadığınız bitkiyi yemeyin — %10'u ölümcül olabilir</li><li>Evrensel yenilebilirlik testi: 15 dakika bekle, küçük tat al</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🚨</div>
-          <div class="sec-body">
-            <h3>Sinyal & Kurtarılma</h3>
-            <p>Kurtarılmak için görünür olmak şarttır. Üç işaret evrensel yardım sinyalidir.</p>
-            <ul class="sec-list"><li>3 düdük = yardım sinyali (uluslararası kural)</li><li>3 ateş üçgen düzeninde (uçaktan görünür)</li><li>Ayna / parlak metal: güneş ışığını helikoptere yansıtın</li><li>Açık alanda SOS yaz: taşlarla 3+ metre büyük</li><li>Duman sinyali: gündüz beyaz duman (ıslak ot) dikkat çeker</li><li>Gece: parlak ateş veya fener sinyali</li><li>Bulunduğunuz yerde kalın — arama kurtarma orayı tarar</li></ul>
-          </div>
-        </div>
-    </div>
-    <div class="lang-content" data-lang-id="en">
-      <p class="sub">The rule of threes: Air (3 minutes) → Water (3 days) → Food (3 weeks). First keep your airway open, then find water.</p>
-      
-        <div class="sec-card">
-          <div class="sec-icon">💧</div>
-          <div class="sec-body">
-            <h3>Finding & Purifying Water</h3>
-            <p>Dehydration kills fastest. Finding safe water is vital.</p>
-            <ul class="sec-list"><li>Prefer running water (still water breeds bacteria)</li><li>Descend to valleys and low points to find water</li><li>Dense vegetation often indicates a water source</li><li>Boil: 1 minute full boil kills all pathogens</li><li>SODIS: leave clear plastic bottle in sun for 6 hours</li><li>Morning dew: collect from leaves</li><li>Melt snow but never eat it — hypothermia risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🔥</div>
-          <div class="sec-body">
-            <h3>Starting a Fire</h3>
-            <p>Fire: warmth, water purification, signaling, morale. The most important skill.</p>
-            <ul class="sec-list"><li>Gather walnut-sized dry wood shavings (kindling)</li><li>Bird-nest tinder bundle: dry grass, bark, paper</li><li>Choose a wind-sheltered spot — surround with stones in a C shape</li><li>Flint and steel: flint rock + steel = spark</li><li>Friction method: bow drill with spindle board and bow</li><li>Never leave a fire unattended — pour water on embers</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🏕</div>
-          <div class="sec-body">
-            <h3>Building Shelter</h3>
-            <p>Hypothermia can occur even at night. Good shelter saves lives.</p>
-            <ul class="sec-list"><li>Build with your back to the prevailing wind</li><li>Use fallen dry logs as supports</li><li>Double-walled shelter retains more heat</li><li>Ground insulation (leaves, pine branches) preserves body heat</li><li>Keep the entrance small — reduces heat loss</li><li>Raise the floor 10 cm to prevent water pooling</li><li>Near water but not too low — flood risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🧭</div>
-          <div class="sec-body">
-            <h3>Navigation</h3>
-            <p>You can find direction without a compass — nature gives you signs.</p>
-            <ul class="sec-list"><li>Sun: east in morning, south at noon (N. hemisphere), west in evening</li><li>North Star (Polaris): 5× distance from last two stars of Big Dipper</li><li>Moss on tree trunks generally faces north (sunless side)</li><li>Snow melt: south-facing slopes melt faster</li><li>Follow a river — usually leads to people</li><li>Climb high — settlements may be visible</li><li>SOS: triangle of 3 rocks/logs in open area</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🌿</div>
-          <div class="sec-body">
-            <h3>Finding Food</h3>
-            <p>You can survive 3 weeks without food. Water first, then food.</p>
-            <ul class="sec-list"><li>Finding food burns 10x more energy than it provides — be conservative</li><li>Acorns: boil, change water × 3 — removes bitterness</li><li>Dandelion: leaves and roots are edible, abundant</li><li>Blackberry, rosehip: safe fruit indicators</li><li>Insects: highest protein-to-weight ratio (cook them)</li><li>Do not eat unknown plants — 10% can be deadly</li><li>Universal edibility test: wait 15 minutes, take a small taste</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🚨</div>
-          <div class="sec-body">
-            <h3>Signaling & Rescue</h3>
-            <p>To be rescued you must be visible. Three signals = universal distress.</p>
-            <ul class="sec-list"><li>3 whistle blasts = distress signal (international rule)</li><li>3 fires in a triangle (visible from aircraft)</li><li>Mirror or shiny metal: reflect sunlight toward helicopter</li><li>Write SOS in open area: 3+ meters tall with rocks</li><li>Smoke signal: white smoke (wet grass) catches attention by day</li><li>Night: bright fire or flashlight signal</li><li>Stay where you are — search and rescue will scan that area</li></ul>
-          </div>
-        </div>
-    </div>
-    <div class="lang-content" data-lang-id="de">
-      <p class="sub">Die Drei-Regeln: Luft (3 Minuten) → Wasser (3 Tage) → Nahrung (3 Wochen).</p>
-      
-        <div class="sec-card">
-          <div class="sec-icon">💧</div>
-          <div class="sec-body">
-            <h3>Wasser finden & aufbereiten</h3>
-            <p>Austrocknung tötet am schnellsten. Sicheres Wasser zu finden ist lebenswichtig.</p>
-            <ul class="sec-list"><li>Fließendes Wasser bevorzugen</li><li>In Täler und Senken absteigen</li><li>Kochen: 1 Minute Vollkochen tötet alle Krankheitserreger</li><li>SODIS: klare Plastikflasche 6 Stunden in die Sonne</li><li>Morgentau von Blättern sammeln</li><li>Schnee schmelzen, aber nie essen</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🔥</div>
-          <div class="sec-body">
-            <h3>Feuer machen</h3>
-            <p>Feuer: Wärme, Wasserreinigung, Signalisierung, Moral.</p>
-            <ul class="sec-list"><li>Trockene Holzspäne sammeln</li><li>Windgeschützten Platz wählen</li><li>Feuerstein und Stahl</li><li>Reibungsmethode: Bogenbohren</li><li>Feuer nie unbeaufsichtigt lassen</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🏕</div>
-          <div class="sec-body">
-            <h3>Unterkunft bauen</h3>
-            <p>Unterkühlung kann auch nachts auftreten.</p>
-            <ul class="sec-list"><li>Mit dem Rücken zum vorherrschenden Wind bauen</li><li>Gefallene Baumstämme als Stützen nutzen</li><li>Bodenisolierung (Blätter, Tannenzweige)</li><li>Eingang klein halten</li><li>Boden 10 cm erhöhen</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🧭</div>
-          <div class="sec-body">
-            <h3>Navigation</h3>
-            <p>Ohne Kompass orientieren.</p>
-            <ul class="sec-list"><li>Sonne: morgens Osten, mittags Süden, abends Westen</li><li>Nordstern: 5× Abstand der letzten zwei Sterne des Großen Wagens</li><li>Moos auf Baumstämmen zeigt meist nach Norden</li><li>Fluss folgen — führt meist zu Menschen</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🌿</div>
-          <div class="sec-body">
-            <h3>Nahrung finden</h3>
-            <p>Sie können 3 Wochen ohne Nahrung überleben.</p>
-            <ul class="sec-list"><li>Eicheln: kochen, Wasser wechseln × 3</li><li>Löwenzahn: Blätter und Wurzeln essbar</li><li>Brombeere, Hagebutte: sichere Fruchtindikatoren</li><li>Insekten: höchstes Protein/Gewicht-Verhältnis</li><li>Unbekannte Pflanzen nicht essen</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🚨</div>
-          <div class="sec-body">
-            <h3>Signalisierung & Rettung</h3>
-            <p>Um gerettet zu werden müssen Sie sichtbar sein.</p>
-            <ul class="sec-list"><li>3 Pfeifstöße = Notsignal</li><li>3 Feuer im Dreieck</li><li>Spiegel oder glänzendes Metall</li><li>SOS schreiben: 3+ Meter groß mit Steinen</li><li>An Ort und Stelle bleiben</li></ul>
-          </div>
-        </div>
-    </div>
-    <div class="lang-content" data-lang-id="fr">
-      <p class="sub">La règle des trois: Air (3 minutes) → Eau (3 jours) → Nourriture (3 semaines).</p>
-      
-        <div class="sec-card">
-          <div class="sec-icon">💧</div>
-          <div class="sec-body">
-            <h3>Finding & Purifying Water</h3>
-            <p>Dehydration kills fastest. Finding safe water is vital.</p>
-            <ul class="sec-list"><li>Prefer running water (still water breeds bacteria)</li><li>Descend to valleys and low points to find water</li><li>Dense vegetation often indicates a water source</li><li>Boil: 1 minute full boil kills all pathogens</li><li>SODIS: leave clear plastic bottle in sun for 6 hours</li><li>Morning dew: collect from leaves</li><li>Melt snow but never eat it — hypothermia risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🔥</div>
-          <div class="sec-body">
-            <h3>Starting a Fire</h3>
-            <p>Fire: warmth, water purification, signaling, morale. The most important skill.</p>
-            <ul class="sec-list"><li>Gather walnut-sized dry wood shavings (kindling)</li><li>Bird-nest tinder bundle: dry grass, bark, paper</li><li>Choose a wind-sheltered spot — surround with stones in a C shape</li><li>Flint and steel: flint rock + steel = spark</li><li>Friction method: bow drill with spindle board and bow</li><li>Never leave a fire unattended — pour water on embers</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🏕</div>
-          <div class="sec-body">
-            <h3>Building Shelter</h3>
-            <p>Hypothermia can occur even at night. Good shelter saves lives.</p>
-            <ul class="sec-list"><li>Build with your back to the prevailing wind</li><li>Use fallen dry logs as supports</li><li>Double-walled shelter retains more heat</li><li>Ground insulation (leaves, pine branches) preserves body heat</li><li>Keep the entrance small — reduces heat loss</li><li>Raise the floor 10 cm to prevent water pooling</li><li>Near water but not too low — flood risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🧭</div>
-          <div class="sec-body">
-            <h3>Navigation</h3>
-            <p>You can find direction without a compass — nature gives you signs.</p>
-            <ul class="sec-list"><li>Sun: east in morning, south at noon (N. hemisphere), west in evening</li><li>North Star (Polaris): 5× distance from last two stars of Big Dipper</li><li>Moss on tree trunks generally faces north (sunless side)</li><li>Snow melt: south-facing slopes melt faster</li><li>Follow a river — usually leads to people</li><li>Climb high — settlements may be visible</li><li>SOS: triangle of 3 rocks/logs in open area</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🌿</div>
-          <div class="sec-body">
-            <h3>Finding Food</h3>
-            <p>You can survive 3 weeks without food. Water first, then food.</p>
-            <ul class="sec-list"><li>Finding food burns 10x more energy than it provides — be conservative</li><li>Acorns: boil, change water × 3 — removes bitterness</li><li>Dandelion: leaves and roots are edible, abundant</li><li>Blackberry, rosehip: safe fruit indicators</li><li>Insects: highest protein-to-weight ratio (cook them)</li><li>Do not eat unknown plants — 10% can be deadly</li><li>Universal edibility test: wait 15 minutes, take a small taste</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🚨</div>
-          <div class="sec-body">
-            <h3>Signaling & Rescue</h3>
-            <p>To be rescued you must be visible. Three signals = universal distress.</p>
-            <ul class="sec-list"><li>3 whistle blasts = distress signal (international rule)</li><li>3 fires in a triangle (visible from aircraft)</li><li>Mirror or shiny metal: reflect sunlight toward helicopter</li><li>Write SOS in open area: 3+ meters tall with rocks</li><li>Smoke signal: white smoke (wet grass) catches attention by day</li><li>Night: bright fire or flashlight signal</li><li>Stay where you are — search and rescue will scan that area</li></ul>
-          </div>
-        </div>
-    </div>
-    <div class="lang-content" data-lang-id="ar" dir="rtl">
-      <p class="sub">قاعدة الثلاثة: هواء (3 دقائق) → ماء (3 أيام) → طعام (3 أسابيع).</p>
-      
-        <div class="sec-card">
-          <div class="sec-icon">💧</div>
-          <div class="sec-body">
-            <h3>Finding & Purifying Water</h3>
-            <p>Dehydration kills fastest. Finding safe water is vital.</p>
-            <ul class="sec-list"><li>Prefer running water (still water breeds bacteria)</li><li>Descend to valleys and low points to find water</li><li>Dense vegetation often indicates a water source</li><li>Boil: 1 minute full boil kills all pathogens</li><li>SODIS: leave clear plastic bottle in sun for 6 hours</li><li>Morning dew: collect from leaves</li><li>Melt snow but never eat it — hypothermia risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🔥</div>
-          <div class="sec-body">
-            <h3>Starting a Fire</h3>
-            <p>Fire: warmth, water purification, signaling, morale. The most important skill.</p>
-            <ul class="sec-list"><li>Gather walnut-sized dry wood shavings (kindling)</li><li>Bird-nest tinder bundle: dry grass, bark, paper</li><li>Choose a wind-sheltered spot — surround with stones in a C shape</li><li>Flint and steel: flint rock + steel = spark</li><li>Friction method: bow drill with spindle board and bow</li><li>Never leave a fire unattended — pour water on embers</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🏕</div>
-          <div class="sec-body">
-            <h3>Building Shelter</h3>
-            <p>Hypothermia can occur even at night. Good shelter saves lives.</p>
-            <ul class="sec-list"><li>Build with your back to the prevailing wind</li><li>Use fallen dry logs as supports</li><li>Double-walled shelter retains more heat</li><li>Ground insulation (leaves, pine branches) preserves body heat</li><li>Keep the entrance small — reduces heat loss</li><li>Raise the floor 10 cm to prevent water pooling</li><li>Near water but not too low — flood risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🧭</div>
-          <div class="sec-body">
-            <h3>Navigation</h3>
-            <p>You can find direction without a compass — nature gives you signs.</p>
-            <ul class="sec-list"><li>Sun: east in morning, south at noon (N. hemisphere), west in evening</li><li>North Star (Polaris): 5× distance from last two stars of Big Dipper</li><li>Moss on tree trunks generally faces north (sunless side)</li><li>Snow melt: south-facing slopes melt faster</li><li>Follow a river — usually leads to people</li><li>Climb high — settlements may be visible</li><li>SOS: triangle of 3 rocks/logs in open area</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🌿</div>
-          <div class="sec-body">
-            <h3>Finding Food</h3>
-            <p>You can survive 3 weeks without food. Water first, then food.</p>
-            <ul class="sec-list"><li>Finding food burns 10x more energy than it provides — be conservative</li><li>Acorns: boil, change water × 3 — removes bitterness</li><li>Dandelion: leaves and roots are edible, abundant</li><li>Blackberry, rosehip: safe fruit indicators</li><li>Insects: highest protein-to-weight ratio (cook them)</li><li>Do not eat unknown plants — 10% can be deadly</li><li>Universal edibility test: wait 15 minutes, take a small taste</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🚨</div>
-          <div class="sec-body">
-            <h3>Signaling & Rescue</h3>
-            <p>To be rescued you must be visible. Three signals = universal distress.</p>
-            <ul class="sec-list"><li>3 whistle blasts = distress signal (international rule)</li><li>3 fires in a triangle (visible from aircraft)</li><li>Mirror or shiny metal: reflect sunlight toward helicopter</li><li>Write SOS in open area: 3+ meters tall with rocks</li><li>Smoke signal: white smoke (wet grass) catches attention by day</li><li>Night: bright fire or flashlight signal</li><li>Stay where you are — search and rescue will scan that area</li></ul>
-          </div>
-        </div>
-    </div>
-    <div class="lang-content" data-lang-id="ja">
-      <p class="sub">三の法則: 空気(3分) → 水(3日) → 食料(3週間)。</p>
-      
-        <div class="sec-card">
-          <div class="sec-icon">💧</div>
-          <div class="sec-body">
-            <h3>Finding & Purifying Water</h3>
-            <p>Dehydration kills fastest. Finding safe water is vital.</p>
-            <ul class="sec-list"><li>Prefer running water (still water breeds bacteria)</li><li>Descend to valleys and low points to find water</li><li>Dense vegetation often indicates a water source</li><li>Boil: 1 minute full boil kills all pathogens</li><li>SODIS: leave clear plastic bottle in sun for 6 hours</li><li>Morning dew: collect from leaves</li><li>Melt snow but never eat it — hypothermia risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🔥</div>
-          <div class="sec-body">
-            <h3>Starting a Fire</h3>
-            <p>Fire: warmth, water purification, signaling, morale. The most important skill.</p>
-            <ul class="sec-list"><li>Gather walnut-sized dry wood shavings (kindling)</li><li>Bird-nest tinder bundle: dry grass, bark, paper</li><li>Choose a wind-sheltered spot — surround with stones in a C shape</li><li>Flint and steel: flint rock + steel = spark</li><li>Friction method: bow drill with spindle board and bow</li><li>Never leave a fire unattended — pour water on embers</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🏕</div>
-          <div class="sec-body">
-            <h3>Building Shelter</h3>
-            <p>Hypothermia can occur even at night. Good shelter saves lives.</p>
-            <ul class="sec-list"><li>Build with your back to the prevailing wind</li><li>Use fallen dry logs as supports</li><li>Double-walled shelter retains more heat</li><li>Ground insulation (leaves, pine branches) preserves body heat</li><li>Keep the entrance small — reduces heat loss</li><li>Raise the floor 10 cm to prevent water pooling</li><li>Near water but not too low — flood risk</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🧭</div>
-          <div class="sec-body">
-            <h3>Navigation</h3>
-            <p>You can find direction without a compass — nature gives you signs.</p>
-            <ul class="sec-list"><li>Sun: east in morning, south at noon (N. hemisphere), west in evening</li><li>North Star (Polaris): 5× distance from last two stars of Big Dipper</li><li>Moss on tree trunks generally faces north (sunless side)</li><li>Snow melt: south-facing slopes melt faster</li><li>Follow a river — usually leads to people</li><li>Climb high — settlements may be visible</li><li>SOS: triangle of 3 rocks/logs in open area</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🌿</div>
-          <div class="sec-body">
-            <h3>Finding Food</h3>
-            <p>You can survive 3 weeks without food. Water first, then food.</p>
-            <ul class="sec-list"><li>Finding food burns 10x more energy than it provides — be conservative</li><li>Acorns: boil, change water × 3 — removes bitterness</li><li>Dandelion: leaves and roots are edible, abundant</li><li>Blackberry, rosehip: safe fruit indicators</li><li>Insects: highest protein-to-weight ratio (cook them)</li><li>Do not eat unknown plants — 10% can be deadly</li><li>Universal edibility test: wait 15 minutes, take a small taste</li></ul>
-          </div>
-        </div>
-        <div class="sec-card">
-          <div class="sec-icon">🚨</div>
-          <div class="sec-body">
-            <h3>Signaling & Rescue</h3>
-            <p>To be rescued you must be visible. Three signals = universal distress.</p>
-            <ul class="sec-list"><li>3 whistle blasts = distress signal (international rule)</li><li>3 fires in a triangle (visible from aircraft)</li><li>Mirror or shiny metal: reflect sunlight toward helicopter</li><li>Write SOS in open area: 3+ meters tall with rocks</li><li>Smoke signal: white smoke (wet grass) catches attention by day</li><li>Night: bright fire or flashlight signal</li><li>Stay where you are — search and rescue will scan that area</li></ul>
-          </div>
-        </div>
-    </div>
-  </div>
-</section>
-
-<section id="install" style="background:var(--bg2)">
-  <div class="container">
-    <div class="install-box">
-      <h3 style="font-size:1.4rem;margin-bottom:10px">📱 Cihazına Yükle</h3>
-      <p style="color:var(--muted);max-width:580px;margin:0 auto 20px">İnternetsiz çalışır · Reklam yok · Veri toplanmaz</p>
-      <button class="btn btn-primary" id="installBtn2" style="display:none">📱 Ana Sayfana Ekle</button>
-      <div class="dev-grid">
-        <div class="dev-card"><h4>🤖 Android</h4><ol><li>Chrome ile açın</li><li>⋮ → Ana ekrana ekle</li><li>Ekle'ye basın</li></ol></div>
-        <div class="dev-card"><h4>🍎 iPhone/iPad</h4><ol><li>Safari ile açın</li><li>Paylaş ↑ → Ana Ekrana</li><li>Ekle'ye basın</li></ol></div>
-        <div class="dev-card"><h4>💻 Windows/Mac</h4><ol><li>Chrome/Edge ile açın</li><li>⊕ simgesine tıklayın</li><li>Yükle'ye basın</li></ol></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="paylas">
-  <div class="container">
-    <h2><span class="accent">Paylaş</span> / Share</h2>
-    <p class="sub">Bu rehberi paylaşın — bir hayat kurtarabilir.</p>
-    <div class="share-grid"><a href="https://wa.me/?text=Survival%20Guide%20https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm4.5 13.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.5.8-.7.9-.1.2-.3.2-.5.1-1.5-.7-2.7-1.9-3.3-3.3-.1-.2 0-.4.1-.5.2-.2.4-.5.6-.8.1-.2.1-.3 0-.5-.1-.1-.7-1.3-.8-1.6-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.7-1 2.8.3 1.7 1.5 3.3 2.8 4.4 1.4 1.2 3 1.9 4.7 1.8 1.1 0 2.1-.6 2.6-1.5.2-.4.2-.9.1-1.3 0-.1-.1-.2-.3-.3z"/></svg></a>
-<a href="https://t.me/share/url?url=https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="tg"><svg viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.1-.9-2-1.9-1.6L2.7 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.9 1.4 2.6.5l2.4-2.8 4.5 3.3c1 .7 2.4.2 2.7-1L21.9 4.6z"/></svg></a>
-<a href="https://twitter.com/intent/tweet?text=Survival%20Guide&url=https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="x"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.1 8.1L23 22h-6.8l-5.3-6.9L4.7 22H1.6l7.6-8.7L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20z"/></svg></a>
-<a href="mailto:?subject=Survival Guide&body=https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="em"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="li"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a>
-<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="fb"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
-<a href="https://www.reddit.com/submit?url=https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="rd"><svg viewBox="0 0 24 24"><path d="M22 11.8c0-1.2-1.3-2.2-3.1-2.4-.6-1.9-3.3-3.3-6.9-3.3-3.9 0-6.8 1.6-7.1 3.7C3 10.2 2 11.2 2 12.5c0 1 .7 1.9 1.9 2.5z"/></svg></a>
-<a href="https://mastodon.social/share?text=Survival%20Guide%20https%3A%2F%2Fmustafa-soylu-full-stack-developer.github.io%2Fsurvival-guide%2F" class="share-item" target="_blank" rel="noopener" title="ms"><svg viewBox="0 0 24 24"><path d="M20.9 5.5c-.6.3-1.2.5-1.9.5a3.3 3.3 0 0 0 1.4-1.8c-.6.4-1.3.7-2 .8a3.3 3.3 0 0 0-5.6 3A9.3 9.3 0 0 1 3.9 4.6a3.3 3.3 0 0 0 1 4.4 3.3 3.3 0 0 0 2.6 3.2 3.3 3.3 0 0 0 3 2.3A9.3 9.3 0 0 1 2 15.6a13.1 13.1 0 0 0 7.1 2.1c8.5 0 13.2-7.1 12.9-13.4z"/></svg></a>
+<main class="sg-main">
+<div class="sg-container">
+<section class="sg-section" id="hero">
+<h1 class="sg-baslik">Doğada Hayatta Kalma Rehberi</h1>
+<!-- SYL: LANG_BASLA tr -->
+<p class="sg-metin">Su, ateş, barınak, navigasyon, yiyecek ve sinyal. Temel hayatta kalma becerileri. İnternetsiz çalışır, acil durumda elinizin altında olsun.</p>
+<!-- SYL: LANG_BITIS  -->
+<!-- SYL: LANG_BASLA en -->
+<p class="sg-metin">Water, fire, shelter, navigation, food and signalling. Basic wilderness survival skills. Works offline, keep it at hand in emergencies.</p>
+<!-- SYL: LANG_BITIS  -->
+<div class="sg-bilgi">ℹ Üçlü öncelik kuralı: Hava (3 dakika) → Su (3 gün) → Yiyecek (3 hafta)</div>
+<div class="sg-stat-grid">
+<div class="sg-stat"><div class="sg-stat-num">6</div><div class="sg-stat-lbl">Temel Beceri</div></div>
+<div class="sg-stat"><div class="sg-stat-num">3dk</div><div class="sg-stat-lbl">Hava Limiti</div></div>
+<div class="sg-stat"><div class="sg-stat-num">3gün</div><div class="sg-stat-lbl">Su Limiti</div></div>
+<div class="sg-stat"><div class="sg-stat-num">3hft</div><div class="sg-stat-lbl">Yiyecek Limiti</div></div>
 </div>
+<a href="#su" class="sg-btn sg-btn-primary">🌿 Rehbere Başla</a>
+<div class="sg-pwa-box">
+  <h3>📱 Telefonuna Yükle — Çevrimdışı Çalışır</h3>
+  <p>İnternetsiz çalışır · Reklam yok · Veri toplanmaz</p>
+  <button class="sg-btn sg-btn-install" id="pwaBtn" style="display:none">📱 Ana Sayfana Ekle</button>
+  <div class="sg-dev-grid">
+    <div class="sg-dev-card"><h4>🤖 Android</h4><ol><li>Chrome ile açın</li><li>⋮ → Ana ekrana ekle</li></ol></div>
+    <div class="sg-dev-card"><h4>🍎 iPhone</h4><ol><li>Safari ile açın</li><li>Paylaş ↑ → Ana Ekrana Ekle</li></ol></div>
+    <div class="sg-dev-card"><h4>💻 PC</h4><ol><li>Chrome/Edge ile açın</li><li>⊕ → Yükle</li></ol></div>
   </div>
+</div>
+<script>
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();dp=e;
+  var b=document.getElementById('pwaBtn');
+  if(b) b.style.display='inline-flex';
+});
+var pb=document.getElementById('pwaBtn');
+if(pb) pb.addEventListener('click',function(){if(dp){dp.prompt();dp=null;}});
+</script>
 </section>
-
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-col">
-        <h4>Survival Guide</h4>
-        <p style="color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:14px">Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. Reklam yok, maddi çıkar yok, veri toplanmaz. MIT lisansı.</p>
-        <div style="display:flex;gap:9px;flex-wrap:wrap">
-          <a class="badge gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">⌨ GitHub</a>
-          <a class="badge li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">in LinkedIn</a>
-          <a class="badge x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener">𝕏 X</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h4>Ekosistem</h4>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/syl/" target="_blank" rel="noopener">SYL — Programlama Dili</a>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/disaster-guide/" target="_blank" rel="noopener">Disaster Guide</a>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" target="_blank" rel="noopener">Survival Guide</a>
-        <a href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/" target="_blank" rel="noopener">SOS Signal</a>
-      </div>
-      <div class="foot-col">
-        <h4>Kaynak</h4>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">GitHub Deposu</a>
-        <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?template=suggestion.md" target="_blank" rel="noopener">💡 Öneri Gönder</a>
-      </div>
-    </div>
-    <div class="devline">
+<section class="sg-section" id="su">
+<h2 class="sg-alt-baslik">💧 Su Bulma &amp; Arıtma</h2>
+<div class="sg-ozellik-grid">
+<div class="sg-ozellik"><span class="sg-ozellik-ic">💧</span><div><strong>Akan Su Ara</strong><p>Durgun su bakteri üretir. Vadi ve çukurlara in.</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">🔥</span><div><strong>Kaynat</strong><p>1 dakika tam kaynatma tüm patojenleri öldürür</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">☀️</span><div><strong>SODIS</strong><p>Şeffaf plastik şişeyi 6 saat doğrudan güneşe bırak</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">🌿</span><div><strong>Bitki Sinyali</strong><p>Yoğun bitki örtüsü genellikle su kaynağına yakındır</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">🌅</span><div><strong>Çiğ Toplanması</strong><p>Sabah yapraklardan bez ile çiğ toplayın</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">❄️</span><div><strong>Kar Eritme</strong><p>Karı eri, asla yeme — hipotermi riski</p></div></div>
+</div>
+</section>
+<section class="sg-section" id="ates">
+<h2 class="sg-alt-baslik">🔥 Ateş Yakma</h2>
+<div class="sg-ozellik-grid">
+<div class="sg-ozellik"><span class="sg-ozellik-ic">1️⃣</span><div><strong>Kindling Topla</strong><p>Ceviz büyüklüğünde kuru odun kırıntıları</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">2️⃣</span><div><strong>Tutam (Tinder)</strong><p>Kuş yuvası şekli: kuru ot, kabuk, kâğıt</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">3️⃣</span><div><strong>Rüzgar Koruması</strong><p>C şeklinde taşlarla çevirin, rüzgara arkayı dönün</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">4️⃣</span><div><strong>Çakmak Taşı</strong><p>Flint + çelik = kıvılcım</p></div></div>
+<div class="sg-ozellik"><span class="sg-ozellik-ic">5️⃣</span><div><strong>Sürtünme</strong><p>Keman yayı ile döndürme yöntemi</p></div></div>
+</div>
+</section>
+<section class="sg-section" id="nav">
+<h2 class="sg-alt-baslik">🧭 Yön Bulma</h2>
+<div class="sg-tablo-wrap"><table class="sg-tablo"><thead><tr><th>Yöntem</th><th>Nasıl</th><th>Doğruluk</th></tr></thead><tbody>
+<tr><td>Güneş</td><td>Sabah doğu, öğlen güney, akşam batı</td><td>Orta</td></tr>
+<tr><td>Kutup Yıldızı</td><td>Büyükayı'nın son iki yıldızından 5× uzak</td><td>Yüksek</td></tr>
+<tr><td>Yosun</td><td>Ağaç gövdelerinde güneş almayan yönde (kuzey)</td><td>Düşük</td></tr>
+<tr><td>Nehir</td><td>Nehiri takip et — genellikle insanlara götürür</td><td>Değişken</td></tr>
+</tbody></table></div>
+</section>
+<div class="sg-share-grid"><a href="https://wa.me/?text=Survival Guide%20https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm4.5 13.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.1.2-.5.8-.7.9-.1.2-.3.2-.5.1-1.5-.7-2.7-1.9-3.3-3.3-.1-.2 0-.4.1-.5.2-.2.4-.5.6-.8.1-.2.1-.3 0-.5-.1-.1-.7-1.3-.8-1.6-.2-.5-.5-.4-.7-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1.2 1.7-1 2.8.3 1.7 1.5 3.3 2.8 4.4 1.4 1.2 3 1.9 4.7 1.8 1.1 0 2.1-.6 2.6-1.5.2-.4.2-.9.1-1.3 0-.1-.1-.2-.3-.3z"/></svg></a><a href="https://t.me/share/url?url=https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.6c.3-1.1-.9-2-1.9-1.6L2.7 9.7c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.4c.4 1.1 1.9 1.4 2.6.5l2.4-2.8 4.5 3.3c1 .7 2.4.2 2.7-1L21.9 4.6z"/></svg></a><a href="https://twitter.com/intent/tweet?text=Survival Guide&url=https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.1 8.1L23 22h-6.8l-5.3-6.9L4.7 22H1.6l7.6-8.7L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.7L7.4 3.8H5.6L17.7 20z"/></svg></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a><a href="mailto:?subject=Survival Guide&body=https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a><a href="https://www.reddit.com/submit?url=https://mustafa-soylu-full-stack-developer.github.io/survival-guide/" class="sg-share-item" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 11.8c0-1.2-1.3-2.2-3.1-2.4-.6-1.9-3.3-3.3-6.9-3.3-3.9 0-6.8 1.6-7.1 3.7C3 10.2 2 11.2 2 12.5c0 1 .7 1.9 1.9 2.5z"/></svg></a></div>
+</div>
+</main>
+<footer class="sg-footer">
+  <div class="sg-container">
+    <div class="sg-footer-row">
       <span>Geliştirici: <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a></span>
       <span>·</span>
       <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">⭐ Star on GitHub</a>
       <span>·</span>
-      <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?template=suggestion.md" target="_blank" rel="noopener">💬 Suggest</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?template=suggestion.md" target="_blank" rel="noopener">💬 Öneri Gönder</a>
+    </div>
+    <div class="sg-footer-note">
+      İnsanlık adına ücretsiz · Reklam yok · Veri toplanmaz · MIT Lisansı
     </div>
   </div>
 </footer>
-
 <script>
-var LANG={tr:{flag:'🇹🇷',name:'Türkçe'},en:{flag:'🇬🇧',name:'English'},de:{flag:'🇩🇪',name:'Deutsch'},fr:{flag:'🇫🇷',name:'Français'},ar:{flag:'🇸🇦',name:'العربية'},ja:{flag:'🇯🇵',name:'日本語'}};
-function applyLang(code){
-  var d=LANG[code]||LANG.en;
-  document.documentElement.lang=code;document.documentElement.dir=(code==='ar')?'rtl':'ltr';
-  document.querySelectorAll('.lang-content').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang-id')===code);});
-  document.getElementById('curflag').textContent=d.flag;document.getElementById('cur').textContent=d.name;
-  document.querySelectorAll('#langmenu button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-lang-set')===code);});
-  localStorage.setItem('survival-guidelang',code);
+var DILLER={tr:{flag:'🇹🇷',ad:'Türkçe'},en:{flag:'🇬🇧',ad:'English'},
+  de:{flag:'🇩🇪',ad:'Deutsch'},fr:{flag:'🇫🇷',ad:'Français'},
+  ar:{flag:'🇸🇦',ad:'العربية'},ja:{flag:'🇯🇵',ad:'日本語'}};
+function dilUygula(k){
+  var d=DILLER[k]||DILLER['en'];
+  document.documentElement.lang=k;
+  document.documentElement.dir=(k==='ar')?'rtl':'ltr';
+  document.querySelectorAll('.lang-icerik').forEach(function(el){
+    el.classList.toggle('aktif',el.getAttribute('data-dil')===k);
+  });
+  var f=document.getElementById('curflag');
+  var c=document.getElementById('cur');
+  if(f) f.textContent=d.flag;
+  if(c) c.textContent=d.ad;
+  document.querySelectorAll('#langmenu button').forEach(function(b){
+    b.classList.toggle('secili',b.getAttribute('data-lang-set')===k);
+  });
+  localStorage.setItem('syl_dil',k);
 }
-document.getElementById('langbtn').addEventListener('click',function(e){e.stopPropagation();document.getElementById('langmenu').classList.toggle('open');});
-document.addEventListener('click',function(){document.getElementById('langmenu').classList.remove('open');});
-document.querySelectorAll('#langmenu button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang-set'));document.getElementById('langmenu').classList.remove('open');});});
-(function(){var s=localStorage.getItem('survival-guidelang');if(s&&LANG[s]){applyLang(s);return;}var bl=(navigator.language||'').slice(0,2);applyLang(LANG[bl]?bl:'en');})();
-var deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').classList.add('show');document.getElementById('installBtn2').style.display='inline-flex';});
-function doInstall(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}}
-document.getElementById('installBtn').addEventListener('click',doInstall);
-document.getElementById('installBtn2').addEventListener('click',doInstall);
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+var lb=document.getElementById('langbtn');
+var lm=document.getElementById('langmenu');
+if(lb) lb.addEventListener('click',function(e){e.stopPropagation();if(lm)lm.classList.toggle('acik');});
+document.addEventListener('click',function(){if(lm)lm.classList.remove('acik');});
+document.querySelectorAll('#langmenu button').forEach(function(b){
+  b.addEventListener('click',function(){
+    dilUygula(b.getAttribute('data-lang-set'));
+    if(lm)lm.classList.remove('acik');
+  });
+});
+(function(){
+  var k=localStorage.getItem('syl_dil');
+  if(!k){var bl=(navigator.language||'').slice(0,2);k=DILLER[bl]?bl:'tr';}
+  dilUygula(k);
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
 </script>
 </body>
 </html>
