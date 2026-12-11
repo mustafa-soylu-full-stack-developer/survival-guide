@@ -1,0 +1,76 @@
+SITE_ADI Survival Guide
+TEMA hayatta
+ICON 🌿
+DILLER tr, en, de, fr
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/survival-guide
+
+NAV_ITEM Su | #su
+NAV_ITEM Ateş | #ates
+NAV_ITEM Barınak | #barinak
+NAV_ITEM Navigasyon | #nav
+
+BOLUM_BASI hero
+BASLIK Doğada Hayatta Kalma Rehberi
+
+LANG_BASLA tr
+METIN Su, ateş, barınak, navigasyon, yiyecek ve sinyal. Temel hayatta kalma becerileri. İnternetsiz çalışır, acil durumda elinizin altında olsun.
+LANG_BITIS
+
+LANG_BASLA en
+METIN Water, fire, shelter, navigation, food and signalling. Basic wilderness survival skills. Works offline, keep it at hand in emergencies.
+LANG_BITIS
+
+BILGI Üçlü öncelik kuralı: Hava (3 dakika) → Su (3 gün) → Yiyecek (3 hafta)
+
+STAT_GRID_BASI
+STAT 6 | Temel Beceri
+STAT 3dk | Hava Limiti
+STAT 3gün | Su Limiti
+STAT 3hft | Yiyecek Limiti
+STAT_GRID_SONU
+
+DUGME 🌿 Rehbere Başla | #su | primary
+PWA_YUKLE Telefonuna Yükle — Çevrimdışı Çalışır
+
+BOLUM_SONU
+
+BOLUM_BASI su
+ALT_BASLIK 💧 Su Bulma & Arıtma
+
+OZELLIK_GRID_BASI
+OZELLIK Akan Su Ara | Durgun su bakteri üretir. Vadi ve çukurlara in. | 💧
+OZELLIK Kaynat | 1 dakika tam kaynatma tüm patojenleri öldürür | 🔥
+OZELLIK SODIS | Şeffaf plastik şişeyi 6 saat doğrudan güneşe bırak | ☀️
+OZELLIK Bitki Sinyali | Yoğun bitki örtüsü genellikle su kaynağına yakındır | 🌿
+OZELLIK Çiğ Toplanması | Sabah yapraklardan bez ile çiğ toplayın | 🌅
+OZELLIK Kar Eritme | Karı eri, asla yeme — hipotermi riski | ❄️
+OZELLIK_GRID_SONU
+
+BOLUM_SONU
+
+BOLUM_BASI ates
+ALT_BASLIK 🔥 Ateş Yakma
+
+OZELLIK_GRID_BASI
+OZELLIK Kindling Topla | Ceviz büyüklüğünde kuru odun kırıntıları | 1️⃣
+OZELLIK Tutam (Tinder) | Kuş yuvası şekli: kuru ot, kabuk, kâğıt | 2️⃣
+OZELLIK Rüzgar Koruması | C şeklinde taşlarla çevirin, rüzgara arkayı dönün | 3️⃣
+OZELLIK Çakmak Taşı | Flint + çelik = kıvılcım | 4️⃣
+OZELLIK Sürtünme | Keman yayı ile döndürme yöntemi | 5️⃣
+OZELLIK_GRID_SONU
+
+BOLUM_SONU
+
+BOLUM_BASI nav
+ALT_BASLIK 🧭 Yön Bulma
+
+TABLO Yöntem | Nasıl | Doğruluk
+SATIR Güneş | Sabah doğu, öğlen güney, akşam batı | Orta
+SATIR Kutup Yıldızı | Büyükayı'nın son iki yıldızından 5× uzak | Yüksek
+SATIR Yosun | Ağaç gövdelerinde güneş almayan yönde (kuzey) | Düşük
+SATIR Nehir | Nehiri takip et — genellikle insanlara götürür | Değişken
+
+BOLUM_SONU
+
+PAYLAS https://mustafa-soylu-full-stack-developer.github.io/survival-guide/
+FOOTER
