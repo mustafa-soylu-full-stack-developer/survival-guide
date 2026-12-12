@@ -1,18 +1,19 @@
 {
   "name": "Survival Guide",
-  "short_name": "Survival",
-  "description": "Survival Guide — SYL Ekosistemi",
+  "short_name": "SurvivalGuide",
+  "description": "Dogada hayatta kalma — 6 dil, offline PWA",
   "start_url": "/survival-guide/",
   "scope": "/survival-guide/",
   "display": "standalone",
   "background_color": "#010a01",
   "theme_color": "#16a34a",
+  "lang": "tr",
   "icons": [
     {
       "src": "logo.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
