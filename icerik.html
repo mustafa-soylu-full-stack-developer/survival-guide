@@ -3,162 +3,808 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Rehber İçeriği — Survival Guide — SYL Ekosistemi">
+<meta name="description" content="Kapsamlı hayatta kalma rehberi: su bulma/arıtma, ateş yakma, barınak, zehirli hayvan, ilk yardım.">
 <meta name="theme-color" content="#16a34a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Rehber İçeriği — Survival Guide</title>
+<meta property="og:title" content="Tam Hayatta Kalma Rehberi — Su, Ateş, Barınak, Navigasyon, Hayvanlar">
+<meta property="og:description" content="Kapsamlı hayatta kalma rehberi: su bulma/arıtma, ateş yakma, barınak, zehirli hayvan, ilk yardım.">
+<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
+<title>Tam Hayatta Kalma Rehberi — Su, Ateş, Barınak, Navigasyon, Hayvanlar</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png">
 <style>
-:root{--bg:#010a01;--bg2:color-mix(in srgb,#010a01 70%,#1a1a2e);--bg3:color-mix(in srgb,#010a01 50%,#1a1a2e);
-  --fg:#e2e8f0;--muted:#8b9bb4;--acc:#16a34a;--acc2:#7c3aed;--ok:#22c55e;--err:#ef4444;--border:#1e293b}
+:root{--bg:#010a01;--bg2:#0a1a0a;--bg3:#112211;--fg:#e8f5e8;--muted:#8aaa8a;
+  --acc:#16a34a;--acc2:#0d9488;--warn:#f59e0b;--err:#ef4444;--ok:#22c55e;
+  --border:rgba(22,163,74,.18);--radius:13px}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
-code,pre{font-family:'Cascadia Code',Consolas,monospace}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);
+  color:var(--fg);line-height:1.8;min-height:100vh}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px;
-  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin-bottom:12px;color:var(--fg)}
-h3{font-size:1.1rem;font-weight:700;margin-bottom:9px;color:var(--acc)}
-p{color:var(--muted);margin-bottom:14px;line-height:1.8;max-width:760px}
-ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:14px}
-li{margin-bottom:4px}
-strong{color:var(--fg)}
-em{color:var(--acc);font-style:normal}
-pre{background:var(--bg2);border:1px solid var(--border);border-radius:11px;
-  padding:18px;overflow-x:auto;font-size:.88rem;line-height:1.75;color:#22c55e;margin:14px 0}
-code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:.88em}
-table{width:100%;border-collapse:collapse;margin:14px 0}
-th{background:var(--bg3);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:.8rem;text-transform:uppercase;color:var(--muted)}
-td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.9rem}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--bg2)}
-.section{padding:52px 0;border-bottom:1px solid var(--border)}
-.section:last-child{border-bottom:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin-bottom:14px;
+  background:linear-gradient(90deg,#16a34a,#0d9488);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+h2{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;margin-bottom:12px;color:var(--fg)}
+h3{font-size:1.05rem;font-weight:700;color:#16a34a;margin-bottom:7px}
+h4{font-size:.95rem;font-weight:700;color:var(--fg);margin-bottom:6px}
+p{color:var(--muted);max-width:820px;margin-bottom:12px;line-height:1.85}
+ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:12px}
+li{margin-bottom:4px}strong{color:var(--fg)}
+.sec{padding:52px 0;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.cat-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;
+  color:#16a34a;font-weight:700;margin-bottom:10px;display:block}
 /* Topbar */
-.topbar{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg)}
-.brand:hover{text-decoration:none;color:var(--acc)}
-.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
-.navlinks{display:flex;gap:4px;flex-wrap:wrap}
-.navl-a{color:var(--muted);font-size:.88rem;padding:6px 12px;border-radius:8px;transition:all .15s;text-decoration:none;border:1px solid transparent}
-.navl-a:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
-.navl-anavl-active{color:var(--acc);background:rgba(255,255,255,.07);border-color:var(--border)}
-@media(max-width:760px){.navlinks{gap:2px}.navl-a{font-size:.8rem;padding:5px 9px}}
-/* Logo pulse */
-.logo-hero{display:block;width:90px;height:90px;border-radius:50%;border:3px solid var(--acc);
-  box-shadow:0 0 28px rgba(0,212,255,.3);object-fit:contain;margin:0 auto 20px;
-  animation:lp 3s ease-in-out infinite}
-@keyframes lp{0%,100%{box-shadow:0 0 28px rgba(0,212,255,.3)}50%{box-shadow:0 0 56px rgba(0,212,255,.55)}}
-/* Page hero */
-.page-hero{padding:52px 0 36px;text-align:center}
-.page-hero .breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:16px}
-.page-hero .breadcrumb a{color:var(--acc);text-decoration:none}
-/* Kartlar */
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-3px)}
-.card h3{margin-bottom:8px}
-.card p{font-size:.91rem}
-/* Buton */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s,opacity .15s}
-.btn:hover{transform:translateY(-2px);text-decoration:none;opacity:.92}
-.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
-.btn-g{background:transparent;color:var(--fg);border:1px solid var(--border)}
-.btn-g:hover{border-color:var(--acc)}
-.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
-/* İletişim formu */
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:5px}
-input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:10px 14px;border-radius:9px;font-size:.9rem;outline:none;transition:border-color .2s;font-family:inherit}
-input:focus,textarea:focus,select:focus{border-color:var(--acc)}
-textarea{resize:vertical;min-height:100px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
-.out{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:12px;font-family:monospace;font-size:.85rem;min-height:44px;margin-top:12px;white-space:pre-wrap}
-.out-ok{color:var(--ok)}.out-err{color:var(--err)}
-/* Demo kutu */
-.demo-box{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px}
-.demo-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:var(--bg3);border-bottom:1px solid var(--border)}
-.demo-title{font-weight:700;font-size:.93rem}
-.demo-body{padding:22px}
-.d-btn{padding:9px 18px;border-radius:9px;font-weight:600;cursor:pointer;border:none;font-size:.88rem;transition:transform .12s;margin:3px}
-.d-btn:hover{transform:translateY(-1px)}
-.d-btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#000}
-.d-btn-s{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
+.topbar{position:sticky;top:0;z-index:200;background:rgba(1,10,1,.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;justify-content:space-between;
+  height:62px;max-width:1120px;margin:0 auto;padding:0 22px;flex-wrap:wrap;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;
+  color:var(--fg);text-decoration:none}
+.brand:hover{color:#16a34a;text-decoration:none}
+.nav{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.nl{color:var(--muted);font-size:.84rem;padding:6px 11px;border-radius:8px;
+  border:1px solid transparent;transition:all .15s}
+.nl:hover{color:#16a34a;background:rgba(22,163,74,.08);text-decoration:none}
+.nl-on{color:#16a34a;background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.25)}
+.nl-lang{border:1px solid rgba(22,163,74,.35);color:#16a34a;border-radius:999px;
+  padding:5px 12px;font-size:.8rem;font-weight:700;margin-left:6px}
+.nl-lang:hover{background:#16a34a;color:#fff;text-decoration:none}
+/* Hero */
+.hero{padding:72px 0 54px;background:
+  radial-gradient(ellipse 700px 400px at 10% 50%,rgba(22,163,74,.12),transparent),
+  radial-gradient(ellipse 500px 300px at 85% 20%,rgba(13,148,136,.1),transparent)}
+.warn-banner{background:rgba(239,68,68,.1);border:2px solid rgba(239,68,68,.4);
+  border-radius:var(--radius);padding:13px 18px;margin-bottom:22px;
+  font-size:.9rem;color:#fca5a5;line-height:1.6}
+.warn-banner strong{color:#fca5a5}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
+.stat{background:var(--bg2);padding:16px;text-align:center}
+.stat .v{font-size:1.7rem;font-weight:900;color:#16a34a;font-family:monospace}
+.stat .l{font-size:.72rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;margin:14px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#16a34a;transform:translateY(-3px)}
+.card-warn{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.04)}
+.card-warn h3{color:#f87171}
+/* Category nav */
+.cat-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding:14px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)}
+.cat-btn{padding:7px 14px;border-radius:8px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--muted);font-size:.82rem;
+  cursor:pointer;transition:all .15s;text-decoration:none}
+.cat-btn:hover{border-color:#16a34a;color:#16a34a;text-decoration:none}
+/* Accordion */
+.acc-item{border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:8px;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;background:var(--bg2);
+  transition:background .15s;user-select:none}
+.acc-head:hover{background:var(--bg3)}
+.acc-head h3{margin:0;font-size:.97rem}
+.acc-arrow{color:#16a34a;font-size:1.1rem;transition:transform .2s}
+.acc-body{display:none;padding:16px 18px;background:var(--bg);
+  border-top:1px solid var(--border)}
+.acc-body.open{display:block}
+.acc-item.open .acc-arrow{transform:rotate(180deg)}
+/* Table */
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:var(--bg3);padding:9px 13px;text-align:left;
+  border-bottom:2px solid var(--border);font-size:.77rem;
+  text-transform:uppercase;color:var(--muted)}
+td{padding:9px 13px;border-bottom:1px solid var(--border);font-size:.88rem}
+tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg2)}
+/* Info/warn box */
+.box{border-radius:var(--radius);padding:13px 17px;margin:12px 0;font-size:.9rem;line-height:1.75}
+.box-green{background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.3);color:#86efac}
+.box-red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+.box-yellow{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:#fcd34d}
+.box-blue{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.3);color:#7dd3fc}
+/* Btn */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;
+  border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;border:none;
+  transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.bp{background:linear-gradient(90deg,#16a34a,#0d9488);color:#fff}
+.bg{background:transparent;color:var(--fg);border:1px solid rgba(22,163,74,.35)}
+.bg:hover{border-color:#16a34a}
+/* Priority scale */
+.priority{display:inline-block;padding:3px 10px;border-radius:6px;
+  font-size:.72rem;font-weight:700;margin-bottom:6px}
+.p1{background:rgba(239,68,68,.2);color:#f87171}
+.p2{background:rgba(245,158,11,.2);color:#fcd34d}
+.p3{background:rgba(22,163,74,.2);color:#86efac}
 /* Footer */
-footer{border-top:1px solid var(--border);padding:36px 0 28px;background:var(--bg2);margin-top:0}
-.foot-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer{border-top:1px solid var(--border);padding:30px 0 24px;background:var(--bg2)}
+.foot-in{max-width:1120px;margin:0 auto;padding:0 22px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .foot-links{display:flex;gap:14px;flex-wrap:wrap}
-.foot-links a{color:var(--muted);font-size:.87rem;text-decoration:none}
-.foot-links a:hover{color:var(--acc)}
-.foot-note{font-size:.82rem;color:var(--muted)}
-@media(max-width:620px){.section{padding:36px 0}.page-hero{padding:36px 0 24px}}
+.foot-links a{color:var(--muted);font-size:.85rem}
+.foot-links a:hover{color:#16a34a}
+.foot-note{font-size:.8rem;color:var(--muted)}
+/* Lang pill */
+.pill{position:fixed;right:16px;bottom:16px;z-index:300;
+  background:var(--bg2);border:1px solid #16a34a;color:#16a34a;
+  border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:700;
+  box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.pill:hover{background:#16a34a;color:#fff;text-decoration:none}
+/* PWA */
+.pwa{display:none;position:fixed;right:16px;bottom:60px;z-index:300;
+  background:linear-gradient(90deg,#16a34a,#0d9488);color:#fff;border:none;
+  border-radius:999px;padding:9px 18px;font-size:.82rem;font-weight:700;cursor:pointer}
+/* Responsive */
+@media(max-width:620px){.sec{padding:36px 0}.hero{padding:48px 0 36px}}
 </style>
-</head>
-<body>
-<div class="syl-lang-pill" style="position:fixed;right:16px;bottom:16px;z-index:300;background:#0f0f24;border:1px solid #16a34a;border-radius:999px;padding:8px 16px;font-size:.84rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)"><a href="en/icerik.html" style="color:#16a34a;text-decoration:none">EN — English version</a></div>
+</head><body>
+<header class="topbar"><div class="top-in">
+  <a class="brand" href="index.html">🌿 Hayatta Kalma Rehberi</a>
+  <nav class="nav"><a href="index.html" class="nl">Ana Sayfa</a><a href="icerik.html" class="nl nl-on">Tam Rehber</a><a href="kurulum.html" class="nl">Kurulum</a><a href="hakkimizda.html" class="nl">Hakkımızda</a><a href="iletisim.html" class="nl">İletişim</a><a href="en/icerik.html" class="nl nl-lang">EN</a></nav>
+</div></header>
+
+<section class="sec"><div class="wrap">
+<h1>Tam Hayatta Kalma Rehberi</h1>
+<p>Orman, dağ, çöl, deniz, mağara ve kentsel felaket senaryoları için kapsamlı rehber.
+Kategori seçerek doğrudan o konuya atlayabilirsin.</p>
+<div class="box box-red"><strong>⚠ Temel Kural:</strong> Acil durum olmadan önce bu rehberi oku.
+Kriz anında okumak için zamanın olmayabilir. Telefonu şarj et, uygulamayı ana ekrana ekle.</div>
+
+<div class="cat-nav">
+  <a class="cat-btn" href="#su">💧 Su</a>
+  <a class="cat-btn" href="#ates">🔥 Ateş</a>
+  <a class="cat-btn" href="#barinak">🏕️ Barınak</a>
+  <a class="cat-btn" href="#yiyecek">🍃 Yiyecek</a>
+  <a class="cat-btn" href="#navigasyon">🧭 Navigasyon</a>
+  <a class="cat-btn" href="#sinyal">📡 Sinyal</a>
+  <a class="cat-btn" href="#hayvanlar">🐍 Hayvanlar</a>
+  <a class="cat-btn" href="#ilkyardim">🩺 İlk Yardım</a>
+  <a class="cat-btn" href="#hastalik">🦠 Hastalık</a>
+  <a class="cat-btn" href="#hava">⛈️ Hava Durumu</a>
+  <a class="cat-btn" href="#psikologi">🧠 Psikoloji</a>
+  <a class="cat-btn" href="#araclar">🔧 Araçlar</a>
+</div>
+</div></section>
+
+<!-- ========== SU ========== -->
+<section class="sec" id="su"><div class="wrap">
+<span class="cat-label">Kategori 1</span>
+<h2>💧 Su — Bulma, Arıtma ve Depolama</h2>
+<div class="box box-red"><strong>Kural:</strong> 24 saatte susuzluk karar alma yetisini bozar.
+3 günde organ hasarı başlar. Su bulmak ateş ve yiyecekten önce gelir.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Doğada Su Nasıl Bulunur?</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Akan su kaynakları</h4>
+<ul>
+<li><strong>Dere ve ırmaklar:</strong> Durgun suya tercih et. Yukarı yönde kirlilik kaynağı olup olmadığını kontrol et. Sanayi tesisi, mezarlık, çiftlik varsa içme.</li>
+<li><strong>Kaynak suyu:</strong> Yerden fışkıran taze kaynak en güvenli doğal su kaynağıdır. Etrafındaki mineral birikintisi, yeşillik, canlı ortam kalitesini gösterir.</li>
+<li><strong>Dağ vadileri:</strong> Topoğrafya aşağıya doğru izle — su en derin noktada toplanır.</li>
+</ul>
+<h4>Bitki ve çevre ipuçları</h4>
+<ul>
+<li>Yoğun yeşil bitki örtüsü genellikle yerin altında ya da yakınında su anlamına gelir.</li>
+<li>Arı ve sinekleri takip et — su kaynağına 1 km içinde olduğunu gösterir.</li>
+<li>Gece kuş sesi çıkan bölgede genellikle su vardır.</li>
+<li>V şeklinde vadiler ve derin kanyonlar suyun aktığı yerleri gösterir.</li>
+<li>Kaktüs veya çöl bitkilerinin yoğunlaştığı çukurlar yeraltı suyuna işaret eder.</li>
+</ul>
+<h4>Çiğ ve yağmur suyu</h4>
+<ul>
+<li>Sabah erken saatlerde bez veya kıyafet parçasıyla yapraklardan çiğ toplayabilirsin.</li>
+<li>Yağmur suyu — 10–20 dakika yağdıktan sonra topla, ilk yağmur hava kirliliği taşır.</li>
+<li>Plastik torba veya branda ile kondenzasyon (terleme) suyu topla: şeffaf torbayı ıslak bitkinin üzerine sar, güneşli beklet.</li>
+</ul>
+<h4>Kar ve buz</h4>
+<ul>
+<li><strong>Asla doğrudan yeme:</strong> Vücut ısını düşürür, hipotermi riskini artırır.</li>
+<li>Önce eritip ılıt, sonra iç. Koyu renkli kap güneşte hızlı eritir.</li>
+<li>Sarı veya kirli kar alma — hayvan idrarı veya algler tehlikeli bakteriler barındırır.</li>
+</ul>
+<h4>Denizde su bulma</h4>
+<ul>
+<li>Deniz suyunu asla içme — böbreklerin filtrelemesi için içtiğinden fazla su harcaması gerekir, dehidrasyon hızlanır.</li>
+<li>Yağmur suyu biriktir. Branda veya tentayı eğimli kur, ortada kap bırak.</li>
+<li>Güneş tuzağı: şeffaf plastik torbayı ıslak bezin üzerine koy, üstüne taş — kondenzasyon köşede birikir.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Su Arıtma Yöntemleri</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Kaynatma — En güvenilir yöntem</h4>
+<ul>
+<li>Deniz seviyesinde tam kaynatma 1 dakika yeterlidir.</li>
+<li>2000m+ irtifada 3 dakika kaynat — kaynama noktası 100°C'nin altındadır.</li>
+<li>Kaynatma suyun tadını bozmaz ama bulanıklığını gidermez.</li>
+</ul>
+<h4>Basit filtre yapımı</h4>
+<ul>
+<li>Plastik şişe ya da kova al, dibini deli.</li>
+<li>Altttan üste sırasıyla: ince bez → kum (ince) → çakıl → kömür parçaları → kaba taş.</li>
+<li>Su bu katmanlardan geçtikten sonra hâlâ kaynat — filtre bakteri öldürmez, sadece tortunu giderir.</li>
+</ul>
+<h4>Güneş arıtma (SODIS)</h4>
+<ul>
+<li>Şeffaf PET şişeyi temiz suyla doldur, hava kabarcığı kalmasın.</li>
+<li>Direkt güneş ışığında 6 saat bırak. Bulutlu havada 2 gün.</li>
+<li>Şişeyi siyah zemin üzerine koy — ısı artar, süre kısalır.</li>
+<li>Yalnızca <strong>berrak su</strong> için çalışır; bulanık suda önce filtre gerekir.</li>
+</ul>
+<h4>Bitki-kömür karbonu</h4>
+<ul>
+<li>Ateş külündeki siyah odun kömürünü ez, suyun içine koy — ağır metalleri ve kokuyu bağlar.</li>
+<li>Kömür-filtre tek başına yeterli değil, her zaman kaynatmayla tamamla.</li>
+</ul>
+<h4>Ne zaman suyu içmemeli?</h4>
+<ul>
+<li>Petrole benzer koku veya renkli film varsa içme.</li>
+<li>Etrafında ölü hayvan varsa içme — toksik madde işareti.</li>
+<li>Yüzeyde yeşil veya mavi-yeşil alg varsa içme — siyanobakteri zehiri ölümcül olabilir.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== ATEŞ ========== -->
+<section class="sec" id="ates"><div class="wrap">
+<span class="cat-label">Kategori 2</span>
+<h2>🔥 Ateş — Yakma, Koruma ve Söndürme</h2>
+<div class="box box-yellow"><strong>Neden kritik?</strong> Isınma, su arıtma, sinyal, pişirme, böcek kovma, psikolojik güven.
+Ateş olmadan geceleri çöl bile tehlikeli olabilir.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Ateş Yakma — Adım Adım</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Materyal toplama (en zor adım)</h4>
+<ul>
+<li><strong>Tutam (Tinder):</strong> Kolayca tutuşan ince materyal. Kuru ot, huş kabuğu, kurumuş mantar, kuş yuvası, kâğıt, cep içindeki tiftiği. Avuç içinde sıktığında şekil alan "kuş yuvası" formu idealdir.</li>
+<li><strong>Çıra (Kindling):</strong> Tutamdan büyük, parmak kalınlığına kadar kuru dallar. İlk önce kalem kalınlığı, sonra parmak kalınlığı.</li>
+<li><strong>Yakıt odunu:</strong> Kol kalınlığı ve üzeri. Sert ağaç (meşe, kayın) uzun süre yanar. Çam ve çok reçineli odun alev alır ama hızlı tükenir ve çok duman çıkarır.</li>
+</ul>
+<h4>Ateş kurulum formları</h4>
+<ul>
+<li><strong>Log cabin (kütük evi):</strong> Odunları kare biçiminde üst üste koy, ortaya tutam ve çıra yerleştir. Uzun süre yanar.</li>
+<li><strong>Çadır (tipi):</strong> Tutamın etrafına çıraları konik yerleştir. Hızlı tutuşur, iyi hava akışı sağlar.</li>
+<li><strong>Yıldız ateşi:</strong> Kütükleri merkeze doğru uzat. Merkezdeki koru korur, gerektiğinde içeri it.</li>
+</ul>
+<h4>Rüzgar ve yağmurda ateş</h4>
+<ul>
+<li>Rüzgara sırtını dön veya C şeklinde taş/dal perde kur.</li>
+<li>Yağmurda kuru yer bul — ağaç altı, kaya çıkıntısı, branda kur.</li>
+<li>Zemindeki nem ateşi söndürür — ateşin altına kuru kütük veya taş koy.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Çakmak Olmadan Ateş Yakma</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Çakmak taşı ve çelik (flint and steel)</h4>
+<ul>
+<li>Sert, keskin kenarlı taş (çakmak taşı, kuvars, obsidyen) + yüksek karbonlu çelik (bıçak sırtı, demir parçası).</li>
+<li>Taşı tutamın (char cloth, mantar) üzerine tut, çeliği hızlıca sürt — kıvılcım tutama düşer.</li>
+<li>Tutamı nazikçe üfle, alevlenince çıra kümesine koy.</li>
+</ul>
+<h4>Keman yayı (bow drill) yöntemi</h4>
+<ul>
+<li>Materyal: sert ağaçtan mil + yumuşak ağaçtan tabla + keman yayı (ip gerili çubuk) + üst tutaç taşı.</li>
+<li>Mil ucu tabla üzerinde yoğun sürtünme yaratır, talaş koru oluşturur.</li>
+<li>En zor ilkel yöntemdir ama güvenilirdir — önceden pratik yap.</li>
+<li>En uygun ağaçlar: söğüt, kavak, ıhlamur (tabla), meşe, dut (mil).</li>
+</ul>
+<h4>Büyüteç / mercek yöntemi</h4>
+<ul>
+<li>Güneşli havada gözlük camı, su dolu şeffaf torba, aynalı yüzey kullanılabilir.</li>
+<li>Işığı tutam üzerinde nokta haline getir, hareket ettirme — 30–90 saniye bekle.</li>
+<li>Yalnızca gündüz güneşli havada çalışır.</li>
+</ul>
+<h4>Ateş güvenliği</h4>
+<ul>
+<li>Kuru yaprak ve çalılardan uzak dur — orman yangını başlatma.</li>
+<li>Rüzgarlı havada açık alanda yakma.</li>
+<li>Uyumadan önce, terk etmeden önce tamamen söndür — üzerine su dök, karıştır.</li>
+<li>Çadırın içinde veya yakınında ateş yakma — CO zehirlenmesi.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== BARINAK ========== -->
+<section class="sec" id="barinak"><div class="wrap">
+<span class="cat-label">Kategori 3</span>
+<h2>🏕️ Barınak — Kurulum ve Yalıtım</h2>
+<div class="box box-yellow"><strong>Hipotermi gerçeği:</strong> Islak + rüzgar + +10°C = saatlerce ölümcül soğuk.
+Barınak bulmak ateşten önce gelebilir.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Yer Seçimi</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Su yolu yakını:</strong> Dere/nehir yatağı seç ama kenara yapışma — ani sel riski.</li>
+<li><strong>Rüzgar koruması:</strong> Büyük kaya, tepe sırtı veya ağaç grubu arkası.</li>
+<li><strong>Yüksek zemin:</strong> Çukur ve vadilerden kaçın — soğuk hava ve nem toplanır.</li>
+<li><strong>Ölü ağaç:</strong> Üzerine veya yanına barınak kurma — devrilme riski.</li>
+<li><strong>Böcek / hayvan izleri:</strong> Karınca yuvası, yılan deliği yakını sakın.</li>
+<li><strong>Kaya altı ve mağara:</strong> Ayı, puma, yılan için kontrol et. Duman testi yap.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Acil Barınak Türleri</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Dal + yaprak barınak (lean-to)</h4>
+<ul>
+<li>İki ağaç arasına yatay destek kütüğü bağla (1,5m yüksek).</li>
+<li>Üzerine 45° açıyla dallar yasla.</li>
+<li>Üstüne kalın yaprak/ot katmanları ekle — su geçirmez hale getirmek için en az 30cm kalınlık.</li>
+<li>Yere kalın ot tabakası koy — zemin yalıtımı, vücut ısısı buradan kaçar.</li>
+</ul>
+<h4>Kar barınağı (quinzhee)</h4>
+<ul>
+<li>Karı 1,5m çapında yığ, 2 saat beklet (sinterlensin).</li>
+<li>50cm dalları çevre boyunca batır — içeriden kazarken bu derinliği gösterir.</li>
+<li>İçini oyup çan şeklinde yap. Girişi rüzgar yönüne karşı açık bırakma.</li>
+<li>Neden çalışır: kar mükemmel yalıtkan. İçi -40°C dışarıda bile -5°C tutabilir.</li>
+</ul>
+<h4>Branda / brandayla barınak</h4>
+<ul>
+<li>İki ağaç arasına ip ger, brandayı ortasından as — A çadırı formu.</li>
+<li>Kenarları taşla veya kazıkla tuttur, zemin ıslak olmasın diye 15cm içe kıvır.</li>
+</ul>
+<h4>Zemin yalıtımı — ihmal edilmez</h4>
+<ul>
+<li>Vücut ısısının %80'i soğuk zeminden kaçar.</li>
+<li>En az 10cm kalınlığında kuru ot, çam iğnesi veya yaprak kat.</li>
+<li>Plastik çanta, çöp poşeti, yağmurluk — nem geçirmez zemin yalıtımı yapar.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== YİYECEK ========== -->
+<section class="sec" id="yiyecek"><div class="wrap">
+<span class="cat-label">Kategori 4</span>
+<h2>🍃 Yiyecek — Toplanması ve Pişirilmesi</h2>
+<div class="box box-red"><strong>Altın Kural:</strong> Tanımadığın hiçbir şeyi yeme.
+Zehirlenme, açlıktan çok daha hızlı öldürür. "Yabani yenilebilir" sandığın birçok bitki ölümcüldür.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Güvenli Yenilebilir Bitkiler</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Türkiye ve Orta Asya'da yaygın güvenli bitkiler</h4>
+<ul>
+<li><strong>Isırgan otu (Urtica dioica):</strong> Dişli yapraklar, tüyler iğner. Kaynatınca zararsız. Protein, vitamin C ve demir kaynağı.</li>
+<li><strong>Kuşburnu (Rosa canina):</strong> Kırmızı yuvarlak meyveler, içindeki tüyler çıkarılınca yenir. C vitamini deposu.</li>
+<li><strong>Yabani dut (Morus):</strong> Böğürtlen benzeri meyveler. Olgunlaştığında koyu mor.</li>
+<li><strong>Ebegümeci (Malva):</strong> Pembe çiçekli, yuvarlak yapraklı bitki. Yaprakları, genç dalları pişirilerek yenir.</li>
+<li><strong>Kuzukulağı (Rumex):</strong> Uzun mızrak yapraklar. Ekşi tatlar. Ham yenebilir ama fazla oksalik asit içerir, haşla.</li>
+<li><strong>Meşe palamudu:</strong> Ham acı ve toksik — suda uzun süre kaynat, birkaç kez suyu değiştir. Un yapılabilir.</li>
+<li><strong>Çam iç kabuğu (kambiyum):</strong> Dış kabuk soyulunca sarımsı iç kısım taze ya da pişirilerek yenir. Acil enerji.</li>
+</ul>
+<h4>Böcekler — acil protein kaynağı</h4>
+<ul>
+<li>Solucan, çekirge, karınca, ağustos böceği — yüksek protein, her ortamda bulunur.</li>
+<li>Pişirerek ye — çiğ böcek parazit taşıyabilir.</li>
+<li>Parlak renk, kötü koku, çok tüylü böcekler yeme (savunma mekanizması).</li>
+</ul>
+<h4>Kesinlikle yenmeyecekler</h4>
+<ul>
+<li>Beyaz veya sarı meyveler — genellikle zehirlidir.</li>
+<li>Şemsiye şekilli çiçekler (maydanoz benzeri) — su baldıranı ve zehirli hemlock ölümcüldür.</li>
+<li>Parlak kırmızı meyveli küçük bitkiler — belladonna (güzel kadın otu) kesinlikle zehirlidir.</li>
+<li>Mantar — uzman olmadan kesinlikle yeme. Ölüm şapkası mantarı yaşlı bireyleri bile öldürür.</li>
+<li>Acı badem tadındaki tohumlar — siyanür içerir.</li>
+<li>Lateks/süt sızdıran bitkiler — genellikle zehirlidir.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Avlanma ve Balık Tutma</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Tuzak:</strong> Küçük hayvanlar için düz çubuk + destek çubuk + tetik sistemi (figure-4 tuzak). Sabah ve akşam tuzakları kontrol et.</li>
+<li><strong>Mızrak / sivri çubuk:</strong> Ateşte ucunu sert hale getir, sığ sularda balık yavaş yaklaş.</li>
+<li><strong>Kanca:</strong> Çengel şekilli ağaç parçası + güçlü iplik + solucan veya böcek yemi.</li>
+<li><strong>Çiğ balık:</strong> Mümkünse pişir, çiğ balık parazit taşır.</li>
+<li><strong>Pişirme:</strong> Eti kemiklerden ayır, kör iç organları yeme. Her eti iyice pişir.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== NAVİGASYON ========== -->
+<section class="sec" id="navigasyon"><div class="wrap">
+<span class="cat-label">Kategori 5</span>
+<h2>🧭 Navigasyon — Yön Bulma ve İz Bırakma</h2>
+<div class="box box-blue"><strong>Akıllı kural:</strong> Bulunduğun yerde kal — arama ekipleri haberdar edilmişse seni bulurlar.
+Yürümek çoğunlukla durumu kötüleştirir. Yürüyorsan daima iz bırak.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Araçsız Yön Bulma</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Güneş yöntemi</h4>
+<ul>
+<li>Sabah 06:00: güneş doğudan, öğlen güney (Türkiye'de güneş öğlen güneydedir), akşam batıdan.</li>
+<li><strong>Çubuk-gölge yöntemi:</strong> Düz bir çubuk dik dik. Gölgenin ucunu işaretle (A noktası). 15 dakika bekle, yeni ucu işaretle (B noktası). A→B hattı doğu-batı eksenini verir.</li>
+</ul>
+<h4>Kutup Yıldızı (gece)</h4>
+<ul>
+<li>Büyükayı takımyıldızındaki iki uç yıldızı bul. Aradaki mesafeyi 5 kez uzat — Kutup Yıldızı oradadır.</li>
+<li>Kutup Yıldızı her zaman tam kuzeyi gösterir. Sapma ±1°'dir.</li>
+</ul>
+<h4>Bitki ve çevre ipuçları</h4>
+<ul>
+<li>Kuzey yarımkürede ağaç gövdelerinde yosun genellikle <strong>kuzey</strong> yönünde daha fazladır (güneş almayan taraf).</li>
+<li>Ağaçların güney yüzü daha fazla dal ve yaprak taşır (güneş).</li>
+<li>Kar dağlarda <strong>kuzey</strong> yamaçta daha uzun süre kalır.</li>
+<li>Karıncalar yuvalarının <strong>güney</strong> tarafına yuvanın ince tarafını yaparlar.</li>
+</ul>
+<h4>Saat yöntemi</h4>
+<ul>
+<li>Analog saatin kısa kolunu güneşe doğrult.</li>
+<li>12 ile kısa kol arasındaki açıyı ikiye bölen çizgi <strong>güneyi</strong> gösterir.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>İz Bırakma ve Kaybolmama</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Kamp kurduğun yeri işaretle:</strong> Taşlarla yön oku, dallara kumaş parçası bağla.</li>
+<li><strong>Her 100 adımda bir:</strong> Taş veya dal işareti bırak, ağaca çentik at.</li>
+<li><strong>Gittiğin yönü not et:</strong> Telefon çalışıyorsa GPS koordinatı kaydet. Çalışmıyorsa kâğıda yaz.</li>
+<li><strong>Yüksek noktaya çık:</strong> Sinyali ara. 2–3 kez dene, olmuyorsa iner, güç tasarrufu yap.</li>
+<li><strong>Nehiri takip et:</strong> Nehirlerin aşağı yönü her zaman yerleşime yönlendirir.</li>
+<li><strong>Çember yapmaktan kaç:</strong> İnsanlar kaybolunca sola eğimli çember çizer. Belirgin bir referans noktası seç ve sürekli kontrol et.</li>
+</ul>
+</div></div>
+</div></section>
 
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">
-      <img src="logo.png" alt="Survival Guide Logo" onerror="this.style.display='none'">
-      Survival Guide
-    </a>
-    <nav class="navlinks">
-      <a href="index.html" class="navl-a">Ana Sayfa</a><a href="icerik.html" class="navl-anavl-active">Rehber</a><a href="kurulum.html" class="navl-a">Yukle</a><a href="hakkimizda.html" class="navl-a">Hakkimizda</a><a href="iletisim.html" class="navl-a">Iletisim</a>
-    </nav>
+<!-- ========== SİNYAL ========== -->
+<section class="sec" id="sinyal"><div class="wrap">
+<span class="cat-label">Kategori 6</span>
+<h2>📡 Sinyal — Kurtarma Ekibine Ulaşma</h2>
+<div class="box box-green"><strong>3 sinyal kuralı:</strong> Evrensel acil sinyal sayısıdır.
+3 düdük, 3 ışık, 3 ateş — arama ekipleri bu deseni bilir.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Cep Telefonu ile Sinyal</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Pil tasarrufu:</strong> Uçak modu aç, sadece saat başı 2 dakika sinyal ara.</li>
+<li><strong>Yüksek noktaya çık:</strong> Her 50 metre yükseklik sinyal menzilini önemli ölçüde artırır.</li>
+<li><strong>Ağaçlıkta:</strong> Ağaç dalları sinyali keser — açık alana çık.</li>
+<li><strong>Acil arama:</strong> Türkiye'de sinyalsiz bile 112 aranabilir. Farklı operatöre geçerek arama yapılır.</li>
+<li><strong>SMS:</strong> Zayıf sinyalde sesli aramadan başarılıdır. Kısa, konum bilgisi içeren SMS gönder.</li>
+<li><strong>Koordinat paylaş:</strong> GPS uygulaması açık olan her telefon, sinyal olmadan konumu kaydeder. Sinyale geçince gönder.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Görsel Sinyaller</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Ayna yansıması:</strong> En uzak mesafeye ulaşır (30+ km). Aynayı güneş ile uçak/helikopter arasında tut, yansımayı hedefe yönelt.</li>
+<li><strong>Zemine SOS yaz:</strong> Karşıt renkli taş, dal veya bez kullan. En az 10 metre yükseklikte harfler. Açık alanda yap.</li>
+<li><strong>Uluslararası işaretler:</strong> Yerde X = tıbbi yardım lazım, → = bu yönde gidiyorum, ↑ = yardıma ihtiyacım var.</li>
+<li><strong>Yansıtıcı nesne:</strong> Folyo, CD, düzgün metal yüzey, hatta su dolu yassı kap sinyale yönlendirilebilir.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Duman ve Ateş Sinyalleri</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Gündüz — duman:</strong> Yeşil yaprak, plastik, ıslak ot — koyu duman yapar. Açık gökyüzünde 10 km görünür.</li>
+<li><strong>Gece — ateş:</strong> Alev uçak görüş mesafesinde oldukça uzaktan görünür.</li>
+<li><strong>3 ateş üçgen:</strong> Birbirinden 30m uzakta 3 ateş — evrensel acil sinyal.</li>
+<li><strong>Renk farkı önemli:</strong> Beyaz duman açık havada daha görünür, koyu duman dumanlı/sisli havada.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== HAYVANLAR ========== -->
+<section class="sec" id="hayvanlar"><div class="wrap">
+<span class="cat-label">Kategori 7</span>
+<h2>🐍 Tehlikeli Hayvanlar — Korunma ve Müdahale</h2>
+<div class="box box-red"><strong>Kural:</strong> Hiçbir hayvanı provoке etme.
+Çoğu vahşi hayvan saldırmaz — ancak sürpriz karşılaşma, yavru koruma veya köşeye sıkışma saldırıya yol açar.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Yılanlar — Tanıma ve İlk Yardım</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Türkiye'deki zehirli yılanlar</h4>
+<ul>
+<li><strong>Koca engerek (Vipera ammodytes):</strong> Burnunda boynuz çıkıntı. En zehirli Türkiye yılanı. Taşlık dağ bölgeleri.</li>
+<li><strong>Kuzeybatı engereki (Vipera berus):</strong> Sırtında zikzak desen. Serin ve nemli bölgeler.</li>
+<li><strong>Ok yılanı:</strong> Zehirsiz ama saldırgan görünümlü. Kalın ve uzun yapı.</li>
+</ul>
+<h4>Isırık anında ne yapılır?</h4>
+<ul>
+<li><strong>Sakin kal:</strong> Kalp hızı arttıkça zehir daha hızlı yayılır.</li>
+<li><strong>Hareketsiz kal:</strong> Isırılan uzvu kalp seviyesinin altında tut.</li>
+<li><strong>Yüzük, saat, dar kıyafet çıkar:</strong> Şişme başlar, bunlar dolaşımı keser.</li>
+<li><strong>Kesinlikle yapma:</strong> Kesmek/emmek (bakteri ve doku hasarı), turnike (uzvu öldürür), buz (doku hasarı).</li>
+<li><strong>Yılanı tanımla:</strong> Renk, baş şekli, sırt deseni. Fotoğraf çek ama yaklaşma. Hastanede antidot seçimi için önemlidir.</li>
+<li><strong>En kısa sürede hastaneye:</strong> Semptomlar gecikmeli gelir — semptom olmasa bile git.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Yırtıcı Hayvanlar — Ayı, Kurt, Puma</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Ayı ile karşılaşma (Türkiye'nin kuzey ormanlarında risk var)</h4>
+<ul>
+<li>Uzaktan fark edersen: sessiz geri çekil, rüzgar yönünü ayı tarafına al ki seni görmeden fark etsin.</li>
+<li>Ani karşılaşma: sakin dur, bağırma, koşma. Yavaşça geri çekil.</li>
+<li>Saldırı halinde: yere uzan, karnı koru, elleri ensede — ölü taklidi yap (boz ayı). Kara ayıya direniş göster.</li>
+<li><strong>Kamp güvenliği:</strong> Yiyecekleri ağaca as, 100m uzağa göm. Yemek kalıntısı çadırda bırakma.</li>
+</ul>
+<h4>Kurt/çakal karşılaşma</h4>
+<ul>
+<li>Uzakta ise alakalaşma. Yakına gelirse büyük görün, bağır, taş at.</li>
+<li>Gece ateş ve duman kurtları uzak tutar.</li>
+<li>Yalnız yürüyüşte çıt çıkartarak yürü — sürpriz karşılaşmayı önler.</li>
+</ul>
+<h4>Yaban domuzu</h4>
+<ul>
+<li>Türkiye'nin en sık insan-vahşi hayvan çatışması.</li>
+<li>Yavrusu varsa son derece saldırgan. Yavru görürsen uzaklaş.</li>
+<li>Saldırıda ağaca tırman veya büyük kaya arkasına saklan.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Böcekler ve Küçük Hayvanlar</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<h4>Kene (en tehlikeli küçük canlı)</h4>
+<ul>
+<li>Türkiye'de Kırım-Kongo Kanamalı Ateşi (KKKA) ölümcüldür — keneler tarafından taşınır.</li>
+<li>Uzun pantolon, uzun kollu giysi, açık renk kıyafet (keneyi görmeyi kolaylaştırır).</li>
+<li>Her gün vücut kontrolü yap, özellikle kıl diplerini.</li>
+<li>Kene çıkarma: sivri uçlu cımbızla deriden olabildiğince aşağıdan tut, döndürmeden çek. Ezme, yakma, vazelin yapma — KKKA virüsü salınır.</li>
+<li>14 gün içinde ateş, baş ağrısı, döküntü gelirse hemen hastaneye.</li>
+</ul>
+<h4>Akrep</h4>
+<ul>
+<li>Türkiye'de güney ve iç bölgelerde yaygın, en tehlikeli: Androctonus crassicauda (siyah akrep).</li>
+<li>Geceleri taş, ayakkabı, kıyafet altına girer — kontrol et.</li>
+<li>Sokarsa: soğuk uygula, uzuvu kalp altında tut, hastaneye git.</li>
+<li>Ezme veya turnikeye kesinlikle başvurma.</li>
+</ul>
+<h4>Arı ve eşek arısı</h4>
+<ul>
+<li>Birden fazla sokma alerjik şok (anafilaksi) yapabilir — EpiPen varsa kullan, yoksa hızla uzaklaş.</li>
+<li>Yuvayı görürsen geri dön, kaç koşarken düz git, suya dalma (bekler).</li>
+<li>İğne kaldıysa tırnakla kazı — cımbız sıkıştırarak zehir enjekte eder.</li>
+</ul>
+<h4>Farekemirgenler</h4>
+<ul>
+<li>Hantavirus ve leptospiroz taşıyabilir. Fare idrarı veya dışkısına değme.</li>
+<li>Yiyecekleri kapalı tutun, fare izli sulara dokunmayın.</li>
+<li>Fare ısırığı sonrası su ve sabunla 15 dakika yıka, en kısa sürede tıbbi yardım.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== İLK YARDIM ========== -->
+<section class="sec" id="ilkyardim"><div class="wrap">
+<span class="cat-label">Kategori 8</span>
+<h2>🩺 İlk Yardım — Sahada Tedavi</h2>
+<div class="box box-red"><strong>Unutma:</strong> Bu bilgiler profesyonel tıbbi yardım yerine geçmez.
+Mümkün olan en kısa sürede tıbbi yardım al.</div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Temel Yaşam Desteği (CPR)</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Güvenli mi? Ortamı değerlendir — kendin tehlikeye girme.</li>
+<li>Tepki var mı? Omuzdan sarsarak seslen.</li>
+<li>Nefes alıyor mu? 10 saniye bak-dinle-hisset. Normal değilse başla.</li>
+<li><strong>Kompresyon:</strong> Göğüs ortasına iki el, dirsekler kilitli. Dakikada 100–120 baskı, 5–6 cm derinlik.</li>
+<li><strong>Nefes:</strong> Eğitimli iseniz 30 kompresyon: 2 nefes. Eğitimli değilseniz yalnız kompresyon (hands-only CPR) da etkilidir.</li>
+<li>Yardım gelene ya da kişi canlanana kadar devam et.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Hipotermi — Soğuk Çarpması</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Belirtiler:</strong> Titreme (erken), uyuşma, düşünme güçlüğü, titreme durması (tehlikeli — ısı üretimi bitti), bilinç bozukluğu.</li>
+<li>Islak kıyafeti çıkar, kuru olanla değiştir.</li>
+<li>Rüzgarsız yere taşı, barınağa al.</li>
+<li>Vücudunu sarın: battaniye, uyku tulumu, yaprak. Özellikle koltuk altı, kasık, boyun (büyük damarlar).</li>
+<li><strong>Yavaş ısıt:</strong> Doğrudan sıcak kaynak vücuda temas ettirme — yanık riski.</li>
+<li>Şuuru yerindeyse ılık (sıcak değil) içecek ver.</li>
+<li>Nabzı yavaşça kontrol et — hipotermi kalpte aritmiye yol açar.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Hipertermi — Güneş Çarpması</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Isı tükenmesi (hafif):</strong> Terleme, zayıflık, baş dönmesi. Gölgeye çek, su ver, serinlet.</li>
+<li><strong>Isı çarpması (ağır):</strong> Terleme yok veya az, sıcak-kuru deri, bilinç bozukluğu — hayati tehlike.</li>
+<li>Hızla serinlet: ıslak bez, rüzgar, serin su (soğuk değil — şok riski).</li>
+<li>Koltuk altı ve kasıklara buz veya soğuk bez.</li>
+<li>Su içirebiliyorsa ver, içiremiyorsa zorla verme.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Kırık, Çıkık ve Burkulmalar</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Atel yapımı:</strong> Kırık bölgeyi hareketsiz kıl. Dal, çubuk, sağlam plastik + bez veya kıyafet. Parmak hissini kontrol et (dolaşım kesilmesin).</li>
+<li>Kırık bölgeyi doğrudan bastırma veya düzeltmeye çalışma.</li>
+<li>Şişliği azaltmak için yükselti (mümkünse) ve soğuk uygula.</li>
+<li><strong>Omurga şüphesi:</strong> Kişiyi oynatma. Boynu sabit tut, yardım bekle.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Kanama Kontrolü</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Eldiven varsa tak, yoksa plastik torba veya kalın bez kullan.</li>
+<li>Doğrudan baskı: temiz bez veya kıyafeti kanamaya bas, en az 10 dakika kaldırma.</li>
+<li>Fışkıran (atardamar) kanama: baskı noktası uygula (koltuk altı veya kasıkta damarı kemike bastır).</li>
+<li>Turnike (son çare): kasık veya koltuk altından kanıyorsa ve başka yöntem işe yaramıyorsa, 5cm üstüne sıkıca sar, zamanı yaz. 2 saatte bir 1 dakika gevşet.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== HASTALIK ========== -->
+<section class="sec" id="hastalik"><div class="wrap">
+<span class="cat-label">Kategori 9</span>
+<h2>🦠 Hastalık Önleme — Sahada Hijyen</h2>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Saha Hijyeni</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Yemekten ve tuvalet sonrasında eller su + kül veya kum ile ovulabilir (sabun yoksa).</li>
+<li>Tuvalet için kampa 60m+ uzak yer seç, suya 30m+ yaklaşma. 15cm derin çukur kaz.</li>
+<li>Yara temizliği: akan su + sabun 15 dakika. Yara kapanmadan kapatma — bakteri tuzak olur.</li>
+<li>Pişirme kaplarını kaynar su ile sterilize et.</li>
+</ul>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Zehirli Su ve Yiyecek Belirtileri</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Giardia (içme suyu):</strong> 1–3 hafta gecikme. Şişkinlik, yağlı ishal, kötü koku. Kaynatılmış su ile önlenir.</li>
+<li><strong>Salmonella (çiğ et/yumurta):</strong> 12–72 saat. Ateş, bulantı, ishal. Her eti iyice pişirerek önlenir.</li>
+<li><strong>Bitkisel zehirlenme:</strong> Mide bulantısı, ağız yanması, titreme, göz kararması. Hemen kusturmaya çalış (bazı zehirlerde zararlı), çok su iç.</li>
+<li><strong>Mantar zehiri:</strong> Semptomlar 6–24 saat gecikebilir. Ani hissizlik, sarılık — organ yetmezliği yakındır.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== HAVA ========== -->
+<section class="sec" id="hava"><div class="wrap">
+<span class="cat-label">Kategori 10</span>
+<h2>⛈️ Hava Durumu — Okuma ve Korunma</h2>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Fırtına Öncesi İşaretler</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Bulutlar hızla karardı ve yükseliyor → ciddi fırtına geliyor.</li>
+<li>Rüzgar aniden kesildi → fırtına gözü veya öncü bölge.</li>
+<li>Hava sıcaklığı ani düştü → soğuk cephe geçişi.</li>
+<li>Kulaklarda uğultu, saçlar dik duruyorsa → yıldırım çok yakın. Hemen çömel.</li>
+</ul>
+<h4>Yıldırım güvenliği</h4>
+<ul>
+<li>Açık alanda: en alçak noktaya git, çömel, ayakları bitişik, elleri kulaklarda.</li>
+<li>Ağaç altına geçme — yıldırım en yüksek noktaya düşer.</li>
+<li>Su yüzeyi, tepe sırtı, açık tarla, yalnız ağaçtan uzak dur.</li>
+<li>Mağara varsa gir ama duvara dayanma — yer akımı zıplayabilir.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== PSİKOLOJİ ========== -->
+<section class="sec" id="psikologi"><div class="wrap">
+<span class="cat-label">Kategori 11</span>
+<h2>🧠 Psikoloji — Zihinsel Güç</h2>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Panikle Başa Çıkma</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>4-7-8 nefes tekniği:</strong> 4 saniye nefes al, 7 saniye tut, 8 saniyede ver. Panik krizini 60 saniyede keser.</li>
+<li>Küçük, somut bir göreve odaklan — su bulmak, barınak aramak. Büyük resmi düşünme.</li>
+<li>Günlük rutin oluştur: sabah-öğlen-akşam. Rutinler psikolojik çöküşü önler.</li>
+<li>Yalnız olma korkusu için sesli konuş, günlük tut (telefon veya kâğıt).</li>
+<li><strong>Olumlu öz-konuşma:</strong> "Bunu halledeceğim" — beyin bu mesajları gerçek kabul eder.</li>
+</ul>
+</div></div>
+</div></section>
+
+<!-- ========== ARAÇLAR ========== -->
+<section class="sec" id="araclar"><div class="wrap">
+<span class="cat-label">Kategori 12</span>
+<h2>🔧 Araçlar — Sahada Kullanım ve Yapım</h2>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Temel Saha Araçları</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<table>
+<thead><tr><th>Araç</th><th>Kullanım</th><th>Yoksa Alternatif</th></tr></thead>
+<tbody>
+<tr><td><strong>Çakı/bıçak</strong></td><td>Kesme, kazıma, atel, tuzak</td><td>Keskin taş, kırık cam</td></tr>
+<tr><td><strong>Çakmak</strong></td><td>Ateş</td><td>Çakmak taşı + çelik, mercek</td></tr>
+<tr><td><strong>Düdük</strong></td><td>Sinyal, hayvan korkutma</td><td>Avuç + ağız ile ıslık</td></tr>
+<tr><td><strong>Pusula</strong></td><td>Yön</td><td>Güneş, yıldız, çubuk-gölge</td></tr>
+<tr><td><strong>Fener</strong></td><td>Işık, sinyal</td><td>Reçineli çam dalı meşalesi</td></tr>
+<tr><td><strong>Branda</strong></td><td>Barınak, su toplama</td><td>Çöp poşeti, büyük yapraklar</td></tr>
+<tr><td><strong>İp (paracord)</strong></td><td>Barınak, tuzak, atel</td><td>Bitki lifleri, kabuk şeritleri</td></tr>
+<tr><td><strong>Folyo battaniye</strong></td><td>Isı yansıtma, sinyal</td><td>Kuru yaprak + bez katmanı</td></tr>
+</tbody>
+</table>
+</div></div>
+
+<div class="acc-item">
+<div class="acc-head"><h3>Acil Durum Çantası — Ne Olmalı?</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Su arıtma tableti veya mini filtre</li>
+<li>Çakmak + yedek kibrit (su geçirmez kutuda)</li>
+<li>Folyo battaniye (1–2 adet)</li>
+<li>Küçük çakı</li>
+<li>Düdük</li>
+<li>Paracord (10m)</li>
+<li>İlk yardım kiti: sarıcı bandaj, dezenfektan, turnike</li>
+<li>Acil enerji barı veya şeker</li>
+<li>Küçük el feneri</li>
+<li>Powerbank (telefon için)</li>
+<li>Kâğıt + suya dayanıklı kalem</li>
+<li>Bu rehber (telefona indirilmiş, çevrimdışı)</li>
+</ul>
+</div></div>
+</div></section>
+<footer><div class="foot-in">
+  <div class="foot-links">
+    <a href="index.html">Ana Sayfa</a><a href="icerik.html">Tam Rehber</a>
+    <a href="kurulum.html">Kurulum</a><a href="hakkimizda.html">Hakkımızda</a>
+    <a href="iletisim.html">İletişim</a>
   </div>
-</header>
-
-<div class="page-hero">
-  <div class="container">
-    <img src="logo.png" alt="Logo" class="logo-hero" onerror="this.style.display='none'">
-    <div class="breadcrumb"><a href="index.html">Survival Guide</a> / Rehber İçeriği</div>
-    <h1>Rehber İçeriği</h1>
+  <div class="foot-note">Mustafa SOYLU · MIT · Reklam yok · Veri toplanmaz ·
+    <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">GitHub</a>
   </div>
-</div>
-
-<main>
-  <div class="container">
-    
-<div class="section">
-  <h2>Su Bulma</h2>
-  <p>Susuzluk en hizli oldurur.</p>
-  <ul><li>Akan su tercih et</li><li>Kaynat: 1 dakika</li><li>SODIS: seffaf sise 6 saat guneste</li></ul>
-</div>
-<div class="section">
-  <h2>Ates Yakma</h2>
-  <p>Isinmak, su aritma, sinyal icin.</p>
-  <ul><li>Kuru tutam topla</li><li>Ruzgardan korunakli yer sec</li><li>Cakmak tasi veya surtunme</li></ul>
-</div>
-<div class="section">
-  <h2>Barinak</h2>
-  <p>Hipotermi gecede bile olusabilir.</p>
-  <ul><li>Ruzgara arkayi don</li><li>Zemin yalitimi sart</li><li>Giris kucuk olsun</li></ul>
-</div>
-<div class="section">
-  <h2>Sinyal</h2>
-  <p>3 isaret evrensel yardim sinyali.</p>
-  <ul><li>3 duduk = yardim</li><li>Ayna ile gunes yansit</li><li>Acik alanda SOS yaz</li></ul>
-</div>
-  </div>
-</main>
-
-<footer>
-  <div class="foot-inner">
-    <div class="foot-links">
-      <a href="index.html">Ana Sayfa</a> <a href="icerik.html">Rehber</a> <a href="kurulum.html">Yukle</a> <a href="hakkimizda.html">Hakkimizda</a> <a href="iletisim.html">Iletisim</a>
-    </div>
-    <div class="foot-note">Mustafa SOYLU · MIT Lisansi · Reklam yok · Veri toplanmaz</div>
-  </div>
-</footer>
-
+</div></footer>
+<button class="pwa" id="pwaBtn">📲 Telefona Yükle</button>
+<a class="pill" href="en/icerik.html">EN →</a>
 <script>
+document.querySelectorAll('.acc-head').forEach(function(h){
+  h.addEventListener('click',function(){
+    var item=h.parentElement;
+    var body=item.querySelector('.acc-body');
+    var open=item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.acc-item').forEach(function(i){
+      i.classList.remove('open');
+      i.querySelector('.acc-body').classList.remove('open');
+    });
+    if(!open){item.classList.add('open');body.classList.add('open');}
+  });
+});
+// PWA
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();dp=e;
+  var b=document.getElementById('pwaBtn');if(b)b.style.display='block';
+});
+var pb=document.getElementById('pwaBtn');
+if(pb)pb.addEventListener('click',function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;pb.style.display='none';});}
+});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
-</script>
-</body>
-</html>
+</script></body></html>
