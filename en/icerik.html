@@ -3,91 +3,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Full guide — Survival Guide — SYL ecosystem public-service guides">
+<meta name="description" content="Full wilderness survival guide: water purification, fire starting, shelter building, dangerous animals, first aid.">
 <meta name="theme-color" content="#16a34a">
-<title>Full guide — Survival Guide</title>
-<link rel="icon" href="../logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Complete Survival Guide — Water, Fire, Shelter, Animals, First Aid">
+<meta property="og:description" content="Full wilderness survival guide: water purification, fire starting, shelter building, dangerous animals, first aid.">
+<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/survival-guide/">
+<title>Complete Survival Guide — Water, Fire, Shelter, Animals, First Aid</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
 <style>
-:root{--bg:#080814;--bg2:#0f0f24;--bg3:#171732;--fg:#e2e8f0;--muted:#8b9bb4;
---acc:#16a34a;--acc2:#0d9488;--ok:#22c55e;--err:#ef4444;--border:#1e2942}
+:root{--bg:#010a01;--bg2:#0a1a0a;--bg3:#112211;--fg:#e8f5e8;--muted:#8aaa8a;
+  --acc:#16a34a;--acc2:#0d9488;--warn:#f59e0b;--err:#ef4444;--ok:#22c55e;
+  --border:rgba(22,163,74,.18);--radius:13px}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
-code,pre{font-family:'Cascadia Code',Consolas,monospace}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);
+  color:var(--fg);line-height:1.8;min-height:100vh}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;margin:0 0 14px;
-background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:700;margin:0 0 12px}
-h3{font-size:1.08rem;font-weight:700;margin:0 0 8px;color:var(--acc)}
-p{color:var(--muted);margin:0 0 14px;max-width:820px}
-strong{color:var(--fg)}
-pre{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:.87rem;line-height:1.75;color:#22c55e;margin:14px 0}
-code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:.88em}
-table{width:100%;border-collapse:collapse;margin:14px 0}
-th{background:var(--bg3);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:.78rem;text-transform:uppercase;color:var(--muted)}
-td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.9rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin-bottom:14px;
+  background:linear-gradient(90deg,#16a34a,#0d9488);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+h2{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;margin-bottom:12px;color:var(--fg)}
+h3{font-size:1.05rem;font-weight:700;color:#16a34a;margin-bottom:7px}
+h4{font-size:.95rem;font-weight:700;color:var(--fg);margin-bottom:6px}
+p{color:var(--muted);max-width:820px;margin-bottom:12px;line-height:1.85}
+ul,ol{padding-left:22px;color:var(--muted);line-height:1.9;margin-bottom:12px}
+li{margin-bottom:4px}strong{color:var(--fg)}
+.sec{padding:52px 0;border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:none}
+.cat-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;
+  color:#16a34a;font-weight:700;margin-bottom:10px;display:block}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:200;background:rgba(1,10,1,.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;justify-content:space-between;
+  height:62px;max-width:1120px;margin:0 auto;padding:0 22px;flex-wrap:wrap;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;
+  color:var(--fg);text-decoration:none}
+.brand:hover{color:#16a34a;text-decoration:none}
+.nav{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.nl{color:var(--muted);font-size:.84rem;padding:6px 11px;border-radius:8px;
+  border:1px solid transparent;transition:all .15s}
+.nl:hover{color:#16a34a;background:rgba(22,163,74,.08);text-decoration:none}
+.nl-on{color:#16a34a;background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.25)}
+.nl-lang{border:1px solid rgba(22,163,74,.35);color:#16a34a;border-radius:999px;
+  padding:5px 12px;font-size:.8rem;font-weight:700;margin-left:6px}
+.nl-lang:hover{background:#16a34a;color:#fff;text-decoration:none}
+/* Hero */
+.hero{padding:72px 0 54px;background:
+  radial-gradient(ellipse 700px 400px at 10% 50%,rgba(22,163,74,.12),transparent),
+  radial-gradient(ellipse 500px 300px at 85% 20%,rgba(13,148,136,.1),transparent)}
+.warn-banner{background:rgba(239,68,68,.1);border:2px solid rgba(239,68,68,.4);
+  border-radius:var(--radius);padding:13px 18px;margin-bottom:22px;
+  font-size:.9rem;color:#fca5a5;line-height:1.6}
+.warn-banner strong{color:#fca5a5}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;background:var(--border);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:28px}
+.stat{background:var(--bg2);padding:16px;text-align:center}
+.stat .v{font-size:1.7rem;font-weight:900;color:#16a34a;font-family:monospace}
+.stat .l{font-size:.72rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;margin:14px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#16a34a;transform:translateY(-3px)}
+.card-warn{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.04)}
+.card-warn h3{color:#f87171}
+/* Category nav */
+.cat-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding:14px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)}
+.cat-btn{padding:7px 14px;border-radius:8px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--muted);font-size:.82rem;
+  cursor:pointer;transition:all .15s;text-decoration:none}
+.cat-btn:hover{border-color:#16a34a;color:#16a34a;text-decoration:none}
+/* Accordion */
+.acc-item{border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:8px;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;background:var(--bg2);
+  transition:background .15s;user-select:none}
+.acc-head:hover{background:var(--bg3)}
+.acc-head h3{margin:0;font-size:.97rem}
+.acc-arrow{color:#16a34a;font-size:1.1rem;transition:transform .2s}
+.acc-body{display:none;padding:16px 18px;background:var(--bg);
+  border-top:1px solid var(--border)}
+.acc-body.open{display:block}
+.acc-item.open .acc-arrow{transform:rotate(180deg)}
+/* Table */
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:var(--bg3);padding:9px 13px;text-align:left;
+  border-bottom:2px solid var(--border);font-size:.77rem;
+  text-transform:uppercase;color:var(--muted)}
+td{padding:9px 13px;border-bottom:1px solid var(--border);font-size:.88rem}
 tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg2)}
-.sec{padding:54px 0;border-bottom:1px solid var(--border)}.sec:last-child{border-bottom:none}
-.top{position:sticky;top:0;z-index:100;background:rgba(4,4,14,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.top-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg)}
-.brand img{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
-.nav{display:flex;gap:4px;flex-wrap:wrap}
-.nl{color:var(--muted);font-size:.86rem;padding:6px 11px;border-radius:8px;border:1px solid transparent}
-.nl:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
-.nl-on{color:var(--acc);background:rgba(255,255,255,.07);border-color:var(--border)}
-.hero{padding:60px 0 40px;background:radial-gradient(640px 320px at 25% 20%,rgba(255,255,255,.045),transparent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:var(--acc)}
-.card p{font-size:.9rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:18px 0}
-.stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
-.stat .v{font-size:1.8rem;font-weight:800;color:var(--acc);font-family:monospace}
-.stat .l{font-size:.8rem;color:var(--muted);margin-top:4px}
-.btns{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 21px;border-radius:11px;font-weight:600;font-size:.93rem;text-decoration:none;border:none}
+/* Info/warn box */
+.box{border-radius:var(--radius);padding:13px 17px;margin:12px 0;font-size:.9rem;line-height:1.75}
+.box-green{background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.3);color:#86efac}
+.box-red{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);color:#fca5a5}
+.box-yellow{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:#fcd34d}
+.box-blue{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.3);color:#7dd3fc}
+/* Btn */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;
+  border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none;border:none;
+  transition:transform .15s,opacity .15s}
 .btn:hover{transform:translateY(-2px);text-decoration:none}
-.bp{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04070d}
-.bg2s{background:transparent;color:var(--fg);border:1px solid var(--border)}
-.pill{position:fixed;right:16px;bottom:16px;z-index:200;background:var(--bg2);border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:8px 16px;font-size:.84rem;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-.pill:hover{background:var(--acc);color:#04070d;text-decoration:none}
-.pg{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:20px 0}
-.pg-h{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:13px 18px;background:var(--bg3);border-bottom:1px solid var(--border)}
-.pg-run{background:linear-gradient(90deg,#22c55e,#16a34a);color:#04140b;border:none;padding:9px 20px;border-radius:9px;font-weight:700;cursor:pointer}
-.pg-b{display:grid;grid-template-columns:1fr 1fr;min-height:360px}
-@media(max-width:820px){.pg-b{grid-template-columns:1fr}}
-.pg-c{padding:16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
-.pg-o{padding:16px;display:flex;flex-direction:column;gap:9px}
-#sylsrc{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:11px;color:var(--fg);padding:13px;font-family:monospace;font-size:.9rem;line-height:1.7;resize:vertical;min-height:220px;outline:none}
-#sylout{flex:1;background:#04070d;border:1px solid var(--border);border-radius:11px;padding:13px;font-family:monospace;font-size:.9rem;white-space:pre-wrap;color:var(--ok);overflow:auto;min-height:200px}
-.lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:8px;font-size:.8rem;cursor:pointer}
-.chip.on{border-color:var(--acc);color:var(--acc)}
-.sbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.8rem;font-weight:600}
-.note{padding:9px 18px;background:var(--bg3);border-top:1px solid var(--border);font-size:.77rem;color:var(--muted)}
-footer{border-top:1px solid var(--border);background:var(--bg2);padding:30px 0 24px}
-.f-in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
-.f-in a{color:var(--muted)}.f-in a:hover{color:var(--acc)}
-@media(max-width:620px){.sec{padding:36px 0}.hero{padding:40px 0 26px}}
-
+.bp{background:linear-gradient(90deg,#16a34a,#0d9488);color:#fff}
+.bg{background:transparent;color:var(--fg);border:1px solid rgba(22,163,74,.35)}
+.bg:hover{border-color:#16a34a}
+/* Priority scale */
+.priority{display:inline-block;padding:3px 10px;border-radius:6px;
+  font-size:.72rem;font-weight:700;margin-bottom:6px}
+.p1{background:rgba(239,68,68,.2);color:#f87171}
+.p2{background:rgba(245,158,11,.2);color:#fcd34d}
+.p3{background:rgba(22,163,74,.2);color:#86efac}
+/* Footer */
+footer{border-top:1px solid var(--border);padding:30px 0 24px;background:var(--bg2)}
+.foot-in{max-width:1120px;margin:0 auto;padding:0 22px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-size:.85rem}
+.foot-links a:hover{color:#16a34a}
+.foot-note{font-size:.8rem;color:var(--muted)}
+/* Lang pill */
+.pill{position:fixed;right:16px;bottom:16px;z-index:300;
+  background:var(--bg2);border:1px solid #16a34a;color:#16a34a;
+  border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:700;
+  box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.pill:hover{background:#16a34a;color:#fff;text-decoration:none}
+/* PWA */
+.pwa{display:none;position:fixed;right:16px;bottom:60px;z-index:300;
+  background:linear-gradient(90deg,#16a34a,#0d9488);color:#fff;border:none;
+  border-radius:999px;padding:9px 18px;font-size:.82rem;font-weight:700;cursor:pointer}
+/* Responsive */
+@media(max-width:620px){.sec{padding:36px 0}.hero{padding:48px 0 36px}}
 </style>
-</head>
-<body>
-<header class="top"><div class="top-in"><a class="brand" href="index.html"><img src="../logo.png" alt="logo" onerror="this.style.display='none'"> SYL CMS</a><nav class="nav"><a class="nl" href="index.html">Home</a><a class="nl nl-on" href="icerik.html">Full guide</a><a class="nl" href="kurulum.html">Install</a><a class="nl" href="hakkimizda.html">About</a><a class="nl" href="iletisim.html">Contact</a></nav></div></header>
-<div class="hero"><div class="wrap"><h1>Full guide</h1>
-<p>Practical survival techniques for forest, desert, open sea, mountains, caves and urban emergencies, with the rule-of-three priorities made actionable.</p>
-<div class="cards"><div class="card"><h3>Water</h3><p>Locate, transpire and boil; SODIS solar disinfection.</p></div>
-<div class="card"><h3>Fire</h3><p>Tinder-to-kindling builds, wind-protected layouts.</p></div>
-<div class="card"><h3>Shelter</h3><p>Heat-loss math and shelter-before-dark discipline.</p></div>
-<div class="card"><h3>Navigation</h3><p>Sun, Polaris, moss and river-following methods.</p></div>
-<div class="card"><h3>Signalling</h3><p>Whistle, mirror and ground-to-air patterns.</p></div></div>
-<p>Every technique is written for offline use — install the page to your home screen so it opens without connectivity.</p>
+</head><body>
+<header class="topbar"><div class="top-in">
+  <a class="brand" href="index.html">🌿 Survival Guide</a>
+  <nav class="nav"><a href="index.html" class="nl">Home</a><a href="icerik.html" class="nl nl-on">Full Guide</a><a href="kurulum.html" class="nl">Install</a><a href="hakkimizda.html" class="nl">About</a><a href="iletisim.html" class="nl">Contact</a><a href="../icerik.html" class="nl nl-lang">TR</a></nav>
+</div></header>
+
+<section class="sec"><div class="wrap">
+<h1>Complete Survival Guide</h1>
+<p>All 12 categories — tap any to jump directly.</p>
+<div class="box box-red"><strong>⚠ Core Rule:</strong> Read this guide <em>before</em> you need it.
+In a crisis you may not have time to read. Charge your phone, install the app to your home screen.</div>
+<div class="cat-nav">
+  <a class="cat-btn" href="#water">💧 Water</a>
+  <a class="cat-btn" href="#fire">🔥 Fire</a>
+  <a class="cat-btn" href="#shelter">🏕️ Shelter</a>
+  <a class="cat-btn" href="#food">🍃 Food</a>
+  <a class="cat-btn" href="#navigation">🧭 Navigation</a>
+  <a class="cat-btn" href="#signal">📡 Signal</a>
+  <a class="cat-btn" href="#animals">🐍 Animals</a>
+  <a class="cat-btn" href="#firstaid">🩺 First Aid</a>
+  <a class="cat-btn" href="#illness">🦠 Illness</a>
+  <a class="cat-btn" href="#weather">⛈️ Weather</a>
+  <a class="cat-btn" href="#psychology">🧠 Psychology</a>
+  <a class="cat-btn" href="#tools">🔧 Tools</a>
+</div>
+</div></section>
+
+<section class="sec" id="water"><div class="wrap">
+<span class="cat-label">Category 1</span>
+<h2>💧 Water — Finding, Purifying, Storing</h2>
+<div class="box box-red"><strong>Rule:</strong> Decision-making deteriorates in 24h. Organ damage starts in 3 days. Water before fire and food.</div>
+<div class="acc-item">
+<div class="acc-head"><h3>Finding Water in the Wild</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Running water:</strong> Always prefer moving water over stagnant. Check upstream for contamination (farms, graves, industry).</li>
+<li><strong>Springs:</strong> Water bubbling from the ground is the safest natural source. Look for mineral deposits and lush vegetation.</li>
+<li><strong>Vegetation clues:</strong> Dense green vegetation usually means water below or nearby. Follow bees — water within 1km. Bird calls at night = water nearby.</li>
+<li><strong>Dew collection:</strong> Early morning — wipe leaves with cloth, wring into container.</li>
+<li><strong>Condensation trap:</strong> Wrap transparent bag over wet vegetation, sun-expose — water condenses at corners.</li>
+<li><strong>Snow:</strong> Never eat directly — drops core temperature. Melt first, warm before drinking. Avoid yellow/dirty snow.</li>
+<li><strong>Ocean:</strong> Never drink seawater. Collect rainwater with tarp. Build solar still with plastic film over moist soil.</li>
+</ul>
 </div></div>
-<main><div class="wrap"></div></main>
-<footer><div class="f-in"><div>Developed by <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a> · <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">Star</a> · <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide/issues/new?template=suggestion.md" target="_blank" rel="noopener">Suggest</a></div><div>MIT License · No ads · No tracking · <a href="../index.html">Turkce surum</a></div></div></footer>
-<a class="pill" href="../index.html">TR → Turkce</a>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
-</body>
-</html>
+<div class="acc-item">
+<div class="acc-head"><h3>Purification Methods</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Boiling:</strong> Most reliable. 1 minute at sea level, 3 minutes above 2000m. Kills all pathogens.</li>
+<li><strong>Improvised filter:</strong> Bottom-up layers in a bottle: cloth → fine sand → gravel → charcoal → coarse rock. Always boil after — filtering doesn't kill bacteria.</li>
+<li><strong>SODIS (solar):</strong> Clear PET bottle, fill with clear water, 6 hours in direct sun (2 days cloudy). Only works for clear water.</li>
+<li><strong>When NOT to drink:</strong> Oil-like smell/sheen; dead animals nearby; blue-green algae (cyanobacteria — lethal).</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="sec" id="fire"><div class="wrap">
+<span class="cat-label">Category 2</span>
+<h2>🔥 Fire — Lighting, Maintaining, Safety</h2>
+<div class="acc-item">
+<div class="acc-head"><h3>Starting Fire — Step by Step</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Tinder:</strong> Dry grass, birch bark, dried fungus, lint, paper. Form a "bird's nest" that holds shape when squeezed.</li>
+<li><strong>Kindling:</strong> Pencil-then-finger-thick dry sticks. Build up gradually.</li>
+<li><strong>Fuel:</strong> Arm-thick hardwood (oak, beech) burns long. Softwood ignites fast but burns quickly.</li>
+<li><strong>Layout — tipi:</strong> Lean kindling around tinder. Good airflow, quick ignition.</li>
+<li><strong>Layout — log cabin:</strong> Square stacking. Long-lasting, stable.</li>
+<li><strong>Wind/rain:</strong> Build a stone windbreak C-shape. Keep tinder dry under arm. Place a dry log under the fire base.</li>
+<li><strong>Safety:</strong> Clear dry leaves. Never in tent — CO poisoning. Fully extinguish before sleeping.</li>
+</ul>
+</div></div>
+<div class="acc-item">
+<div class="acc-head"><h3>Fire Without a Lighter</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Flint and steel:</strong> Sharp flint + high-carbon steel knife back. Strike → spark → tinder. Blow gently.</li>
+<li><strong>Bow drill:</strong> Hardwood spindle + softwood board + bow with cordage. Most reliable primitive method but requires practice.</li>
+<li><strong>Lens method:</strong> Glasses lens, clear water bag, polished metal. Sunny day only. Focus to a point on tinder, hold steady 30–90 sec.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="sec" id="shelter"><div class="wrap">
+<span class="cat-label">Category 3</span>
+<h2>🏕️ Shelter — Building and Insulation</h2>
+<div class="acc-item">
+<div class="acc-head"><h3>Site Selection</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Near (not in) a water source. High ground — cold air and moisture pool in valleys.</li>
+<li>Wind protection: large rock, ridge, tree cluster behind you.</li>
+<li>Avoid: dead trees (fall risk), ant mounds, snake holes, flash-flood paths.</li>
+</ul>
+</div></div>
+<div class="acc-item">
+<div class="acc-head"><h3>Shelter Types</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Lean-to:</strong> Horizontal pole between trees + 45° angled sticks + 30cm leaf/bark layer. Fast to build.</li>
+<li><strong>Quinzhee (snow shelter):</strong> Pile snow 1.5m diameter, wait 2 hours. Insert 50cm sticks around perimeter as depth gauge. Hollow inside to bell shape. Can hold -5°C inside at -40°C outside.</li>
+<li><strong>Tarp A-frame:</strong> Ridge line between trees + tarp folded over + stake edges.</li>
+<li><strong>Ground insulation (critical):</strong> 80% of body heat escapes through cold ground. Minimum 10cm dry grass, pine needles or leaves. Plastic bag / rain jacket as moisture barrier.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="sec" id="animals"><div class="wrap">
+<span class="cat-label">Category 7</span>
+<h2>🐍 Dangerous Animals — Avoidance and Response</h2>
+<div class="acc-item">
+<div class="acc-head"><h3>Snakes — Identification and First Aid</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Horned viper (Vipera ammodytes):</strong> Horn on nose. Turkey's most venomous. Rocky mountain terrain.</li>
+<li><strong>If bitten:</strong> Stay calm — heart rate spreads venom faster. Immobilise the limb below heart level. Remove rings/watches before swelling starts.</li>
+<li><strong>Never:</strong> Cut/suck the wound (bacteria + tissue damage), tourniquet (kills the limb), ice.</li>
+<li>Photograph the snake if safe. Hospital ASAP — antivenom selection depends on species.</li>
+</ul>
+</div></div>
+<div class="acc-item">
+<div class="acc-head"><h3>Ticks, Scorpions, Wasps</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Tick (most dangerous small animal in Turkey):</strong> Carries CCHF (Crimean-Congo Hemorrhagic Fever). Wear long sleeves. Full body check daily. Remove with pointed tweezers, straight pull, no twisting. Fever within 14 days → hospital immediately.</li>
+<li><strong>Scorpion:</strong> Check shoes and clothing before wearing. Cold compress. Keep limb below heart. Hospital.</li>
+<li><strong>Wasp/bee swarm:</strong> Run straight, don't swat. Dive into water only as last resort (they wait). Scrape stinger with fingernail, don't squeeze.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="sec" id="firstaid"><div class="wrap">
+<span class="cat-label">Category 8</span>
+<h2>🩺 Field First Aid</h2>
+<div class="acc-item">
+<div class="acc-head"><h3>CPR — Basic Life Support</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Scene safe? Unresponsive? Not breathing normally? → Start CPR.</li>
+<li>Compressions: centre of chest, locked elbows, 100–120/min, 5–6cm depth.</li>
+<li>Trained: 30:2 (compressions:breaths). Untrained: hands-only CPR is still effective.</li>
+</ul>
+</div></div>
+<div class="acc-item">
+<div class="acc-head"><h3>Hypothermia</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Signs: shivering (early) → confusion → shivering stops (dangerous) → unconsciousness.</li>
+<li>Remove wet clothing, replace with dry. Shelter from wind.</li>
+<li>Warm gradually: wrap torso, armpits, groin, neck. Warm (not hot) drink if conscious.</li>
+<li>No direct heat sources — burn risk on numbed skin.</li>
+</ul>
+</div></div>
+<div class="acc-item">
+<div class="acc-head"><h3>Bleeding Control</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Direct pressure: clean cloth 10+ minutes, don't lift.</li>
+<li>Tourniquet (last resort for limb): 5cm above wound, tight, note time, loosen 1 min every 2 hours.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="sec" id="signal"><div class="wrap">
+<span class="cat-label">Category 6</span>
+<h2>📡 Signalling — Getting Rescued</h2>
+<div class="acc-item">
+<div class="acc-head"><h3>Phone Signalling</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li>Airplane mode on. Check signal every hour for 2 minutes — saves battery.</li>
+<li>Get to high ground — every 50m of elevation significantly extends range.</li>
+<li>Emergency call without signal: Turkey 112 works across all operators even with no bars.</li>
+<li>SMS works in weaker signals than voice calls. Keep it short, include GPS coordinates.</li>
+</ul>
+</div></div>
+<div class="acc-item">
+<div class="acc-head"><h3>Visual Signals</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>Mirror flash:</strong> 30+ km range. Hold mirror between sun and aircraft, reflect onto target.</li>
+<li><strong>Ground SOS:</strong> Contrasting stones/branches/clothing. Letters 10m+ tall. Open ground only.</li>
+<li><strong>3-fire triangle:</strong> Three fires 30m apart in triangle — universal distress signal.</li>
+<li><strong>Smoke (day):</strong> Wet leaves, plastic = dark smoke. White smoke better in clear sky.</li>
+</ul>
+</div></div>
+</div></section>
+
+<section class="sec" id="psychology"><div class="wrap">
+<span class="cat-label">Category 11</span>
+<h2>🧠 Psychology — Staying Mentally Strong</h2>
+<div class="acc-item">
+<div class="acc-head"><h3>Managing Panic</h3><span class="acc-arrow">▼</span></div>
+<div class="acc-body">
+<ul>
+<li><strong>4-7-8 breathing:</strong> Inhale 4s, hold 7s, exhale 8s. Breaks panic response in ~60 seconds.</li>
+<li>Focus on one small concrete task — finding water, building shelter. Don't think about the full picture.</li>
+<li>Create a daily routine: morning-noon-evening. Routine prevents psychological breakdown.</li>
+<li><strong>Positive self-talk:</strong> "I can handle this." The brain treats these messages as real input.</li>
+</ul>
+</div></div>
+</div></section>
+
+<footer><div class="foot-in">
+  <div class="foot-links">
+    <a href="index.html">Home</a><a href="icerik.html">Full Guide</a>
+    <a href="kurulum.html">Install</a><a href="hakkimizda.html">About</a>
+    <a href="iletisim.html">Contact</a>
+  </div>
+  <div class="foot-note">Mustafa SOYLU · MIT · No ads · No tracking ·
+    <a href="https://github.com/mustafa-soylu-full-stack-developer/survival-guide" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></footer>
+<button class="pwa" id="pwaBtn">📲 Add to Home Screen</button>
+<a class="pill" href="../icerik.html">TR →</a>
+<script>
+document.querySelectorAll('.acc-head').forEach(function(h){
+  h.addEventListener('click',function(){
+    var item=h.parentElement;
+    var body=item.querySelector('.acc-body');
+    var open=item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.acc-item').forEach(function(i){
+      i.classList.remove('open');
+      i.querySelector('.acc-body').classList.remove('open');
+    });
+    if(!open){item.classList.add('open');body.classList.add('open');}
+  });
+});
+// PWA
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();dp=e;
+  var b=document.getElementById('pwaBtn');if(b)b.style.display='block';
+});
+var pb=document.getElementById('pwaBtn');
+if(pb)pb.addEventListener('click',function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;pb.style.display='none';});}
+});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(function(){});
+</script></body></html>
