@@ -1,16 +1,77 @@
 # -*- coding: syl -*-
-# icerik.syl — Survival Guide
-# Bu .syl dosyasi SylGor tarafindan icerik.html'e donusturulur.
+# icerik.syl — Survival Guide tam icerik kaynagi
+# Bu dosya SylGor motoru ile icerik.html'e donusturulur.
 # Motor: python sylgor_build.py
-# Versiyon: 2.65 — Mustafa SOYLU
-
-SITE_ADI Survival Guide
-REPO_URL https://github.com/mustafa-soylu-full-stack-developer/survival-guide
+# Versiyon: 2.67 — Mustafa SOYLU
+SITE_ADI Hayatta Kalma Rehberi
+TEMA hayatta
 DILLER tr, en
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/survival-guide
 
-BASLIK "Rehber İçeriği"
-METIN "Bu sayfa SylGor motoru tarafindan .syl kaynak kodundan uretilmistir."
-METIN "Kaynak: pages/icerik.syl"
-METIN "Duzenlemek icin bu .syl dosyasini guncelleyin, python sylgor_build.py komutunu calistirin."
+BASLIK "Tam Hayatta Kalma Rehberi"
+METIN "12 kategori: su, ates, barinak, yiyecek, navigasyon, sinyal, tehlikeli hayvanlar, ilkyardim, hastalik, hava durumu, psikoloji, araclar."
+
+BOLUM Su — Bulma ve Aritma
+METIN "Akan su tercih et. Durgun suda bakteri yoğundur."
+METIN "Kaynat: deniz seviyesinde 1 dakika, 2000m+ irtifada 3 dakika."
+METIN "SODIS: seffaf PET sise, 6 saat dogrudan gunes."
+METIN "Kar dogrudan yeme — once erit, ilik hale getir."
+METIN "Mavi-yesil alg olan suyu icme — siyanobakteri zehiri."
+
+BOLUM Ates Yakma
+METIN "Tutam: kus yuvasi formu — kuru ot, hus kabugu, mantar, pamuk."
+METIN "Cira: kalem kalinliginda baslayip parmak kalinligina cik."
+METIN "Tipi duzeni: hava akisi iyi, hizli tutusur."
+METIN "Cakmaği yok: flint + celik; keman yayi; mercek."
+METIN "Uyumadan once tamamen sondur — uzerine su dok, karistir."
+
+BOLUM Barinak
+METIN "Yuksek zemini tercih et — soğuk hava ve nem cukurda toplanir."
+METIN "Lean-to: 2 agac + yatay cubuk + 45 derece dallar + 30cm yaprak."
+METIN "Kar barinagi (quinzhee): kar yig, 2 saat bekle, ic oyuk."
+METIN "Zemin yalitimi: vucut isisinin yuzde 80'i soğuk zeminden kacabilir."
+METIN "Olü agac altina barinak kurma — devrilme riski."
+
+BOLUM Yiyecek
+METIN "Tanımadigin hicbir seyi yeme — zehirlenme acliktan hizli oldurur."
+METIN "Guvenli: isirgan otu (kaynat), kusburnu, yabani dut, ebegumeci."
+METIN "Yeme: parlak beyaz/sari meyveler, semsiye cicekli bitkiler, mantar."
+METIN "Bocekler: pisirilmis soluncan, cekirkge, karinca — protein kaynagi."
+METIN "Mese palamudunu ham yeme — uzun sure kaynat, suyu degistir."
+
+BOLUM Navigasyon ve Iz Birakma
+METIN "Bulundugun yerde kal — arama ekipleri son bilinen konumuna gelir."
+METIN "Yuruyorsan: her 100 adimda iz birak. Tas/dal isareti, agaca centik."
+METIN "Yuksek noktaya cik, sinyali dene. Olmuyorsa guc tasarrufu."
+METIN "Nehiri asagi takip et — yerlesime gider."
+METIN "Gunesten yon: sabah dogu, oglen guney, aksam bati."
+METIN "Kutup Yildizi: Buyukayinin son iki yildizi, 5 kat uzat — tam kuzey."
+
+BOLUM Sinyal
+METIN "3 isaret evrensel: 3 dustuk, 3 ates, 3 isik."
+METIN "Ayna yansimasi: 30+ km gorunur — en uzak mesafe sinyal aracı."
+METIN "SOS: zeminde 10 metre+ harf yuksekligi, zit renk, acik alan."
+METIN "112: Turkiye'de sinyalsiz bile farkli operatorle aranabilir."
+METIN "SMS: zayif sinyalde sesli aramadan daha basarili."
+
+BOLUM Tehlikeli Hayvanlar
+METIN "Yilan: sakin dur, uzuvu kalp altinda tut, kes/emme/turniket yapma."
+METIN "Kene: sivri cimbizla duz cek. Atese/vazelinle yakma — KKKA zehiri serbest kalar."
+METIN "Yaban domuzu: yavrudan uzaklas. Saldirida agaca tirman."
+METIN "Ayi: olü taklidi (boz). Kara ayiya direnç goster."
+METIN "Akrep: gece ayakkabi/kiyafet kontrol et. Soguk uygula, hastaneye."
+
+BOLUM Ilk Yardim
+METIN "CPR: gogus ortasi, 100-120/dk, 5-6cm derinlik."
+METIN "Hipotermi: islak kiyafet cikar, kuru sar, yavasce isit."
+METIN "Kanama: dogrudan baski 10+ dakika. Turniket son care."
+METIN "Kink/sik: atel yap — dal + bez. Parmak hissini kontrol et."
+METIN "Hipertermi: golge, islak bez, koltuk alti ve kasiga soguk."
+
+BOLUM Psikoloji
+METIN "STOP kurali: Dur, Dusun, Gozlemle, Planla. Panik oldurebilir."
+METIN "4-7-8 nefes: 4 saniye al, 7 tut, 8'de ver. Paniği keser."
+METIN "Gunluk rutin olustur: sabah-oglen-aksam. Cokuse engel olur."
+METIN "Olumlu oz-konusma: 'Bunu halledecegim.' Beyin bu mesajlari gercek kabul eder."
 
 FOOTER
